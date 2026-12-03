@@ -1,0 +1,33 @@
+API ok · Redis ok · observabilidad: {'plataforma': 'langsmith', 'activa': True, 'proyecto': 'due-diligence-final'}
+Lanzando 5 peticiones concurrentes: vozactiva, contralia, aulaviva, anamnesis, lupacode
+  POST vozactiva  -> 4c941ae5598c48d79734e0e74eca860d en 158.8 ms
+  POST contralia  -> e0db2fa94ce54fea91e3dc48f33e8603 en 410.0 ms
+  POST aulaviva   -> 23ce1bbc768f4029a5d1694928b1e18b en 408.9 ms
+  POST anamnesis  -> 3c45931826324c58bb19f0a34bc155a3 en 406.5 ms
+  POST lupacode   -> 7ea87208718547c9b341eaab6a43ef24 en 406.9 ms
+  anamnesis  crítico: en pausa a los  225.5 s · PROFUNDIZAR · lo decide el comité simulado
+  aulaviva   cerró a los  275.2 s · SIN RECOMENDACIÓN · done (EMITIDA SIN PAUSA)
+  contralia  crítico: en pausa a los  282.1 s · AVANZAR A COMITÉ · lo decide el comité simulado
+  lupacode   crítico: en pausa a los  298.0 s · PROFUNDIZAR · lo decide el comité simulado
+  vozactiva  cerró a los  306.5 s · NO AVANZAR · done (EMITIDA SIN PAUSA)
+
+startup    estado    recomendación      crítico  POST ms  cola s  grafo s  total s  LLM  costo USD
+--------------------------------------------------------------------------------------------------
+vozactiva  done      NO AVANZAR         no         158.8     1.0    301.8    306.5   11    0.02118
+contralia  done      AVANZAR A COMITÉ   sí         410.0     2.0    275.7    288.1   14    0.02418
+aulaviva   done      SIN RECOMENDACIÓN  no         408.9     2.0    269.9    275.2   10    0.01561
+anamnesis  done      PROFUNDIZAR        sí         406.5     2.0    220.8    231.5   12    0.02182
+lupacode   done      PROFUNDIZAR        sí         406.9     2.0    292.7    304.0   12    0.02177
+
+5 peticiones · 3 críticas (pasaron por el comité) · estados {'done': 5} · modelos ['gemini-3.5-flash-lite']
+  respuesta del POST     p50    406.9 ms · p95   409.78 ms · máx 410.0 ms
+  espera en cola         p50      2.0 s · p95      2.0 s · máx 2.0 s
+  ejecución del grafo    p50   275.73 s · p95    300.0 s · máx 301.82 s
+  total (cliente)        p50    288.1 s · p95    306.0 s · máx 306.5 s
+  costo propio           total USD 0.104555 · promedio por análisis USD 0.020911 · 59 llamadas (11.8 por análisis)
+  nota: con N = 5 el p95 converge al máximo de la serie (para benchmarking, 30 a 50 corridas)
+
+Tokens por agente:  investigador 50.0 % · critico 29.7 % · analista 20.3 %
+Segundos por nodo:  investigador 39.7 % · analista 35.0 % · critico 24.3 % · supervisor 0.3 % · cierre 0.3 % · aprobacion 0.2 % · validador 0.1 % · triage 0.1 % · informe 0.1 %
+
+Evidencia: evidencia\carga-5-20261203-1602.json

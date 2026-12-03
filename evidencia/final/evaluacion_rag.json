@@ -1,0 +1,1368 @@
+{
+  "k": 4,
+  "indice": "due-diligence-final",
+  "embeddings": "gemini:gemini-embedding-001:768",
+  "rrf_c": 60,
+  "pesos": [
+    0.2,
+    0.8
+  ],
+  "resumen": {
+    "todas": {
+      "bm25": {
+        "recall": 0.722,
+        "hit": 0.778,
+        "mrr": 0.778,
+        "n": 18
+      },
+      "vectorial": {
+        "recall": 0.972,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 18
+      },
+      "hibrido": {
+        "recall": 0.944,
+        "hit": 1.0,
+        "mrr": 0.972,
+        "n": 18
+      }
+    },
+    "parafrasis": {
+      "bm25": {
+        "recall": 0.615,
+        "hit": 0.692,
+        "mrr": 0.692,
+        "n": 13
+      },
+      "vectorial": {
+        "recall": 0.962,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 13
+      },
+      "hibrido": {
+        "recall": 0.923,
+        "hit": 1.0,
+        "mrr": 0.962,
+        "n": 13
+      }
+    },
+    "exacta": {
+      "bm25": {
+        "recall": 1.0,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 5
+      },
+      "vectorial": {
+        "recall": 1.0,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 5
+      },
+      "hibrido": {
+        "recall": 1.0,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "n": 5
+      }
+    }
+  },
+  "barrido_pesos": [
+    {
+      "peso_bm25": 0.0,
+      "recall": 0.972,
+      "mrr": 1.0,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.1,
+      "recall": 0.944,
+      "mrr": 0.972,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.2,
+      "recall": 0.944,
+      "mrr": 0.972,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.3,
+      "recall": 0.944,
+      "mrr": 0.944,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.4,
+      "recall": 0.944,
+      "mrr": 0.917,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.5,
+      "recall": 0.944,
+      "mrr": 0.917,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.6,
+      "recall": 0.944,
+      "mrr": 0.88,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.7,
+      "recall": 0.944,
+      "mrr": 0.875,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.8,
+      "recall": 0.944,
+      "mrr": 0.856,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 0.9,
+      "recall": 0.944,
+      "mrr": 0.856,
+      "recall_exactas": 1.0
+    },
+    {
+      "peso_bm25": 1.0,
+      "recall": 0.778,
+      "mrr": 0.806,
+      "recall_exactas": 1.0
+    }
+  ],
+  "detalle": [
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "¿cuánto dinero tiene en el banco y para cuántos meses le alcanza?",
+      "relevantes": [
+        "vozactiva/finanzas#4"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/metricas#3",
+          "vozactiva/pitch#4",
+          "vozactiva/clientes-y-equipo#3",
+          "vozactiva/pitch#3",
+          "vozactiva/metricas#4",
+          "vozactiva/finanzas#4",
+          "vozactiva/metricas#1"
+        ],
+        "vectorial": [
+          "vozactiva/finanzas#4",
+          "vozactiva/pitch#4",
+          "vozactiva/finanzas#3",
+          "vozactiva/finanzas#1",
+          "vozactiva/tecnologia#2",
+          "vozactiva/metricas#1",
+          "vozactiva/pitch#5",
+          "vozactiva/pitch#3",
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#3"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/metricas#3",
+          "vozactiva/pitch#4",
+          "vozactiva/clientes-y-equipo#3",
+          "vozactiva/pitch#3"
+        ],
+        "vectorial": [
+          "vozactiva/finanzas#4",
+          "vozactiva/pitch#4",
+          "vozactiva/finanzas#3",
+          "vozactiva/finanzas#1"
+        ],
+        "hibrido": [
+          "vozactiva/finanzas#4",
+          "vozactiva/pitch#4",
+          "vozactiva/metricas#1",
+          "vozactiva/pitch#3"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "dependencia de un solo cliente grande",
+      "relevantes": [
+        "vozactiva/clientes-y-equipo#1"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#4",
+          "vozactiva/tecnologia#1",
+          "vozactiva/pitch#2"
+        ],
+        "vectorial": [
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#4",
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#4",
+          "vozactiva/metricas#1",
+          "vozactiva/pitch#1",
+          "vozactiva/pitch#3",
+          "vozactiva/clientes-y-equipo#3",
+          "vozactiva/metricas#3",
+          "vozactiva/clientes-y-equipo#2"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#4",
+          "vozactiva/tecnologia#1",
+          "vozactiva/pitch#2"
+        ],
+        "vectorial": [
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#4",
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#4"
+        ],
+        "hibrido": [
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#4",
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#4"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "exacta",
+      "consulta": "Nota 3 margen bruto",
+      "relevantes": [
+        "vozactiva/finanzas#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/finanzas#2",
+          "vozactiva/pitch#3",
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#3",
+          "vozactiva/finanzas#4",
+          "vozactiva/metricas#1"
+        ],
+        "vectorial": [
+          "vozactiva/finanzas#2",
+          "vozactiva/pitch#3",
+          "vozactiva/finanzas#4",
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/finanzas#3",
+          "vozactiva/metricas#1",
+          "vozactiva/finanzas#1",
+          "vozactiva/metricas#3",
+          "vozactiva/pitch#1",
+          "vozactiva/tecnologia#3"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/finanzas#2",
+          "vozactiva/pitch#3",
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#3"
+        ],
+        "vectorial": [
+          "vozactiva/finanzas#2",
+          "vozactiva/pitch#3",
+          "vozactiva/finanzas#4",
+          "vozactiva/clientes-y-equipo#1"
+        ],
+        "hibrido": [
+          "vozactiva/finanzas#2",
+          "vozactiva/pitch#3",
+          "vozactiva/finanzas#4",
+          "vozactiva/clientes-y-equipo#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "cobros por única vez sumados al ingreso mensual",
+      "relevantes": [
+        "vozactiva/metricas#1",
+        "vozactiva/metricas#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#1",
+          "vozactiva/pitch#1",
+          "vozactiva/finanzas#3",
+          "vozactiva/metricas#3",
+          "vozactiva/pitch#3",
+          "vozactiva/metricas#4",
+          "vozactiva/finanzas#4"
+        ],
+        "vectorial": [
+          "vozactiva/metricas#1",
+          "vozactiva/finanzas#1",
+          "vozactiva/finanzas#3",
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#3",
+          "vozactiva/finanzas#4",
+          "vozactiva/finanzas#2",
+          "vozactiva/tecnologia#3",
+          "vozactiva/metricas#4",
+          "vozactiva/clientes-y-equipo#1"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#1",
+          "vozactiva/pitch#1",
+          "vozactiva/finanzas#3"
+        ],
+        "vectorial": [
+          "vozactiva/metricas#1",
+          "vozactiva/finanzas#1",
+          "vozactiva/finanzas#3",
+          "vozactiva/metricas#2"
+        ],
+        "hibrido": [
+          "vozactiva/metricas#1",
+          "vozactiva/finanzas#3",
+          "vozactiva/metricas#2",
+          "vozactiva/metricas#3"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "qué pasa si el proveedor de IA sube los precios",
+      "relevantes": [
+        "vozactiva/tecnologia#3",
+        "vozactiva/tecnologia#4"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/tecnologia#3",
+          "vozactiva/tecnologia#4",
+          "vozactiva/pitch#2",
+          "vozactiva/tecnologia#1"
+        ],
+        "vectorial": [
+          "vozactiva/tecnologia#3",
+          "vozactiva/tecnologia#4",
+          "vozactiva/finanzas#1",
+          "vozactiva/pitch#1",
+          "vozactiva/pitch#2",
+          "vozactiva/clientes-y-equipo#1",
+          "vozactiva/tecnologia#2",
+          "vozactiva/metricas#4",
+          "vozactiva/finanzas#4",
+          "vozactiva/tecnologia#1"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/tecnologia#3",
+          "vozactiva/tecnologia#4",
+          "vozactiva/pitch#2",
+          "vozactiva/tecnologia#1"
+        ],
+        "vectorial": [
+          "vozactiva/tecnologia#3",
+          "vozactiva/tecnologia#4",
+          "vozactiva/finanzas#1",
+          "vozactiva/pitch#1"
+        ],
+        "hibrido": [
+          "vozactiva/tecnologia#3",
+          "vozactiva/tecnologia#4",
+          "vozactiva/pitch#2",
+          "vozactiva/tecnologia#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "vozactiva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "la directora de tecnología trabaja medio tiempo",
+      "relevantes": [
+        "vozactiva/tecnologia#5",
+        "vozactiva/clientes-y-equipo#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "vozactiva/tecnologia#5",
+          "vozactiva/tecnologia#1",
+          "vozactiva/tecnologia#2",
+          "vozactiva/tecnologia#4",
+          "vozactiva/tecnologia#3",
+          "vozactiva/finanzas#1"
+        ],
+        "vectorial": [
+          "vozactiva/tecnologia#5",
+          "vozactiva/clientes-y-equipo#2",
+          "vozactiva/clientes-y-equipo#3",
+          "vozactiva/tecnologia#2",
+          "vozactiva/pitch#4",
+          "vozactiva/finanzas#1",
+          "vozactiva/pitch#1",
+          "vozactiva/tecnologia#1",
+          "vozactiva/tecnologia#3",
+          "vozactiva/metricas#1"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "vozactiva/tecnologia#5",
+          "vozactiva/tecnologia#1",
+          "vozactiva/tecnologia#2",
+          "vozactiva/tecnologia#4"
+        ],
+        "vectorial": [
+          "vozactiva/tecnologia#5",
+          "vozactiva/clientes-y-equipo#2",
+          "vozactiva/clientes-y-equipo#3",
+          "vozactiva/tecnologia#2"
+        ],
+        "hibrido": [
+          "vozactiva/tecnologia#5",
+          "vozactiva/tecnologia#2",
+          "vozactiva/finanzas#1",
+          "vozactiva/tecnologia#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.5,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 0.5,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "lupacode"
+      ],
+      "tipo": "exacta",
+      "consulta": "créditos promocionales del proveedor",
+      "relevantes": [
+        "lupacode/tecnologia#4",
+        "lupacode/finanzas#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "lupacode/tecnologia#4",
+          "lupacode/finanzas#2",
+          "lupacode/tecnologia#5",
+          "lupacode/tecnologia#3"
+        ],
+        "vectorial": [
+          "lupacode/tecnologia#4",
+          "lupacode/finanzas#2",
+          "lupacode/tecnologia#3",
+          "lupacode/tecnologia#5",
+          "lupacode/metricas#2",
+          "lupacode/finanzas#1",
+          "lupacode/pitch#4",
+          "lupacode/pitch#3",
+          "lupacode/finanzas#3",
+          "lupacode/metricas#4"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "lupacode/tecnologia#4",
+          "lupacode/finanzas#2",
+          "lupacode/tecnologia#5",
+          "lupacode/tecnologia#3"
+        ],
+        "vectorial": [
+          "lupacode/tecnologia#4",
+          "lupacode/finanzas#2",
+          "lupacode/tecnologia#3",
+          "lupacode/tecnologia#5"
+        ],
+        "hibrido": [
+          "lupacode/tecnologia#4",
+          "lupacode/finanzas#2",
+          "lupacode/tecnologia#3",
+          "lupacode/tecnologia#5"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "lupacode"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "cuántos clientes se van cada mes",
+      "relevantes": [
+        "lupacode/metricas#4"
+      ],
+      "candidatos": {
+        "bm25": [
+          "lupacode/finanzas#1",
+          "lupacode/clientes-y-equipo#1",
+          "lupacode/tecnologia#2",
+          "lupacode/metricas#2",
+          "lupacode/metricas#4",
+          "lupacode/tecnologia#4",
+          "lupacode/clientes-y-equipo#3",
+          "lupacode/clientes-y-equipo#2"
+        ],
+        "vectorial": [
+          "lupacode/metricas#4",
+          "lupacode/metricas#2",
+          "lupacode/clientes-y-equipo#3",
+          "lupacode/clientes-y-equipo#1",
+          "lupacode/pitch#3",
+          "lupacode/metricas#3",
+          "lupacode/metricas#1",
+          "lupacode/finanzas#1",
+          "lupacode/finanzas#4",
+          "lupacode/finanzas#3"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "lupacode/finanzas#1",
+          "lupacode/clientes-y-equipo#1",
+          "lupacode/tecnologia#2",
+          "lupacode/metricas#2"
+        ],
+        "vectorial": [
+          "lupacode/metricas#4",
+          "lupacode/metricas#2",
+          "lupacode/clientes-y-equipo#3",
+          "lupacode/clientes-y-equipo#1"
+        ],
+        "hibrido": [
+          "lupacode/metricas#4",
+          "lupacode/metricas#2",
+          "lupacode/clientes-y-equipo#1",
+          "lupacode/clientes-y-equipo#3"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "anamnesis"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "cómo protegen la información de los pacientes",
+      "relevantes": [
+        "anamnesis/tecnologia#5"
+      ],
+      "candidatos": {
+        "bm25": [
+          "anamnesis/pitch#1"
+        ],
+        "vectorial": [
+          "anamnesis/tecnologia#5",
+          "anamnesis/pitch#2",
+          "anamnesis/tecnologia#1",
+          "anamnesis/metricas#4",
+          "anamnesis/pitch#1",
+          "anamnesis/pitch#3",
+          "anamnesis/tecnologia#4",
+          "anamnesis/finanzas#1",
+          "anamnesis/tecnologia#2",
+          "anamnesis/metricas#2"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "anamnesis/pitch#1"
+        ],
+        "vectorial": [
+          "anamnesis/tecnologia#5",
+          "anamnesis/pitch#2",
+          "anamnesis/tecnologia#1",
+          "anamnesis/metricas#4"
+        ],
+        "hibrido": [
+          "anamnesis/pitch#1",
+          "anamnesis/tecnologia#5",
+          "anamnesis/pitch#2",
+          "anamnesis/tecnologia#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "anamnesis"
+      ],
+      "tipo": "exacta",
+      "consulta": "Sanatorios del Plata",
+      "relevantes": [
+        "anamnesis/metricas#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "anamnesis/metricas#2"
+        ],
+        "vectorial": [
+          "anamnesis/metricas#2",
+          "anamnesis/metricas#4",
+          "anamnesis/finanzas#4",
+          "anamnesis/pitch#1",
+          "anamnesis/tecnologia#1",
+          "anamnesis/tecnologia#5",
+          "anamnesis/clientes-y-equipo#3",
+          "anamnesis/finanzas#1",
+          "anamnesis/pitch#3",
+          "anamnesis/finanzas#3"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "anamnesis/metricas#2"
+        ],
+        "vectorial": [
+          "anamnesis/metricas#2",
+          "anamnesis/metricas#4",
+          "anamnesis/finanzas#4",
+          "anamnesis/pitch#1"
+        ],
+        "hibrido": [
+          "anamnesis/metricas#2",
+          "anamnesis/metricas#4",
+          "anamnesis/finanzas#4",
+          "anamnesis/pitch#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "contralia"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "cuánto paga un cliente por año",
+      "relevantes": [
+        "contralia/pitch#4"
+      ],
+      "candidatos": {
+        "bm25": [
+          "contralia/pitch#4",
+          "contralia/tecnologia#5",
+          "contralia/clientes-y-equipo#1",
+          "contralia/pitch#2",
+          "contralia/pitch#3"
+        ],
+        "vectorial": [
+          "contralia/pitch#4",
+          "contralia/finanzas#1",
+          "contralia/metricas#1",
+          "contralia/tecnologia#3",
+          "contralia/finanzas#3",
+          "contralia/pitch#3",
+          "contralia/metricas#2",
+          "contralia/metricas#3",
+          "contralia/clientes-y-equipo#1",
+          "contralia/tecnologia#2"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "contralia/pitch#4",
+          "contralia/tecnologia#5",
+          "contralia/clientes-y-equipo#1",
+          "contralia/pitch#2"
+        ],
+        "vectorial": [
+          "contralia/pitch#4",
+          "contralia/finanzas#1",
+          "contralia/metricas#1",
+          "contralia/tecnologia#3"
+        ],
+        "hibrido": [
+          "contralia/pitch#4",
+          "contralia/pitch#3",
+          "contralia/clientes-y-equipo#1",
+          "contralia/finanzas#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "contralia"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "quiénes fundaron la empresa y qué experiencia tienen",
+      "relevantes": [
+        "contralia/clientes-y-equipo#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "contralia/clientes-y-equipo#2"
+        ],
+        "vectorial": [
+          "contralia/clientes-y-equipo#2",
+          "contralia/clientes-y-equipo#3",
+          "contralia/pitch#1",
+          "contralia/pitch#4",
+          "contralia/pitch#3",
+          "contralia/pitch#5",
+          "contralia/finanzas#4",
+          "contralia/pitch#6",
+          "contralia/pitch#2",
+          "contralia/finanzas#1"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "contralia/clientes-y-equipo#2"
+        ],
+        "vectorial": [
+          "contralia/clientes-y-equipo#2",
+          "contralia/clientes-y-equipo#3",
+          "contralia/pitch#1",
+          "contralia/pitch#4"
+        ],
+        "hibrido": [
+          "contralia/clientes-y-equipo#2",
+          "contralia/clientes-y-equipo#3",
+          "contralia/pitch#1",
+          "contralia/pitch#4"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "aulaviva"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "colegios que usan el producto sin pagar",
+      "relevantes": [
+        "aulaviva/carta-inversores#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "aulaviva/carta-inversores#2",
+          "aulaviva/pitch#3",
+          "aulaviva/carta-inversores#1"
+        ],
+        "vectorial": [
+          "aulaviva/carta-inversores#2",
+          "aulaviva/carta-inversores#1",
+          "aulaviva/pitch#3",
+          "aulaviva/pitch#1",
+          "aulaviva/pitch#2",
+          "aulaviva/pitch#4",
+          "aulaviva/carta-inversores#3",
+          "aulaviva/pitch#5",
+          "aulaviva/carta-inversores#4"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "aulaviva/carta-inversores#2",
+          "aulaviva/pitch#3",
+          "aulaviva/carta-inversores#1"
+        ],
+        "vectorial": [
+          "aulaviva/carta-inversores#2",
+          "aulaviva/carta-inversores#1",
+          "aulaviva/pitch#3",
+          "aulaviva/pitch#1"
+        ],
+        "hibrido": [
+          "aulaviva/carta-inversores#2",
+          "aulaviva/carta-inversores#1",
+          "aulaviva/pitch#3",
+          "aulaviva/pitch#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "mercado",
+        "fondo"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "trampas habituales en los costos de IA de una startup",
+      "relevantes": [
+        "mercado/costos-ia-referencia#3",
+        "fondo/tesis-de-inversion#4"
+      ],
+      "candidatos": {
+        "bm25": [
+          "mercado/costos-ia-referencia#3",
+          "mercado/costos-ia-referencia#4",
+          "mercado/costos-ia-referencia#1",
+          "mercado/costos-ia-referencia#2",
+          "fondo/tesis-de-inversion#4",
+          "fondo/tesis-de-inversion#2",
+          "mercado/contact-centers-latam#2",
+          "mercado/edtech-latam#4",
+          "mercado/edtech-latam#2",
+          "mercado/salud-digital-latam#4"
+        ],
+        "vectorial": [
+          "mercado/costos-ia-referencia#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/costos-ia-referencia#2",
+          "mercado/costos-ia-referencia#1",
+          "mercado/costos-ia-referencia#4",
+          "mercado/salud-digital-latam#2",
+          "mercado/legaltech-latam#2",
+          "mercado/herramientas-desarrollo-latam#4",
+          "mercado/edtech-latam#2",
+          "mercado/herramientas-desarrollo-latam#3"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "mercado/costos-ia-referencia#3",
+          "mercado/costos-ia-referencia#4",
+          "mercado/costos-ia-referencia#1",
+          "mercado/costos-ia-referencia#2"
+        ],
+        "vectorial": [
+          "mercado/costos-ia-referencia#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/costos-ia-referencia#2",
+          "mercado/costos-ia-referencia#1"
+        ],
+        "hibrido": [
+          "mercado/costos-ia-referencia#3",
+          "mercado/costos-ia-referencia#2",
+          "mercado/costos-ia-referencia#1",
+          "mercado/costos-ia-referencia#4"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.5,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 0.5,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 0.5,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "mercado",
+        "fondo"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "cuántas clínicas podrían comprar el producto",
+      "relevantes": [
+        "mercado/salud-digital-latam#1"
+      ],
+      "candidatos": {
+        "bm25": [
+          "mercado/salud-digital-latam#1",
+          "mercado/salud-digital-latam#3",
+          "fondo/tesis-de-inversion#1",
+          "fondo/tesis-de-inversion#4",
+          "fondo/tesis-de-inversion#2"
+        ],
+        "vectorial": [
+          "mercado/salud-digital-latam#1",
+          "mercado/salud-digital-latam#2",
+          "mercado/legaltech-latam#1",
+          "mercado/contact-centers-latam#3",
+          "mercado/herramientas-desarrollo-latam#1",
+          "mercado/edtech-latam#2",
+          "mercado/contact-centers-latam#1",
+          "mercado/salud-digital-latam#4",
+          "mercado/edtech-latam#1",
+          "mercado/legaltech-latam#4"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "mercado/salud-digital-latam#1",
+          "mercado/salud-digital-latam#3",
+          "fondo/tesis-de-inversion#1",
+          "fondo/tesis-de-inversion#4"
+        ],
+        "vectorial": [
+          "mercado/salud-digital-latam#1",
+          "mercado/salud-digital-latam#2",
+          "mercado/legaltech-latam#1",
+          "mercado/contact-centers-latam#3"
+        ],
+        "hibrido": [
+          "mercado/salud-digital-latam#1",
+          "mercado/salud-digital-latam#2",
+          "mercado/legaltech-latam#1",
+          "mercado/contact-centers-latam#3"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "mercado",
+        "fondo"
+      ],
+      "tipo": "exacta",
+      "consulta": "LTV/CAC mínimo que exige el fondo",
+      "relevantes": [
+        "fondo/tesis-de-inversion#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "fondo/tesis-de-inversion#2",
+          "fondo/tesis-de-inversion#5",
+          "fondo/tesis-de-inversion#1",
+          "fondo/tesis-de-inversion#3",
+          "fondo/tesis-de-inversion#4"
+        ],
+        "vectorial": [
+          "fondo/tesis-de-inversion#2",
+          "fondo/tesis-de-inversion#3",
+          "fondo/tesis-de-inversion#4",
+          "fondo/tesis-de-inversion#1",
+          "fondo/tesis-de-inversion#5",
+          "mercado/costos-ia-referencia#4",
+          "mercado/contact-centers-latam#3",
+          "mercado/costos-ia-referencia#3",
+          "mercado/edtech-latam#3",
+          "mercado/legaltech-latam#4"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "fondo/tesis-de-inversion#2",
+          "fondo/tesis-de-inversion#5",
+          "fondo/tesis-de-inversion#1",
+          "fondo/tesis-de-inversion#3"
+        ],
+        "vectorial": [
+          "fondo/tesis-de-inversion#2",
+          "fondo/tesis-de-inversion#3",
+          "fondo/tesis-de-inversion#4",
+          "fondo/tesis-de-inversion#1"
+        ],
+        "hibrido": [
+          "fondo/tesis-de-inversion#2",
+          "fondo/tesis-de-inversion#3",
+          "fondo/tesis-de-inversion#4",
+          "fondo/tesis-de-inversion#1"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "mercado",
+        "fondo"
+      ],
+      "tipo": "parafrasis",
+      "consulta": "qué parte de las pruebas gratis en escuelas termina pagando",
+      "relevantes": [
+        "mercado/edtech-latam#3"
+      ],
+      "candidatos": {
+        "bm25": [
+          "fondo/tesis-de-inversion#1",
+          "mercado/edtech-latam#4",
+          "mercado/edtech-latam#2",
+          "mercado/edtech-latam#1",
+          "mercado/edtech-latam#3"
+        ],
+        "vectorial": [
+          "mercado/edtech-latam#3",
+          "mercado/edtech-latam#2",
+          "mercado/costos-ia-referencia#3",
+          "mercado/edtech-latam#1",
+          "mercado/salud-digital-latam#2",
+          "mercado/herramientas-desarrollo-latam#2",
+          "fondo/tesis-de-inversion#2",
+          "mercado/contact-centers-latam#3",
+          "fondo/tesis-de-inversion#4",
+          "mercado/legaltech-latam#2"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "fondo/tesis-de-inversion#1",
+          "mercado/edtech-latam#4",
+          "mercado/edtech-latam#2",
+          "mercado/edtech-latam#1"
+        ],
+        "vectorial": [
+          "mercado/edtech-latam#3",
+          "mercado/edtech-latam#2",
+          "mercado/costos-ia-referencia#3",
+          "mercado/edtech-latam#1"
+        ],
+        "hibrido": [
+          "mercado/edtech-latam#3",
+          "mercado/edtech-latam#2",
+          "mercado/edtech-latam#1",
+          "mercado/costos-ia-referencia#3"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    {
+      "ambitos": [
+        "mercado",
+        "fondo"
+      ],
+      "tipo": "exacta",
+      "consulta": "ticket anual de plataformas de agentes de voz",
+      "relevantes": [
+        "mercado/contact-centers-latam#2"
+      ],
+      "candidatos": {
+        "bm25": [
+          "mercado/contact-centers-latam#2",
+          "mercado/contact-centers-latam#4",
+          "mercado/legaltech-latam#2",
+          "mercado/salud-digital-latam#2",
+          "mercado/contact-centers-latam#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/contact-centers-latam#1",
+          "mercado/edtech-latam#4",
+          "mercado/costos-ia-referencia#1",
+          "mercado/herramientas-desarrollo-latam#3"
+        ],
+        "vectorial": [
+          "mercado/contact-centers-latam#2",
+          "mercado/contact-centers-latam#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/contact-centers-latam#1",
+          "mercado/contact-centers-latam#4",
+          "mercado/legaltech-latam#2",
+          "mercado/salud-digital-latam#2",
+          "mercado/costos-ia-referencia#1",
+          "mercado/herramientas-desarrollo-latam#3",
+          "mercado/costos-ia-referencia#2"
+        ]
+      },
+      "recuperados": {
+        "bm25": [
+          "mercado/contact-centers-latam#2",
+          "mercado/contact-centers-latam#4",
+          "mercado/legaltech-latam#2",
+          "mercado/salud-digital-latam#2"
+        ],
+        "vectorial": [
+          "mercado/contact-centers-latam#2",
+          "mercado/contact-centers-latam#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/contact-centers-latam#1"
+        ],
+        "hibrido": [
+          "mercado/contact-centers-latam#2",
+          "mercado/contact-centers-latam#3",
+          "mercado/herramientas-desarrollo-latam#2",
+          "mercado/contact-centers-latam#4"
+        ]
+      },
+      "metricas": {
+        "bm25": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "vectorial": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        },
+        "hibrido": {
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0
+        }
+      }
+    }
+  ]
+}

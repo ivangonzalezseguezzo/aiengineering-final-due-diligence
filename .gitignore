@@ -1,0 +1,24 @@
+# Secretos
+.env
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+
+# Salidas generadas en ejecución
+due_diligence/informes/
+due_diligence/trazas/

@@ -1,0 +1,19 @@
+# Metadatos del proyecto y versión de Python exigida. Las dependencias viven en requirements.txt
+# (las instala run.sh / run.ps1 / el Dockerfile); acá se leen de ese archivo para no duplicarlas.
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "due-diligence-intelligence"
+version = "8.0.0"
+description = "Sistema multi-agente de due diligence de startups de IA: RAG híbrido + supervisor + API async + HITL + trazas"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["app*", "due_diligence*"]

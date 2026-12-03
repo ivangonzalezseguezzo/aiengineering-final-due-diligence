@@ -1,0 +1,753 @@
+{
+  "fecha": "2026-12-03T16:02:21",
+  "resumen": {
+    "peticiones": 5,
+    "post_ms": {
+      "n": 5,
+      "p50": 406.9,
+      "p95": 409.78,
+      "max": 410.0
+    },
+    "espera_cola_s": {
+      "n": 5,
+      "p50": 2.0,
+      "p95": 2.0,
+      "max": 2.0
+    },
+    "ejecucion_s": {
+      "n": 5,
+      "p50": 275.73,
+      "p95": 300.0,
+      "max": 301.82
+    },
+    "total_s": {
+      "n": 5,
+      "p50": 288.1,
+      "p95": 306.0,
+      "max": 306.5
+    },
+    "costo_usd": {
+      "total": 0.104555,
+      "promedio_por_analisis": 0.020911
+    },
+    "llamadas_llm": {
+      "total": 59,
+      "promedio": 11.8
+    },
+    "criticos": 3,
+    "estados": {
+      "done": 5
+    },
+    "modelos": [
+      "gemini-3.5-flash-lite"
+    ],
+    "lectura_del_dashboard": {
+      "tokens_por_agente": {
+        "investigador": {
+          "valor": 143296,
+          "pct": 50.0
+        },
+        "critico": {
+          "valor": 85207,
+          "pct": 29.7
+        },
+        "analista": {
+          "valor": 58298,
+          "pct": 20.3
+        }
+      },
+      "segundos_por_nodo": {
+        "investigador": {
+          "valor": 539.7,
+          "pct": 39.7
+        },
+        "analista": {
+          "valor": 475.8,
+          "pct": 35.0
+        },
+        "critico": {
+          "valor": 330.0,
+          "pct": 24.3
+        },
+        "supervisor": {
+          "valor": 4.4,
+          "pct": 0.3
+        },
+        "cierre": {
+          "valor": 4.0,
+          "pct": 0.3
+        },
+        "aprobacion": {
+          "valor": 2.8,
+          "pct": 0.2
+        },
+        "validador": {
+          "valor": 1.5,
+          "pct": 0.1
+        },
+        "triage": {
+          "valor": 0.8,
+          "pct": 0.1
+        },
+        "informe": {
+          "valor": 0.8,
+          "pct": 0.1
+        }
+      }
+    }
+  },
+  "analisis": [
+    {
+      "startup": "vozactiva",
+      "job_id": "4c941ae5598c48d79734e0e74eca860d",
+      "estado": "done",
+      "recomendacion": "NO AVANZAR",
+      "critico": false,
+      "decision_final": "EMITIDA SIN PAUSA",
+      "motivos_criticidad": [
+        "descarte claro: NO AVANZAR con score 41, a más de 5 puntos de cualquier umbral y con la validación sin salvedades"
+      ],
+      "error": null,
+      "post_ms": 158.8,
+      "espera_cola_s": 1.0,
+      "ejecucion_s": 301.82,
+      "hasta_decision_s": 306.5,
+      "total_s": 306.5,
+      "llamadas_llm": 11,
+      "tokens_entrada": 51460,
+      "tokens_salida": 2952,
+      "costo_usd": 0.021179,
+      "ejecuciones": [
+        {
+          "tipo": "iniciar",
+          "inicio": "2026-12-03T15:57:15-03:00",
+          "fin": "2026-12-03T16:02:17-03:00",
+          "latencia_s": 301.82,
+          "duracion_por_nodo_s": {
+            "supervisor": 0.66,
+            "investigador": 107.31,
+            "analista": 146.4,
+            "critico": 45.21,
+            "validador": 0.3,
+            "informe": 0.16,
+            "triage": 0.16,
+            "cierre": 1.05
+          },
+          "uso_llm": {
+            "por_agente": {
+              "analista": {
+                "llamadas": 4,
+                "tokens_entrada": 12194,
+                "tokens_salida": 675,
+                "tokens_cache": 0
+              },
+              "critico": {
+                "llamadas": 3,
+                "tokens_entrada": 11792,
+                "tokens_salida": 529,
+                "tokens_cache": 2011
+              },
+              "investigador": {
+                "llamadas": 4,
+                "tokens_entrada": 27474,
+                "tokens_salida": 1748,
+                "tokens_cache": 4058
+              }
+            },
+            "por_modelo": {
+              "gemini-3.5-flash-lite": {
+                "llamadas": 11,
+                "tokens_entrada": 51460,
+                "tokens_salida": 2952,
+                "tokens_cache": 6069
+              }
+            },
+            "por_agente_modelo": {
+              "analista": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 12194,
+                  "tokens_salida": 675,
+                  "tokens_cache": 0
+                }
+              },
+              "critico": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 3,
+                  "tokens_entrada": 11792,
+                  "tokens_salida": 529,
+                  "tokens_cache": 2011
+                }
+              },
+              "investigador": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 27474,
+                  "tokens_salida": 1748,
+                  "tokens_cache": 4058
+                }
+              }
+            },
+            "total": {
+              "llamadas": 11,
+              "tokens_entrada": 51460,
+              "tokens_salida": 2952,
+              "tokens_cache": 6069
+            }
+          },
+          "costo": {
+            "total_usd": 0.021179,
+            "por_modelo": {
+              "gemini-3.5-flash-lite": 0.021179
+            },
+            "sin_precio": [],
+            "por_agente": {
+              "investigador": 0.011517,
+              "analista": 0.005346,
+              "critico": 0.004317
+            }
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "startup": "contralia",
+      "job_id": "e0db2fa94ce54fea91e3dc48f33e8603",
+      "estado": "done",
+      "recomendacion": "AVANZAR A COMITÉ",
+      "critico": true,
+      "decision_final": "APROBADA",
+      "motivos_criticidad": [
+        "recomendación positiva (AVANZAR A COMITÉ): compromete capital o avanza de etapa"
+      ],
+      "error": null,
+      "post_ms": 410.0,
+      "espera_cola_s": 2.0,
+      "ejecucion_s": 275.73,
+      "hasta_decision_s": 282.1,
+      "total_s": 288.1,
+      "llamadas_llm": 14,
+      "tokens_entrada": 68702,
+      "tokens_salida": 3168,
+      "costo_usd": 0.024176,
+      "ejecuciones": [
+        {
+          "tipo": "iniciar",
+          "inicio": "2026-12-03T15:57:16-03:00",
+          "fin": "2026-12-03T16:01:52-03:00",
+          "latencia_s": 275.73,
+          "duracion_por_nodo_s": {
+            "supervisor": 0.98,
+            "investigador": 97.44,
+            "analista": 103.35,
+            "critico": 72.27,
+            "validador": 0.32,
+            "informe": 0.15,
+            "triage": 0.15
+          },
+          "uso_llm": {
+            "por_agente": {
+              "analista": {
+                "llamadas": 4,
+                "tokens_entrada": 12350,
+                "tokens_salida": 796,
+                "tokens_cache": 0
+              },
+              "critico": {
+                "llamadas": 6,
+                "tokens_entrada": 28410,
+                "tokens_salida": 589,
+                "tokens_cache": 8023
+              },
+              "investigador": {
+                "llamadas": 4,
+                "tokens_entrada": 27942,
+                "tokens_salida": 1783,
+                "tokens_cache": 8105
+              }
+            },
+            "por_modelo": {
+              "gemini-3.5-flash-lite": {
+                "llamadas": 14,
+                "tokens_entrada": 68702,
+                "tokens_salida": 3168,
+                "tokens_cache": 16128
+              }
+            },
+            "por_agente_modelo": {
+              "analista": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 12350,
+                  "tokens_salida": 796,
+                  "tokens_cache": 0
+                }
+              },
+              "critico": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 6,
+                  "tokens_entrada": 28410,
+                  "tokens_salida": 589,
+                  "tokens_cache": 8023
+                }
+              },
+              "investigador": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 27942,
+                  "tokens_salida": 1783,
+                  "tokens_cache": 8105
+                }
+              }
+            },
+            "total": {
+              "llamadas": 14,
+              "tokens_entrada": 68702,
+              "tokens_salida": 3168,
+              "tokens_cache": 16128
+            }
+          },
+          "costo": {
+            "total_usd": 0.024176,
+            "por_modelo": {
+              "gemini-3.5-flash-lite": 0.024176
+            },
+            "sin_precio": [],
+            "por_agente": {
+              "investigador": 0.010652,
+              "critico": 0.007829,
+              "analista": 0.005695
+            }
+          },
+          "error": null
+        },
+        {
+          "tipo": "reanudar",
+          "inicio": "2026-12-03T16:01:57-03:00",
+          "fin": "2026-12-03T16:02:00-03:00",
+          "latencia_s": 2.76,
+          "duracion_por_nodo_s": {
+            "aprobacion": 0.93,
+            "cierre": 0.62
+          },
+          "uso_llm": {
+            "por_agente": {},
+            "por_modelo": {},
+            "por_agente_modelo": {},
+            "total": {
+              "llamadas": 0,
+              "tokens_entrada": 0,
+              "tokens_salida": 0,
+              "tokens_cache": 0
+            }
+          },
+          "costo": {
+            "total_usd": 0,
+            "por_modelo": {},
+            "sin_precio": [],
+            "por_agente": {}
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "startup": "aulaviva",
+      "job_id": "23ce1bbc768f4029a5d1694928b1e18b",
+      "estado": "done",
+      "recomendacion": "SIN RECOMENDACIÓN",
+      "critico": false,
+      "decision_final": "EMITIDA SIN PAUSA",
+      "motivos_criticidad": [
+        "abstención: no hay una decisión de capital que aprobar; el informe deriva a un analista y pide los datos faltantes"
+      ],
+      "error": null,
+      "post_ms": 408.9,
+      "espera_cola_s": 2.0,
+      "ejecucion_s": 269.95,
+      "hasta_decision_s": 275.2,
+      "total_s": 275.2,
+      "llamadas_llm": 10,
+      "tokens_entrada": 36161,
+      "tokens_salida": 2121,
+      "costo_usd": 0.015609,
+      "ejecuciones": [
+        {
+          "tipo": "iniciar",
+          "inicio": "2026-12-03T15:57:16-03:00",
+          "fin": "2026-12-03T16:01:46-03:00",
+          "latencia_s": 269.95,
+          "duracion_por_nodo_s": {
+            "supervisor": 1.3,
+            "investigador": 127.7,
+            "analista": 38.56,
+            "critico": 99.77,
+            "validador": 0.31,
+            "informe": 0.16,
+            "triage": 0.16,
+            "cierre": 1.08
+          },
+          "uso_llm": {
+            "por_agente": {
+              "analista": {
+                "llamadas": 2,
+                "tokens_entrada": 5111,
+                "tokens_salida": 385,
+                "tokens_cache": 0
+              },
+              "critico": {
+                "llamadas": 3,
+                "tokens_entrada": 11744,
+                "tokens_salida": 587,
+                "tokens_cache": 2005
+              },
+              "investigador": {
+                "llamadas": 5,
+                "tokens_entrada": 19306,
+                "tokens_salida": 1149,
+                "tokens_cache": 0
+              }
+            },
+            "por_modelo": {
+              "gemini-3.5-flash-lite": {
+                "llamadas": 10,
+                "tokens_entrada": 36161,
+                "tokens_salida": 2121,
+                "tokens_cache": 2005
+              }
+            },
+            "por_agente_modelo": {
+              "analista": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 2,
+                  "tokens_entrada": 5111,
+                  "tokens_salida": 385,
+                  "tokens_cache": 0
+                }
+              },
+              "critico": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 3,
+                  "tokens_entrada": 11744,
+                  "tokens_salida": 587,
+                  "tokens_cache": 2005
+                }
+              },
+              "investigador": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 5,
+                  "tokens_entrada": 19306,
+                  "tokens_salida": 1149,
+                  "tokens_cache": 0
+                }
+              }
+            },
+            "total": {
+              "llamadas": 10,
+              "tokens_entrada": 36161,
+              "tokens_salida": 2121,
+              "tokens_cache": 2005
+            }
+          },
+          "costo": {
+            "total_usd": 0.015609,
+            "por_modelo": {
+              "gemini-3.5-flash-lite": 0.015609
+            },
+            "sin_precio": [],
+            "por_agente": {
+              "investigador": 0.008664,
+              "critico": 0.004449,
+              "analista": 0.002496
+            }
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "startup": "anamnesis",
+      "job_id": "3c45931826324c58bb19f0a34bc155a3",
+      "estado": "done",
+      "recomendacion": "PROFUNDIZAR",
+      "critico": true,
+      "decision_final": "APROBADA",
+      "motivos_criticidad": [
+        "recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa",
+        "zona de ambigüedad: score 66 a 4 puntos del umbral 70"
+      ],
+      "error": null,
+      "post_ms": 406.5,
+      "espera_cola_s": 2.0,
+      "ejecucion_s": 220.83,
+      "hasta_decision_s": 225.5,
+      "total_s": 231.5,
+      "llamadas_llm": 12,
+      "tokens_entrada": 56767,
+      "tokens_salida": 3229,
+      "costo_usd": 0.02182,
+      "ejecuciones": [
+        {
+          "tipo": "iniciar",
+          "inicio": "2026-12-03T15:57:16-03:00",
+          "fin": "2026-12-03T16:00:57-03:00",
+          "latencia_s": 220.83,
+          "duracion_por_nodo_s": {
+            "supervisor": 0.71,
+            "investigador": 65.5,
+            "analista": 89.28,
+            "critico": 62.98,
+            "validador": 0.31,
+            "informe": 0.15,
+            "triage": 0.16
+          },
+          "uso_llm": {
+            "por_agente": {
+              "analista": {
+                "llamadas": 4,
+                "tokens_entrada": 12481,
+                "tokens_salida": 1036,
+                "tokens_cache": 0
+              },
+              "critico": {
+                "llamadas": 4,
+                "tokens_entrada": 17877,
+                "tokens_salida": 427,
+                "tokens_cache": 0
+              },
+              "investigador": {
+                "llamadas": 4,
+                "tokens_entrada": 26409,
+                "tokens_salida": 1766,
+                "tokens_cache": 12157
+              }
+            },
+            "por_modelo": {
+              "gemini-3.5-flash-lite": {
+                "llamadas": 12,
+                "tokens_entrada": 56767,
+                "tokens_salida": 3229,
+                "tokens_cache": 12157
+              }
+            },
+            "por_agente_modelo": {
+              "analista": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 12481,
+                  "tokens_salida": 1036,
+                  "tokens_cache": 0
+                }
+              },
+              "critico": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 17877,
+                  "tokens_salida": 427,
+                  "tokens_cache": 0
+                }
+              },
+              "investigador": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 26409,
+                  "tokens_salida": 1766,
+                  "tokens_cache": 12157
+                }
+              }
+            },
+            "total": {
+              "llamadas": 12,
+              "tokens_entrada": 56767,
+              "tokens_salida": 3229,
+              "tokens_cache": 12157
+            }
+          },
+          "costo": {
+            "total_usd": 0.02182,
+            "por_modelo": {
+              "gemini-3.5-flash-lite": 0.02182
+            },
+            "sin_precio": [],
+            "por_agente": {
+              "investigador": 0.009055,
+              "critico": 0.006431,
+              "analista": 0.006334
+            }
+          },
+          "error": null
+        },
+        {
+          "tipo": "reanudar",
+          "inicio": "2026-12-03T16:01:01-03:00",
+          "fin": "2026-12-03T16:01:04-03:00",
+          "latencia_s": 2.78,
+          "duracion_por_nodo_s": {
+            "aprobacion": 0.95,
+            "cierre": 0.61
+          },
+          "uso_llm": {
+            "por_agente": {},
+            "por_modelo": {},
+            "por_agente_modelo": {},
+            "total": {
+              "llamadas": 0,
+              "tokens_entrada": 0,
+              "tokens_salida": 0,
+              "tokens_cache": 0
+            }
+          },
+          "costo": {
+            "total_usd": 0,
+            "por_modelo": {},
+            "sin_precio": [],
+            "por_agente": {}
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "startup": "lupacode",
+      "job_id": "7ea87208718547c9b341eaab6a43ef24",
+      "estado": "done",
+      "recomendacion": "PROFUNDIZAR",
+      "critico": true,
+      "decision_final": "APROBADA",
+      "motivos_criticidad": [
+        "recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa"
+      ],
+      "error": null,
+      "post_ms": 406.9,
+      "espera_cola_s": 2.0,
+      "ejecucion_s": 292.7,
+      "hasta_decision_s": 298.0,
+      "total_s": 304.0,
+      "llamadas_llm": 12,
+      "tokens_entrada": 59095,
+      "tokens_salida": 3146,
+      "costo_usd": 0.021771,
+      "ejecuciones": [
+        {
+          "tipo": "iniciar",
+          "inicio": "2026-12-03T15:57:16-03:00",
+          "fin": "2026-12-03T16:02:08-03:00",
+          "latencia_s": 292.7,
+          "duracion_por_nodo_s": {
+            "supervisor": 0.76,
+            "investigador": 141.79,
+            "analista": 98.16,
+            "critico": 49.8,
+            "validador": 0.3,
+            "informe": 0.15,
+            "triage": 0.16
+          },
+          "uso_llm": {
+            "por_agente": {
+              "analista": {
+                "llamadas": 4,
+                "tokens_entrada": 12470,
+                "tokens_salida": 800,
+                "tokens_cache": 0
+              },
+              "critico": {
+                "llamadas": 3,
+                "tokens_entrada": 12806,
+                "tokens_salida": 446,
+                "tokens_cache": 2010
+              },
+              "investigador": {
+                "llamadas": 5,
+                "tokens_entrada": 33819,
+                "tokens_salida": 1900,
+                "tokens_cache": 12147
+              }
+            },
+            "por_modelo": {
+              "gemini-3.5-flash-lite": {
+                "llamadas": 12,
+                "tokens_entrada": 59095,
+                "tokens_salida": 3146,
+                "tokens_cache": 14157
+              }
+            },
+            "por_agente_modelo": {
+              "analista": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 4,
+                  "tokens_entrada": 12470,
+                  "tokens_salida": 800,
+                  "tokens_cache": 0
+                }
+              },
+              "critico": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 3,
+                  "tokens_entrada": 12806,
+                  "tokens_salida": 446,
+                  "tokens_cache": 2010
+                }
+              },
+              "investigador": {
+                "gemini-3.5-flash-lite": {
+                  "llamadas": 5,
+                  "tokens_entrada": 33819,
+                  "tokens_salida": 1900,
+                  "tokens_cache": 12147
+                }
+              }
+            },
+            "total": {
+              "llamadas": 12,
+              "tokens_entrada": 59095,
+              "tokens_salida": 3146,
+              "tokens_cache": 14157
+            }
+          },
+          "costo": {
+            "total_usd": 0.021771,
+            "por_modelo": {
+              "gemini-3.5-flash-lite": 0.021771
+            },
+            "sin_precio": [],
+            "por_agente": {
+              "investigador": 0.011616,
+              "analista": 0.005741,
+              "critico": 0.004414
+            }
+          },
+          "error": null
+        },
+        {
+          "tipo": "reanudar",
+          "inicio": "2026-12-03T16:02:13-03:00",
+          "fin": "2026-12-03T16:02:16-03:00",
+          "latencia_s": 2.77,
+          "duracion_por_nodo_s": {
+            "aprobacion": 0.93,
+            "cierre": 0.61
+          },
+          "uso_llm": {
+            "por_agente": {},
+            "por_modelo": {},
+            "por_agente_modelo": {},
+            "total": {
+              "llamadas": 0,
+              "tokens_entrada": 0,
+              "tokens_salida": 0,
+              "tokens_cache": 0
+            }
+          },
+          "costo": {
+            "total_usd": 0,
+            "por_modelo": {},
+            "sin_precio": [],
+            "por_agente": {}
+          },
+          "error": null
+        }
+      ]
+    }
+  ]
+}

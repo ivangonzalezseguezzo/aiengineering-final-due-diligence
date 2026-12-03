@@ -1,0 +1,49 @@
+16:06:02 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+16:06:03 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+16:06:04 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+16:06:04 | INFO     | langgraph.checkpoint.redis.aio | Redis client is a standalone client
+16:06:04 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+16:06:08 | INFO     | due_diligence.busqueda_web | Sin TAVILY_API_KEY: buscar_mercado usa el corpus local de mercado
+16:06:10 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+16:06:10 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+16:06:11 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+16:06:11 | INFO     | pinecone.async_client.async_index | Describing index stats
+16:06:12 | INFO     | due_diligence.rag | RAG híbrido listo: Pinecone 'due-diligence-final/corpus' (120 vectores, gemini:gemini-embedding-001:768) + BM25, RRF c=60 pesos 0.20/0.80
+16:06:12 | INFO     | app.worker | Worker listo: hasta 5 jobs simultáneos
+16:06:13 | INFO     | app.worker | Job fffda454 (anamnesis) tomado de la cola: iniciar -> running
+16:06:14 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+16:06:25 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4c-d42b-74b5-b072-d83800a2e033.')
+16:06:25 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+16:06:28 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4c-fb8c-73ab-9392-15c369d19c60.')
+16:06:28 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_hallazgos
+16:06:33 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-0a10-764b-b1f0-d777fc1e3372.')
+16:06:33 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_hallazgos
+16:06:38 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-1c79-7455-8c62-c671bd3a0f4d.')
+16:06:38 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+16:06:47 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-3254-76af-aad9-a597c86caf24.')
+16:06:47 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+16:06:48 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-53d0-7169-8cf5-075fa10dc9a5.')
+16:06:48 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+16:07:00 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-57d5-7120-a659-7870581dc3d8.')
+16:07:00 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+16:07:08 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-8496-760b-bdd4-1511f75372e2.')
+16:07:08 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+16:07:09 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-a56f-743e-aa11-e58a588e7b62.')
+16:07:09 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:07:10 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:07:10 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:07:10 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:07:10 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:07:16 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-ae50-7215-a901-bb252a5dfb73.')
+16:07:16 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+16:07:21 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-c613-77f4-a538-c0280b8963f8.')
+16:07:21 | INFO     | due_diligence.agents.react | critico, ronda 3: registrar_observaciones
+16:07:26 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-d726-73bd-b62b-fc17f1cbe6c8.')
+16:07:26 | INFO     | due_diligence.agents.react | critico, ronda 4: registrar_observaciones
+16:07:31 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4d-ec5a-7008-8586-51fbc316be25.')
+16:07:31 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+16:07:34 | INFO     | app.worker | Job fffda454: PROFUNDIZAR, caso crítico (recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa; zona de ambigüedad: score 66 a 4 puntos del umbral 70) -> awaiting_approval; checkpoint en Redis
+16:08:36 | WARNING  | app.worker | Job fffda454: venció el plazo de aprobación (0.0167 h) -> expired
+16:09:31 | INFO     | app.worker | Job fffda454 (anamnesis) tomado de la cola: reanudar -> running
+16:09:32 | INFO     | app.worker | Job fffda454: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+16:09:36 | INFO     | app.worker | Job fffda454: PROFUNDIZAR -> done (aprobada por el comité)

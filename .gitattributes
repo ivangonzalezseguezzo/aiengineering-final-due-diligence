@@ -1,0 +1,3 @@
+# run.sh tiene que conservar LF aunque se clone en Windows (si no, bash falla con "")
+*.sh text eol=lf
+Dockerfile text eol=lf

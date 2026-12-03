@@ -1,0 +1,46 @@
+16:04:01 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+16:04:03 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+16:04:03 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+16:04:03 | INFO     | langgraph.checkpoint.redis.aio | Redis client is a standalone client
+16:04:03 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+16:04:06 | INFO     | due_diligence.busqueda_web | Sin TAVILY_API_KEY: buscar_mercado usa el corpus local de mercado
+16:04:11 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+16:04:13 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+16:04:13 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+16:04:13 | INFO     | pinecone.async_client.async_index | Describing index stats
+16:04:14 | INFO     | due_diligence.rag | RAG híbrido listo: Pinecone 'due-diligence-final/corpus' (120 vectores, gemini:gemini-embedding-001:768) + BM25, RRF c=60 pesos 0.20/0.80
+16:04:14 | WARNING  | app.worker | Se recuperaron 1 mensajes que un worker anterior no terminó
+16:04:14 | INFO     | app.worker | Worker listo: hasta 5 jobs simultáneos
+16:04:16 | INFO     | app.worker | Job d236c6b7 (contralia) tomado de la cola: iniciar -> running
+16:04:17 | WARNING  | app.worker | Job d236c6b7: el hilo quedó a mitad de camino; se retoma desde el último checkpoint (próximo: analista)
+16:04:29 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-0c08-73f2-958b-3133b1495645.')
+16:04:29 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+16:04:34 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-36ff-72be-a684-5522086943ec.')
+16:04:34 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+16:04:40 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-4b53-74cc-8607-dfe91e805b70.')
+16:04:40 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+16:04:44 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-61e0-7286-ac90-88593b21b22e.')
+16:04:44 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+16:04:51 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-75be-72dd-b819-c8015fe62926.')
+16:04:51 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:04:51 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:04:51 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:04:51 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:04:54 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_error callback: TracerException('No indexed run ID 01a23d4b-91fe-718a-89ad-9fcc353e828a.')
+16:04:58 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_error callback: TracerException('No indexed run ID 01a23d4b-97fc-7755-94cf-73257d9591a7.')
+16:05:07 | WARNING  | due_diligence.llm | Llamada al LLM fallida (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) -> se reintenta
+16:05:10 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-d255-748b-b819-7ac0401549fd.')
+16:05:10 | INFO     | due_diligence.agents.react | critico, ronda 2: buscar_evidencia
+16:05:10 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:05:16 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-dbc6-75f4-a4fb-48660894ac21.')
+16:05:16 | INFO     | due_diligence.agents.react | critico, ronda 3: registrar_observaciones
+16:05:21 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4b-eeb6-762a-990b-56ad9a9be64e.')
+16:05:21 | INFO     | due_diligence.agents.react | critico, ronda 4: registrar_observaciones
+16:05:25 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4c-01f5-7758-a1c7-e7d0137bfa26.')
+16:05:25 | INFO     | due_diligence.agents.react | critico, ronda 5: registrar_observaciones
+16:05:30 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d4c-1452-76a8-8026-023de9b2656e.')
+16:05:31 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+16:05:34 | INFO     | app.worker | Job d236c6b7: AVANZAR A COMITÉ, caso crítico (recomendación positiva (AVANZAR A COMITÉ): compromete capital o avanza de etapa) -> awaiting_approval; checkpoint en Redis
+16:05:36 | INFO     | app.worker | Job d236c6b7 (contralia) tomado de la cola: reanudar -> running
+16:05:37 | INFO     | app.worker | Job d236c6b7: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+16:05:40 | INFO     | app.worker | Job d236c6b7: AVANZAR A COMITÉ -> done (aprobada por el comité)

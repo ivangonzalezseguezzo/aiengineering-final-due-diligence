@@ -1,0 +1,26 @@
+Llamada al LLM fallida (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) -> se reintenta
+[paso 1] supervisor → investigador: Resolvé este punto de la rúbrica: El investigador todavía no entregó datos.
+           motivo: Orden natural de la rúbrica: El investigador todavía no entregó datos. [guarda: decisión determinística, sin LLM]
+    investigador: v1: 21 métricas ancladas, 3 hallazgos, 1 registros rechazados
+[paso 2] supervisor → analista: Resolvé este punto de la rúbrica: El analista todavía no calculó.
+           motivo: Orden natural de la rúbrica: El analista todavía no calculó. [guarda: decisión determinística, sin LLM]
+    analista: v1: costo LLM USD 6.600/mes (13,8 % del MRR) · margen 62,3 % · LTV/CAC 2,60 · payback 19,3 m · runway 10,0 m · score 68,0 (profundizar); 0 llamadas rechazadas por falta de respaldo
+[paso 3] supervisor → critico: Resolvé este punto de la rúbrica: El crítico todavía no auditó el análisis.
+           motivo: Orden natural de la rúbrica: El crítico todavía no auditó el análisis. [guarda: decisión determinística, sin LLM]
+    critico: v1 (auditó el análisis v1): 0 red flags (0 altas), 0 discrepancias declarado/calculado, 0 correcciones nuevas
+[paso 4] supervisor → finalizar
+           motivo: La rúbrica no tiene puntos pendientes: se cierra. [guarda: decisión determinística, sin LLM]
+    validador: aprobada (intento 1, 0 advertencias)
+    informe: PROFUNDIZAR (score 68,0/100 (banda: profundizar))
+    triage: riesgo alto; recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa; zona de ambigüedad: score 68 a 2 puntos del umbral 70
+
+⏸ PAUSA (alto): PROFUNDIZAR · score 68.0 · motivos: ['recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa', 'zona de ambigüedad: score 68 a 2 puntos del umbral 70']
+
+    aprobacion: analisis_local: aprobar — Decisión automática del análisis local.
+    cierre: recomendación PROFUNDIZAR aprobada por el comité
+
+Decisión final: APROBADA · recomendación PROFUNDIZAR
+Llamadas al LLM: {'llamadas': 15, 'tokens_entrada': 61697, 'tokens_salida': 3238, 'tokens_cache': 14122} · por agente: {'analista': 4, 'critico': 5, 'investigador': 6}
+Por modelo: {'gemini-3.1-flash-lite': {'llamadas': 1, 'tokens_entrada': 0, 'tokens_salida': 0, 'tokens_cache': 0}, 'gemini-3.5-flash-lite': {'llamadas': 14, 'tokens_entrada': 61697, 'tokens_salida': 3238, 'tokens_cache': 14122}}
+Costo (plan pago): {'total_usd': 0.022791, 'por_modelo': {'gemini-3.1-flash-lite': 0.0, 'gemini-3.5-flash-lite': 0.022791}, 'sin_precio': []} · 79.5 s
+Informe: evidencia\local-anamnesis.md

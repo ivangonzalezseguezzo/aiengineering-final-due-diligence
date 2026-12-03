@@ -1,0 +1,23 @@
+INFO:     Started server process [23576]
+INFO:     Waiting for application startup.
+15:36:37 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+15:36:37 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54447 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54451 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54453 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54462 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53819 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53823 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53825 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53827 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58245 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53458 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54909 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54913 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54921 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55024 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55027 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55029 - "POST /tasks/5142bd47a46a492e83e2907d2bdac5de/approve HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55035 - "GET /tasks/5142bd47a46a492e83e2907d2bdac5de HTTP/1.1" 200 OK

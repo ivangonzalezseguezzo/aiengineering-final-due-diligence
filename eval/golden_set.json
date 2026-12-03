@@ -1,0 +1,24 @@
+{
+  "descripcion": "Consultas como las que hacen los agentes, con los fragmentos que deberían recuperarse. 'tipo' indica si la consulta es una paráfrasis (no comparte palabras con el texto) o usa términos exactos.",
+  "k": 4,
+  "consultas": [
+    {"ambitos": ["vozactiva"], "tipo": "parafrasis", "consulta": "¿cuánto dinero tiene en el banco y para cuántos meses le alcanza?", "relevantes": ["vozactiva/finanzas#4"]},
+    {"ambitos": ["vozactiva"], "tipo": "parafrasis", "consulta": "dependencia de un solo cliente grande", "relevantes": ["vozactiva/clientes-y-equipo#1"]},
+    {"ambitos": ["vozactiva"], "tipo": "exacta", "consulta": "Nota 3 margen bruto", "relevantes": ["vozactiva/finanzas#2"]},
+    {"ambitos": ["vozactiva"], "tipo": "parafrasis", "consulta": "cobros por única vez sumados al ingreso mensual", "relevantes": ["vozactiva/metricas#1", "vozactiva/metricas#2"]},
+    {"ambitos": ["vozactiva"], "tipo": "parafrasis", "consulta": "qué pasa si el proveedor de IA sube los precios", "relevantes": ["vozactiva/tecnologia#3", "vozactiva/tecnologia#4"]},
+    {"ambitos": ["vozactiva"], "tipo": "parafrasis", "consulta": "la directora de tecnología trabaja medio tiempo", "relevantes": ["vozactiva/tecnologia#5", "vozactiva/clientes-y-equipo#2"]},
+    {"ambitos": ["lupacode"], "tipo": "exacta", "consulta": "créditos promocionales del proveedor", "relevantes": ["lupacode/tecnologia#4", "lupacode/finanzas#2"]},
+    {"ambitos": ["lupacode"], "tipo": "parafrasis", "consulta": "cuántos clientes se van cada mes", "relevantes": ["lupacode/metricas#4"]},
+    {"ambitos": ["anamnesis"], "tipo": "parafrasis", "consulta": "cómo protegen la información de los pacientes", "relevantes": ["anamnesis/tecnologia#5"]},
+    {"ambitos": ["anamnesis"], "tipo": "exacta", "consulta": "Sanatorios del Plata", "relevantes": ["anamnesis/metricas#2"]},
+    {"ambitos": ["contralia"], "tipo": "parafrasis", "consulta": "cuánto paga un cliente por año", "relevantes": ["contralia/pitch#4"]},
+    {"ambitos": ["contralia"], "tipo": "parafrasis", "consulta": "quiénes fundaron la empresa y qué experiencia tienen", "relevantes": ["contralia/clientes-y-equipo#2"]},
+    {"ambitos": ["aulaviva"], "tipo": "parafrasis", "consulta": "colegios que usan el producto sin pagar", "relevantes": ["aulaviva/carta-inversores#2"]},
+    {"ambitos": ["mercado", "fondo"], "tipo": "parafrasis", "consulta": "trampas habituales en los costos de IA de una startup", "relevantes": ["mercado/costos-ia-referencia#3", "fondo/tesis-de-inversion#4"]},
+    {"ambitos": ["mercado", "fondo"], "tipo": "parafrasis", "consulta": "cuántas clínicas podrían comprar el producto", "relevantes": ["mercado/salud-digital-latam#1"]},
+    {"ambitos": ["mercado", "fondo"], "tipo": "exacta", "consulta": "LTV/CAC mínimo que exige el fondo", "relevantes": ["fondo/tesis-de-inversion#2"]},
+    {"ambitos": ["mercado", "fondo"], "tipo": "parafrasis", "consulta": "qué parte de las pruebas gratis en escuelas termina pagando", "relevantes": ["mercado/edtech-latam#3"]},
+    {"ambitos": ["mercado", "fondo"], "tipo": "exacta", "consulta": "ticket anual de plataformas de agentes de voz", "relevantes": ["mercado/contact-centers-latam#2"]}
+  ]
+}

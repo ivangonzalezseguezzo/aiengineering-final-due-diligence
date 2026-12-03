@@ -1,0 +1,782 @@
+▶ Instalando dependencias (requirements.txt)
+▶ Sincronizando el corpus con Pinecone
+15:56:46 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+15:56:50 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+15:56:51 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+15:56:51 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+15:56:51 | INFO     | pinecone.async_client.async_index | Listing vectors in namespace 'corpus'
+15:56:52 | INFO     | pinecone.async_client.async_index | Listing vectors in namespace 'corpus'
+15:56:53 | INFO     | pinecone.async_client.async_index | Fetching 100 vectors
+15:56:54 | INFO     | pinecone.async_client.async_index | Fetching 20 vectors
+{
+  "indice": "due-diligence-final",
+  "namespace": "corpus",
+  "fragmentos": 120,
+  "nuevos_o_cambiados": 0,
+  "sin_cambios": 120,
+  "borrados": 0
+}
+▶ API en http://localhost:8000/docs
+▶ Worker (Ctrl+C para detener todo)
+15:56:57 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+INFO:     Started server process [19588]
+INFO:     Waiting for application startup.
+15:56:57 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+15:56:57 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+15:56:59 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+15:56:59 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+15:56:59 | INFO     | langgraph.checkpoint.redis.aio | Redis client is a standalone client
+15:56:59 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+15:57:02 | INFO     | due_diligence.busqueda_web | Sin TAVILY_API_KEY: buscar_mercado usa el corpus local de mercado
+15:57:03 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+15:57:04 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+15:57:04 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+15:57:04 | INFO     | pinecone.async_client.async_index | Describing index stats
+15:57:05 | INFO     | due_diligence.rag | RAG híbrido listo: Pinecone 'due-diligence-final/corpus' (120 vectores, gemini:gemini-embedding-001:768) + BM25, RRF c=60 pesos 0.20/0.80
+15:57:05 | INFO     | app.worker | Worker listo: hasta 5 jobs simultáneos
+INFO:     127.0.0.1:52897 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52909 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52910 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52908 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52907 - "POST /tasks HTTP/1.1" 202 Accepted
+15:57:15 | INFO     | app.worker | Job 4c941ae5 (vozactiva) tomado de la cola: iniciar -> running
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:57:15 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+15:57:16 | INFO     | app.worker | Job 7ea87208 (lupacode) tomado de la cola: iniciar -> running
+15:57:16 | INFO     | app.worker | Job 3c459318 (anamnesis) tomado de la cola: iniciar -> running
+15:57:16 | INFO     | app.worker | Job 23ce1bbc (aulaviva) tomado de la cola: iniciar -> running
+15:57:16 | INFO     | app.worker | Job e0db2fa9 (contralia) tomado de la cola: iniciar -> running
+15:57:16 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+15:57:16 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+15:57:17 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+15:57:17 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:57:26 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-9c01-7476-ba16-536917c19655.')
+15:57:26 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:57:35 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-a31b-7230-b486-2274bfa67a91.')
+15:57:35 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas, registrar_hallazgos
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:57:35 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-a00a-70b4-963a-86c5b32cc353.')
+15:57:35 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:57:44 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-a186-764f-9925-e1f3e8dc9867.')
+15:57:44 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:57:46 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-a026-718d-b69d-e4cec7629053.')
+15:57:46 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+15:57:48 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-0990-72b9-b0f6-3319b2f619de.')
+15:57:48 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_hallazgos
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:57:57 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-e749-7120-8592-0bd841e544b0.')
+15:57:57 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_metricas
+15:57:57 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-1b0c-767e-8ef4-de0ef5cd4cf6.')
+15:57:57 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_hallazgos
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+15:58:10 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-1201-70a3-9f6e-54d1ed555958.')
+15:58:10 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_metricas, registrar_hallazgos
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+15:58:14 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-e55b-7320-898d-dcbb6b9d293b.')
+15:58:14 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> investigador
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:58:16 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d44-c2f7-7229-907f-dd2a3d69cc8b.')
+15:58:16 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_metricas
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+15:58:22 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-3e47-740c-9df5-91268b2b21b5.')
+15:58:22 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+15:58:23 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-8601-75df-860e-2ac176c7b5e4.')
+15:58:23 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_hallazgos
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+15:58:28 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-3d8c-74e8-9204-22962402b496.')
+15:58:28 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_metricas
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+15:58:33 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-a1e4-721a-afcc-ed73196dac3f.')
+15:58:33 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:58:43 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-6f39-70ab-8747-f818a3b9d6d0.')
+15:58:43 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_metricas
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:58:48 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-7f72-76b5-a5c1-0202b548c542.')
+15:58:48 | INFO     | due_diligence.agents.react | investigador, ronda 1: leer_documento, leer_documento, buscar_mercado
+15:58:48 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:58:54 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-f136-740a-9ff0-2a5315312543.')
+15:58:54 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:58:58 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-08cd-72e2-96f4-b04054deea81.')
+15:58:58 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_metricas, registrar_hallazgos
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:03 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-b479-773e-8746-4d9d1ad0d38d.')
+15:59:03 | INFO     | due_diligence.agents.react | investigador, ronda 4: registrar_hallazgos
+15:59:03 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-a3e3-77c2-bdfb-7b11411e2a28.')
+15:59:03 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:14 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d45-c8eb-7733-a57a-d64970030662.')
+15:59:14 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:59:18 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-6922-777c-a119-23bd0178e2d0.')
+15:59:18 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:18 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-1dec-70d3-ade4-f38fbcfad3c4.')
+15:59:18 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:25 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-2ae2-7597-9e86-8b9caa753984.')
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:59:25 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> analista
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+15:59:33 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-7b07-74f1-a626-1e745445e7c9.')
+15:59:33 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:34 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-9727-7599-b706-ba89a9919b5b.')
+15:59:34 | INFO     | due_diligence.agents.react | analista, ronda 1: estimar_tamano_mercado, calcular_unit_economics, calcular_scoring
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+15:59:38 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-3d8c-7352-8c08-de8c4a471b39.')
+15:59:38 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+15:59:49 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-3fb7-7353-a9db-2a252648c017.')
+15:59:49 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52910 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+15:59:52 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-781b-7202-b3a9-0c949299907b.')
+15:59:52 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52909 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+15:59:54 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-ca7c-7512-acf4-1b22f576a3c0.')
+15:59:54 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+15:59:58 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-b2ae-7785-ba68-1efb61cdd262.')
+15:59:58 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:00:04 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-b698-760e-bceb-dd83cd677c89.')
+16:00:04 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> critico
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:00:10 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d46-f09f-704e-be05-104a21a338fc.')
+16:00:10 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:16 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-0366-72b6-b3c4-d01ee9ac1fa4.')
+16:00:16 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:24 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-04b3-7083-bca1-a3f689446c1e.')
+16:00:24 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:31 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-2e5c-74b5-af84-33736bd6a300.')
+16:00:31 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:00:31 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:31 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:31 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:31 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:34 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-5c5e-755c-a225-0200a4fb6c44.')
+16:00:34 | INFO     | due_diligence.agents.react | critico, ronda 2: buscar_evidencia, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:00:34 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:34 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:34 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:34 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:38 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-159b-7713-84b5-e0c1613af385.')
+16:00:38 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52908 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+16:00:45 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-a2c1-7012-af9d-8c25f9da3b29.')
+16:00:45 | INFO     | due_diligence.agents.react | critico, ronda 3: registrar_observaciones
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:00:50 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-b2df-75c5-b455-b72bc81bf614.')
+16:00:50 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:00:50 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:50 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:00:50 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+16:00:55 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-ccf2-765d-8aca-2a01590aa36c.')
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:00:55 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:00:55 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-43b9-743a-b206-d41a36a59204.')
+16:00:55 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:00:58 | INFO     | app.worker | Job 3c459318: PROFUNDIZAR, caso crítico (recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa; zona de ambigüedad: score 66 a 4 puntos del umbral 70) -> awaiting_approval; checkpoint en Redis
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "POST /tasks/3c45931826324c58bb19f0a34bc155a3/approve HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59112 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+16:01:01 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-e4b5-7641-ab77-e31e68b3f590.')
+16:01:01 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+16:01:01 | INFO     | app.worker | Job 3c459318 (anamnesis) tomado de la cola: reanudar -> running
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:02 | INFO     | app.worker | Job 3c459318: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:01:05 | INFO     | app.worker | Job 3c459318: PROFUNDIZAR -> done (aprobada por el comité)
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/3c45931826324c58bb19f0a34bc155a3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:01:08 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-0a9c-727b-86c0-989b96c1b213.')
+16:01:08 | INFO     | due_diligence.agents.react | critico, ronda 3: registrar_observaciones
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:01:10 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-7af7-7475-8bb8-3dbc168bfaa9.')
+16:01:10 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:16 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-2e72-7217-a1e8-c3a58dbd0522.')
+16:01:17 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:01:19 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-4aa6-7512-b138-c9f963149405.')
+16:01:19 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia, buscar_evidencia
+16:01:19 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:19 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:01:19 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:29 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-f502-76aa-9149-85b79b8e3eba.')
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+16:01:29 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:01:30 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d47-9ab1-7225-90fd-3ef8cf90d0ad.')
+16:01:30 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:01:38 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-2556-76ab-bb40-7af2131dfcb5.')
+16:01:38 | INFO     | due_diligence.agents.react | critico, ronda 4: buscar_evidencia
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:01:39 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:01:43 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-a19d-7034-98d6-e377841387d2.')
+16:01:43 | INFO     | due_diligence.agents.react | critico, ronda 5: registrar_observaciones
+16:01:44 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-7d73-70a6-8ce6-ab71f96f8586.')
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:44 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 5: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:01:47 | INFO     | app.worker | Job 23ce1bbc: SIN RECOMENDACIÓN -> done (emitida sin pausa: abstención: no hay una decisión de capital que aprobar; el informe deriva a un analista y pide los datos faltantes)
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/23ce1bbc768f4029a5d1694928b1e18b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52907 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:01:50 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-b0f9-77ff-b0f9-17f82f4bc67b.')
+16:01:50 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:01:53 | INFO     | app.worker | Job e0db2fa9: AVANZAR A COMITÉ, caso crítico (recomendación positiva (AVANZAR A COMITÉ): compromete capital o avanza de etapa) -> awaiting_approval; checkpoint en Redis
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:01:55 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-558e-766b-9317-38f9d5c32a4b.')
+16:01:55 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "POST /tasks/e0db2fa94ce54fea91e3dc48f33e8603/approve HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:57421 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+16:01:57 | INFO     | app.worker | Job e0db2fa9 (contralia) tomado de la cola: reanudar -> running
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:01:58 | INFO     | app.worker | Job e0db2fa9: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57421 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:01 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-7c34-709c-8945-98ab7208c85a.')
+16:02:01 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia
+16:02:01 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:02:02 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+16:02:02 | INFO     | app.worker | Job e0db2fa9: AVANZAR A COMITÉ -> done (aprobada por el comité)
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57421 - "GET /tasks/e0db2fa94ce54fea91e3dc48f33e8603 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:07 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-e00d-7016-ab35-333da4c85160.')
+16:02:07 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+16:02:10 | INFO     | app.worker | Job 7ea87208: PROFUNDIZAR, caso crítico (recomendación positiva (PROFUNDIZAR): compromete capital o avanza de etapa) -> awaiting_approval; checkpoint en Redis
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:11 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d48-faf2-733c-8f20-50a6c2f87296.')
+16:02:11 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52902 - "POST /tasks/7ea87208718547c9b341eaab6a43ef24/approve HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57429 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:13 | INFO     | app.worker | Job 7ea87208 (lupacode) tomado de la cola: reanudar -> running
+16:02:14 | INFO     | app.worker | Job 7ea87208: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+16:02:15 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23d49-1e15-71cc-97d1-1751a3ebcf31.')
+16:02:15 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57429 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:18 | INFO     | app.worker | Job 7ea87208: PROFUNDIZAR -> done (aprobada por el comité)
+INFO:     127.0.0.1:52902 - "GET /tasks/7ea87208718547c9b341eaab6a43ef24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57429 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
+16:02:18 | INFO     | app.worker | Job 4c941ae5: NO AVANZAR -> done (emitida sin pausa: descarte claro: NO AVANZAR con score 41, a más de 5 puntos de cualquier umbral y con la validación sin salvedades)
+INFO:     127.0.0.1:52902 - "GET /tasks/4c941ae5598c48d79734e0e74eca860d HTTP/1.1" 200 OK
