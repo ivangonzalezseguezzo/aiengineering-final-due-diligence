@@ -1,0 +1,89 @@
+# Prueba de clon limpio (2026-12-03): git clone del repo público + .env + ./run.sh
+# Después: GET /health ok · pytest 184 passed · POST /tasks vozactiva -> done / NO AVANZAR / EMITIDA SIN PAUSA (14 llamadas, USD 0.0224)
+
+▶ Creando el entorno virtual con Python 3.13.0
+▶ Instalando dependencias (requirements.txt)
+▶ Sincronizando el corpus con Pinecone
+18:04:51 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+18:04:55 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+18:04:56 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+18:04:57 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+18:04:57 | INFO     | pinecone.async_client.async_index | Listing vectors in namespace 'corpus'
+18:04:58 | INFO     | pinecone.async_client.async_index | Listing vectors in namespace 'corpus'
+18:04:58 | INFO     | pinecone.async_client.async_index | Fetching 100 vectors
+18:05:00 | INFO     | pinecone.async_client.async_index | Fetching 20 vectors
+{
+  "indice": "due-diligence-final",
+  "namespace": "corpus",
+  "fragmentos": 120,
+  "nuevos_o_cambiados": 0,
+  "sin_cambios": 120,
+  "borrados": 0
+}
+▶ API en http://localhost:8010/docs
+▶ Worker (Ctrl+C para detener todo)
+18:05:03 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+INFO:     Started server process [24804]
+INFO:     Waiting for application startup.
+18:05:03 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+18:05:03 | INFO     | app.observability | Trazas activas en LangSmith, proyecto 'due-diligence-final'
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8010 (Press CTRL+C to quit)
+18:05:05 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+18:05:05 | INFO     | redisvl.index.index | Index already exists, not overwriting.
+18:05:05 | INFO     | langgraph.checkpoint.redis.aio | Redis client is a standalone client
+18:05:05 | INFO     | due_diligence.corpus | Corpus: 120 fragmentos de 5 startups + mercado y fondo
+18:05:08 | INFO     | due_diligence.busqueda_web | Sin TAVILY_API_KEY: buscar_mercado usa el corpus local de mercado
+18:05:09 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+18:05:10 | INFO     | pinecone.async_client.indexes | Describing index 'due-diligence-final'
+18:05:10 | INFO     | pinecone.async_client.async_index | AsyncIndex client created for host https://due-diligence-final-mw9emkl.svc.aped-4627-b74a.pinecone.io
+18:05:10 | INFO     | pinecone.async_client.async_index | Describing index stats
+18:05:11 | INFO     | due_diligence.rag | RAG híbrido listo: Pinecone 'due-diligence-final/corpus' (120 vectores, gemini:gemini-embedding-001:768) + BM25, RRF c=60 pesos 0.20/0.80
+18:05:11 | INFO     | app.worker | Worker listo: hasta 5 jobs simultáneos
+INFO:     127.0.0.1:65332 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55995 - "POST /tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:55995 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:01 | INFO     | app.worker | Job 4569b16f (vozactiva) tomado de la cola: iniciar -> running
+18:06:02 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 1: guarda aplicada (decisión determinística, sin LLM) -> investigador
+INFO:     127.0.0.1:56000 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56003 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:17 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dba-8187-7775-b2a5-4324c6b7071e.')
+18:06:17 | INFO     | due_diligence.agents.react | investigador, ronda 1: registrar_metricas
+18:06:19 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dba-b953-751d-a77e-dad8f2de45a3.')
+18:06:19 | INFO     | due_diligence.agents.react | investigador, ronda 2: registrar_hallazgos
+18:06:23 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dba-c120-7205-b4f6-631172f7690a.')
+18:06:23 | INFO     | due_diligence.agents.react | investigador, ronda 3: registrar_hallazgos
+INFO:     127.0.0.1:56006 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:29 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_error callback: TracerException('No indexed run ID 01a23dba-d196-76ef-a8c6-50ed3acac136.')
+INFO:     127.0.0.1:56008 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:33 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_error callback: TracerException('No indexed run ID 01a23dba-e922-7325-abf4-51e0a3ca1358.')
+18:06:33 | WARNING  | due_diligence.llm | Llamada al LLM fallida (GoogleAPIError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) -> se reintenta
+18:06:38 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-0322-7799-a446-6a048853e9ae.')
+INFO:     127.0.0.1:50153 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:38 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 2: guarda aplicada (decisión determinística, sin LLM) -> analista
+18:06:43 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-1046-759c-9f94-409480310f56.')
+18:06:43 | INFO     | due_diligence.agents.react | analista, ronda 1: calcular_costo_llm, estimar_tamano_mercado
+INFO:     127.0.0.1:50155 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:48 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-20cc-75b7-a4c6-1c9b68c0386a.')
+18:06:48 | INFO     | due_diligence.agents.react | analista, ronda 2: calcular_unit_economics
+INFO:     127.0.0.1:50157 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:06:59 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-3588-71ca-bbf3-7e3e9683c260.')
+18:06:59 | INFO     | due_diligence.agents.react | analista, ronda 3: calcular_scoring
+INFO:     127.0.0.1:50159 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:07:04 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-5ddb-7420-879d-02bce8909191.')
+18:07:04 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 3: guarda aplicada (decisión determinística, sin LLM) -> critico
+18:07:08 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-7340-700d-8203-917133afcf1d.')
+18:07:08 | INFO     | due_diligence.agents.react | critico, ronda 1: contrastar_metricas, buscar_evidencia, buscar_evidencia
+18:07:08 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+18:07:08 | INFO     | pinecone.async_client.async_index | Querying index with top_k=10
+INFO:     127.0.0.1:50163 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:07:14 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-85b5-779e-8d29-e9fa1e725ba6.')
+18:07:14 | INFO     | due_diligence.agents.react | critico, ronda 2: registrar_observaciones
+INFO:     127.0.0.1:50168 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:07:18 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-98b7-77af-a706-3503a9eb3ed5.')
+18:07:18 | INFO     | due_diligence.agents.react | critico, ronda 3: registrar_observaciones
+INFO:     127.0.0.1:50171 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
+18:07:25 | WARNING  | langchain_core.callbacks.manager | Error in LangChainTracer.on_llm_end callback: TracerException('No indexed run ID 01a23dbb-aac9-74bc-8d79-cdd6dc554574.')
+18:07:25 | INFO     | due_diligence.agents.supervisor | Supervisor, paso 4: guarda aplicada (decisión determinística, sin LLM) -> finalizar
+18:07:28 | INFO     | app.worker | Job 4569b16f: NO AVANZAR -> done (emitida sin pausa: descarte claro: NO AVANZAR con score 41, a más de 5 puntos de cualquier umbral y con la validación sin salvedades)
+INFO:     127.0.0.1:50174 - "GET /tasks/4569b16f8d634e3597137e897440d0be HTTP/1.1" 200 OK
