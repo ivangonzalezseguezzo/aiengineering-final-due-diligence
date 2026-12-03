@@ -39,7 +39,7 @@ docker compose up --build     # alternativa con Docker: Redis 8 + ingesta + API 
 | **Arquitectura y coherencia (30 %)**: LLM + RAG + agentes en un flujo | [due_diligence/rag/](due_diligence/rag/): recuperador híbrido BM25 + Pinecone. [due_diligence/agents/](due_diligence/agents/): supervisor y especialistas. [app/graph.py](app/graph.py): el grafo completo con triage y aprobación | [Diagrama del grafo](#grafo-de-agentes); [carga de 5 análisis](#carga-5-análisis-concurrentes) por la API; [spans del retriever](screenshots/final/04_span_retriever_rag.png) dentro de cada traza |
 | **Async y Pydantic (25 %)** | [Tabla de I/O async](#todo-el-io-es-async); contratos en [app/schemas.py](app/schemas.py) (salida de la API), [app/hitl.py](app/hitl.py) y [app/main.py](app/main.py) (entrada), [agents/comun.py](due_diligence/agents/comun.py) y los `*Input` de cada agente (herramientas) | [tests/test_api.py](tests/test_api.py) (contratos de salida y OpenAPI), [tests/test_herramientas.py](tests/test_herramientas.py) (salida de cada herramienta), carga concurrente sin degradación |
 | **Checkpointer y trazas (20 %)** | `AsyncRedisSaver` con `thread_id = job_id` ([app/graph.py](app/graph.py)); LangSmith con raíz `@traceable` y spans `retriever` ([app/observability.py](app/observability.py), [recuperador.py](due_diligence/rag/recuperador.py)) | [Prueba de reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis); [8 capturas](#capturas-de-langsmith-screenshotsfinal) de las 5 pruebas y sus trazas |
-| **Documentación y despliegue (15 %)** | Este README, [run.sh](run.sh), [run.ps1](run.ps1), [docker-compose.yml](docker-compose.yml) | [Instalación](#instalación) con un comando; salida de `run.sh` en [evidencia/final/run-sh.log](evidencia/final/run-sh.log) |
+| **Documentación y despliegue (15 %)** | Este README, [run.sh](run.sh), [run.ps1](run.ps1), [docker-compose.yml](docker-compose.yml) | [Instalación](#instalación) con un comando; **prueba de clon limpio** del repo público en [evidencia/final/clon-limpio-run-sh.log](evidencia/final/clon-limpio-run-sh.log) |
 | **Entorno y estándares (10 %)** | Python ≥ 3.12 en [pyproject.toml](pyproject.toml) y verificado por `run.sh`; dependencias en [requirements.txt](requirements.txt); toda la configuración en `.env` ([.env.example](.env.example)) | Ningún ID de índice, modelo ni clave en el código: ver [Configuración](#configuración-env) |
 
 **184 tests** offline, sin claves ni servicios externos. La salida está en [evidencia/final/tests.txt](evidencia/final/tests.txt).
@@ -365,6 +365,8 @@ git clone <este repo> && cd <carpeta>
 2. Crea `.venv` e instala `requirements.txt`, solo si cambió.
 3. Sincroniza el corpus con Pinecone. Crea el índice si no existe y no re-embebe lo que ya está.
 4. Levanta la API en `http://localhost:8000/docs` y el worker. Ctrl+C detiene los dos.
+
+**Probado desde cero** el 2026-12-03: `git clone` del repo público en una carpeta nueva, el `.env` y `./run.sh`. Creó el entorno, instaló las dependencias, verificó la ingesta (120 fragmentos, 0 re-embebidos) y levantó la API y el worker. Contra ese clon, `GET /health` respondió ok, `pytest` pasó 184 tests y un análisis real de VozActiva terminó en `done` / NO AVANZAR con 14 llamadas ([log](evidencia/final/clon-limpio-run-sh.log)).
 
 En Windows sin Git Bash, lo mismo con `powershell -ExecutionPolicy Bypass -File .\run.ps1`.
 
