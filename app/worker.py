@@ -144,7 +144,7 @@ class Worker:
             **config_hilo(job_id, self.settings),
             "callbacks": [contador],
             "run_name": f"grafo:{startup}",
-            "tags": ["pe7", f"startup:{startup}", tipo],
+            "tags": ["due-diligence", f"startup:{startup}", tipo],
             "metadata": metadata_de_traza(job_id, startup, tipo),
         }
         inicio, comienzo = time.perf_counter(), ahora()

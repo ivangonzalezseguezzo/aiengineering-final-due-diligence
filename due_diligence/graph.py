@@ -88,10 +88,10 @@ def construir_workflow(
     buscador_web: BuscadorWeb | None = None,
     reintentos_llm: int = 0,
 ) -> StateGraph:
-    """El grafo de la PE6 SIN compilar y sin la arista final `informe -> END`.
+    """El grafo de agentes SIN compilar y sin la arista final `informe -> END`.
 
-    La PE7 (app/graph.py) le agrega la pausa human-in-the-loop después del informe; `build_graph`
-    lo cierra como en la PE6.
+    app/graph.py le agrega la pausa human-in-the-loop después del informe; `build_graph` lo cierra
+    directo en el informe (análisis local y tests, sin aprobación humana).
     """
     comunes = {"reintentos_llm": reintentos_llm}
     nodos = {
@@ -125,7 +125,7 @@ def build_graph(
     checkpointer: BaseCheckpointSaver | None = None,
     reintentos_llm: int = 0,
 ) -> CompiledStateGraph:
-    """Grafo de la PE6: termina en el informe, sin aprobación humana."""
+    """Grafo de agentes que termina en el informe, sin aprobación humana (análisis local y tests)."""
     workflow = construir_workflow(modelos, corpus, settings, buscador_web=buscador_web, reintentos_llm=reintentos_llm)
     workflow.add_edge("informe", END)
     return workflow.compile(checkpointer=checkpointer, name="due-diligence-ia")

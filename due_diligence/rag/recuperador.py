@@ -3,7 +3,7 @@
     consulta ──► BM25 sobre el corpus local (candidatos) ───────┐
              └─► Pinecone, filtrado por ámbito (candidatos) ────┴─► RRF ──► top-k fragmentos
 
-Por qué híbrido en este dominio (lo mismo que midió la PE4 con Recall@5):
+Por qué híbrido en este dominio (ver la evaluación en scripts/evaluar_rag.py y el README):
 - BM25 encuentra términos exactos que los embeddings diluyen: "Nota 3", "USD 1.150.000",
   "créditos promocionales", nombres de clientes.
 - La búsqueda vectorial encuentra paráfrasis: "¿cuánto dinero le queda?" ≈ "caja disponible / runway",

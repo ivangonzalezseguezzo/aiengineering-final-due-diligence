@@ -169,18 +169,18 @@ def corpus() -> Corpus:
     return Corpus.desde_directorio(DDSettings().data_dir)
 
 
-# Los tests heredados de la PE6 guionan una decisión del LLM en CADA paso del supervisor y la
-# lectura del data room con herramientas: corren con el supervisor clásico y sin precarga. El modo
-# híbrido y la precarga de la PE7 tienen sus propios tests (test_supervisor_hibrido.py).
-MODO_PE6 = {"supervisor_hibrido": False, "precargar_data_room": False}
+# Estos tests guionan una decisión del LLM en CADA paso del supervisor y la lectura del data room
+# con herramientas: corren con el supervisor clásico y sin precarga. El modo híbrido y la precarga
+# tienen sus propios tests (test_supervisor_hibrido.py).
+MODO_CLASICO = {"supervisor_hibrido": False, "precargar_data_room": False}
 
 
 @pytest.fixture
 def settings() -> DDSettings:
-    return DDSettings(**MODO_PE6)
+    return DDSettings(**MODO_CLASICO)
 
 
-# --- PE7: Redis falso, grafo de producción y guion del camino feliz ------------------------------
+# --- Redis falso, grafo de producción y guion del camino feliz ------------------------------
 
 SCORING_ARGS = {
     "puntaje_equipo": 2,

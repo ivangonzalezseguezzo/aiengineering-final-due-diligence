@@ -9,7 +9,7 @@
   `tarea_completa` (nodo de informe). `graph.py` verifica en cada paso que ningún nodo escriba
   fuera de su parcela (`PARCELAS`).
 - `aportes`: registro append-only (reducer `operator.add`) de qué agente aportó qué en cada paso.
-- PE7: `criticidad` (la escribe el nodo `triage`: si el caso necesita al comité y por qué), la
+- Revisión humana: `criticidad` (la escribe el nodo `triage`: si el caso necesita al comité y por qué), la
   parcela `revision` (decisiones del comité en la pausa human-in-the-loop, la escribe el nodo
   `aprobacion`) y `decision_final` + `informe_final` (los escribe el nodo `cierre`).
 
@@ -237,7 +237,7 @@ class Aporte(BaseModel):
     detalle: str
 
 
-# --- Parcela de la revisión humana (PE7) ----------------------------------------------------
+# --- Parcela de la revisión humana ----------------------------------------------------------
 
 AccionHumana = Literal["aprobar", "rechazar", "otra_vuelta"]
 
@@ -381,13 +381,13 @@ def serializador() -> JsonPlusSerializer:
 
     Desde langgraph-checkpoint 4, deserializar un tipo propio sin registrarlo emite un aviso y
     "se va a bloquear en una versión futura". Registrarlos evita el aviso y deja el estado listo
-    para el checkpointer de Redis de la PE7.
+    para el checkpointer de Redis (`serializador_redis`).
     """
     return JsonPlusSerializer(allowed_msgpack_modules=[(m.__module__, m.__name__) for m in _MODELOS_DEL_ESTADO])
 
 
 def serializador_redis():
-    """Serializador para `AsyncRedisSaver` (PE7) con los contratos de este módulo en la lista permitida.
+    """Serializador para `AsyncRedisSaver` con los contratos de este módulo en la lista permitida.
 
     El checkpointer de Redis guarda el estado como JSON y reconstruye los objetos desde un "sobre"
     con el módulo y la clase. Sin la lista permitida, los modelos Pydantic vuelven como `dict` y el

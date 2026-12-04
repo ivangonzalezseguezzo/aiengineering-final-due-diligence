@@ -1,4 +1,4 @@
-"""PE7: la API (FastAPI) sobre un Redis falso. No corre el grafo: solo registra, encola y consulta."""
+"""La API (FastAPI) sobre un Redis falso. No corre el grafo: solo registra, encola y consulta."""
 
 import json
 

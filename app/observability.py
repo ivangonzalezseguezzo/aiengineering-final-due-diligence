@@ -22,9 +22,6 @@ from langsmith import traceable
 
 logger = logging.getLogger(__name__)
 
-PROYECTO_POR_DEFECTO = "due-diligence-final"
-
-
 def _activado(valor: str | None) -> bool:
     return (valor or "").strip().lower() in {"1", "true", "yes", "si", "sí"}
 
@@ -40,7 +37,10 @@ def configurar_observabilidad() -> dict[str, Any]:
         os.environ["LANGSMITH_TRACING"] = "false"
         logger.warning("LANGSMITH_TRACING=true pero falta LANGSMITH_API_KEY: las trazas quedan desactivadas")
         return {"plataforma": "langsmith", "activa": False, "motivo": "falta LANGSMITH_API_KEY"}
-    proyecto = os.environ.setdefault("LANGSMITH_PROJECT", PROYECTO_POR_DEFECTO)
+    proyecto = os.getenv("LANGSMITH_PROJECT")
+    if not proyecto:
+        logger.warning("Falta LANGSMITH_PROJECT en el .env: LangSmith guarda las trazas en su proyecto por defecto")
+        proyecto = "(proyecto por defecto de LangSmith)"
     logger.info("Trazas activas en LangSmith, proyecto '%s'", proyecto)
     return {"plataforma": "langsmith", "activa": True, "proyecto": proyecto}
 

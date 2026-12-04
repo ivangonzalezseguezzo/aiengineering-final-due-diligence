@@ -2,8 +2,7 @@
 
 Que la síntesis no use un LLM es una decisión: todos los números y las citas del informe salen
 del estado, que ya pasó por el anclaje y la proveniencia. Así la fase final no puede alucinar.
-La aprobación humana (HITL) antes de emitir la recomendación está en app/hitl.py (PE7); el agente
-redactor para la narrativa del memo queda para la entrega final.
+La aprobación humana (HITL) antes de emitir la recomendación está en app/hitl.py.
 
 Recomendación preliminar:
 - SIN RECOMENDACIÓN si la validación no se superó o si faltan 3 o más métricas clave

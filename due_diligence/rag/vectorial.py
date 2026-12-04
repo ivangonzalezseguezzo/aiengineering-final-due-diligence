@@ -4,7 +4,7 @@ Todo el I/O es no bloqueante:
 - embeddings con `aembed_query` / `aembed_documents` del SDK de LangChain del proveedor;
 - Pinecone con `PineconeAsyncio` / `IndexAsyncio` (cliente asyncio oficial, sobre aiohttp).
 
-Garantías heredadas de la PE4:
+Garantías:
 - La dimensión y el modelo de embeddings se guardan como tag del índice y se verifican al abrirlo:
   no se puede consultar un índice que se armó con otro espacio vectorial.
 - La ingesta es idempotente: el id del vector es el id estable del fragmento
@@ -91,7 +91,7 @@ class Embedder:
         self._max_cache = settings.cache_consultas
 
     def _extra(self, tarea: str) -> dict[str, Any]:
-        # Gemini entrena distinto los vectores de consulta y de documento (como los prefijos de E5 en la PE4).
+        # Gemini entrena distinto los vectores de consulta y de documento (como los prefijos "query:"/"passage:" de los modelos E5).
         return {"task_type": tarea, "output_dimensionality": self.dim} if self.gemini else {}
 
     async def consulta(self, texto: str) -> list[float]:

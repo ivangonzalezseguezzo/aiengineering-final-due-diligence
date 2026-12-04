@@ -1,4 +1,4 @@
-"""PE7: supervisor híbrido y precarga del investigador (menos llamadas al LLM, mismo resultado)."""
+"""Supervisor híbrido y precarga del investigador (menos llamadas al LLM, mismo resultado)."""
 
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -50,7 +50,7 @@ async def test_camino_feliz_sin_llamadas_del_supervisor_y_con_data_room_precarga
     primer_mensaje = modelos.investigador.recibidos[0][1].text
     assert "DOCUMENTOS YA CARGADOS" in primer_mensaje
     assert "vozactiva/metricas#1" in primer_mensaje and "mercado/contact-centers-latam#1" in primer_mensaje
-    assert resultado.uso_llm["total"]["llamadas"] == 7  # 2 investigador + 4 analista + 1 crítico (PE6: ~20)
+    assert resultado.uso_llm["total"]["llamadas"] == 7  # 2 investigador + 4 analista + 1 crítico (supervisor clásico: ~20)
 
 
 def test_el_llm_decide_solo_cuando_hay_una_eleccion_real():

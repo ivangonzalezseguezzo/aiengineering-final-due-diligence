@@ -1,11 +1,11 @@
-"""Agente ReAct de cada especialista: el patrón de la pre-entrega 5, ahora reutilizable por rol.
+"""Agente ReAct de cada especialista: un ciclo ReAct reutilizable por rol.
 
     START ──► agente ──tools_condition──► herramientas ──┐
                 ▲   └──(sin tool_calls)──► END            │
                 └─────────────────────────────────────────┘
 
 Es lo que hace `create_react_agent`, que LangGraph 1.0 marcó como deprecado en favor de
-`langchain.agents.create_agent`. Se arma a mano (como en la PE5) para controlar lo que el
+`langchain.agents.create_agent`. Se arma a mano para controlar lo que el
 orquestador necesita: la política de reintentos (`llm.es_reintentable`), un freno blando de
 rondas de herramientas por invocación y el system prompt propio de cada rol.
 

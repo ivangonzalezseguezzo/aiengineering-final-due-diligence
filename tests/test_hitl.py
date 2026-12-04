@@ -1,4 +1,4 @@
-"""PE7: pausa human-in-the-loop antes de emitir la recomendación (interrupt + Command(resume=...))."""
+"""Pausa human-in-the-loop antes de emitir la recomendación (interrupt + Command(resume=...))."""
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver

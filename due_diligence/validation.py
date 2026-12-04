@@ -32,7 +32,7 @@ CALCULOS_BASE = ("calcular_unit_economics", "calcular_scoring")
 
 
 def rondas_humanas(state: EstadoDD) -> int:
-    """Veces que el comité pidió otra vuelta (PE7). Cada una amplía los límites de pasos e intentos."""
+    """Veces que el comité pidió otra vuelta. Cada una amplía los límites de pasos e intentos."""
     revision = state.get("revision")
     return revision.rondas_pedidas if revision else 0
 

@@ -1,6 +1,6 @@
 """Fábrica del chat model de LangChain según el proveedor configurado en el entorno.
 
-Es el módulo de la pre-entrega 2: las variables de entorno se validan con Pydantic y el resto
+Las variables de entorno se validan con Pydantic y el resto
 del código no sabe qué proveedor hay detrás (Gemini, OpenAI o Anthropic). Además centraliza:
 - la traducción de `temperature` por proveedor (`parametros_sampling`);
 - el rate limiter compartido (`InMemoryRateLimiter`, una instancia por cupo);
@@ -31,20 +31,9 @@ logger = logging.getLogger(__name__)
 Provider = Literal["gemini", "openai", "anthropic"]
 ThinkingLevel = Literal["low", "medium", "high"]
 
-# IDs reales de cada API (tabla "Modelos por defecto" del README, con fuentes):
-# - gemini-3.5-flash-lite: Flash Lite tiene 15 requests/min y 500/día en el plan gratuito
-#   (los Flash, 5/min y 20/día: no alcanzan para la demo). Respaldo: gemini-3.1-flash-lite.
-#   https://ai.google.dev/gemini-api/docs/models
-# - gpt-4o-mini: deprecado, se da de baja el 2027-01-14 (reemplazo: gpt-6-luna)
-#   https://developers.openai.com/api/docs/deprecations
-# - claude-sonnet-5-5: retiro "no antes del 2027-09-28"
-#   (https://platform.claude.com/docs/en/about-claude/models/overview)
-# Se pueden cambiar sin tocar código con GEMINI_MODEL / OPENAI_MODEL / ANTHROPIC_MODEL.
-DEFAULT_MODELS: dict[str, str] = {
-    "gemini": "gemini-3.5-flash-lite",
-    "openai": "gpt-4o-mini",
-    "anthropic": "claude-sonnet-5-5",
-}
+# Ningún ID de modelo está en el código: el modelo sale siempre del entorno
+# (GEMINI_MODEL / OPENAI_MODEL / ANTHROPIC_MODEL y su *_MODEL_RESPALDO). Los valores probados y sus
+# fuentes están en .env.example y en la tabla "Modelos" del README.
 
 API_KEY_ENVS: dict[str, tuple[str, ...]] = {
     "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),
@@ -57,13 +46,16 @@ ERROR_MAX_CHARS = 200
 
 class LLMSettings(BaseModel):
     provider: Provider = "gemini"
-    model: str | None = Field(default=None, description="Si es None se usa DEFAULT_MODELS[provider]")
+    model: str | None = Field(default=None, description="ID del modelo, desde <PROVEEDOR>_MODEL (obligatorio)")
     api_key: SecretStr | None = Field(default=None, repr=False)
     temperature: float | None = Field(
         default=None, ge=0.0, le=2.0, description="None = valor por defecto del proveedor"
     )
-    # Solo aplica a Gemini 3: los modelos que "piensan" gastan parte de max_tokens razonando.
-    thinking_level: ThinkingLevel = "low"
+    # Nivel de razonamiento de Gemini (LLM_THINKING_LEVEL): solo se envía si está configurado.
+    # Los modelos que "piensan" gastan parte de max_tokens razonando.
+    thinking_level: ThinkingLevel | None = None
+    # LLM_SAMPLING_FIJO=true: el modelo no acepta temperature (p. ej. la familia Gemini 3).
+    sampling_fijo: bool = False
     max_tokens: int = Field(default=2048, gt=0, le=32_000)
     timeout: float = Field(default=30.0, gt=0)
     max_retries: int = Field(
@@ -74,11 +66,11 @@ class LLMSettings(BaseModel):
 
     @model_validator(mode="after")
     def completar_y_verificar(self) -> "LLMSettings":
-        if not self.model:
-            self.model = DEFAULT_MODELS[self.provider]
         if self.api_key is None or not self.api_key.get_secret_value():
             nombres = " o ".join(API_KEY_ENVS[self.provider])
             raise ValueError(f"falta la API key de {self.provider}: definí {nombres} en el .env")
+        if not self.model:
+            raise ValueError(f"falta el modelo de {self.provider}: definí {self.provider.upper()}_MODEL en el .env")
         return self
 
 
@@ -92,6 +84,7 @@ def settings_from_env(provider: str | None = None, **overrides: Any) -> LLMSetti
         "api_key": api_key,
         "temperature": os.getenv("LLM_TEMPERATURE"),
         "thinking_level": os.getenv("LLM_THINKING_LEVEL"),
+        "sampling_fijo": os.getenv("LLM_SAMPLING_FIJO"),
         "max_tokens": os.getenv("LLM_MAX_TOKENS"),
         "timeout": os.getenv("LLM_TIMEOUT"),
         "max_retries": os.getenv("LLM_MAX_RETRIES"),
@@ -102,22 +95,18 @@ def settings_from_env(provider: str | None = None, **overrides: Any) -> LLMSetti
     return LLMSettings.model_validate(data)
 
 
-def _es_gemini_3(s: LLMSettings) -> bool:
-    return s.provider == "gemini" and bool(s.model) and s.model.startswith("gemini-3")
-
-
 def parametros_sampling(s: LLMSettings) -> dict[str, Any]:
     """Traduce LLM_TEMPERATURE a lo que acepta cada proveedor (README: "Temperatura por proveedor").
 
     - OpenAI y Gemini 2.x: se envía tal cual, solo si se configuró.
-    - Gemini 3.x: el sampling es fijo (Google lo deprecó desde 3.5 Flash-Lite / 3.6 Flash).
-    - Anthropic (Claude Opus 4.7 en adelante, incluida la familia 5.5): la API responde 400.
+    - Modelos con sampling fijo (LLM_SAMPLING_FIJO=true, p. ej. Gemini 3.x): no se envía.
+    - Anthropic (los modelos actuales): la API responde 400 si se envía.
     En los dos últimos casos se avisa en el log en lugar de ignorarla en silencio, y la conducta
     del agente queda fijada por el system prompt y el contrato de las herramientas.
     """
     if s.temperature is None:
         return {}
-    if s.provider == "anthropic" or _es_gemini_3(s):
+    if s.provider == "anthropic" or s.sampling_fijo:
         logger.warning("LLM_TEMPERATURE=%s se ignora: %s no acepta parámetros de sampling", s.temperature, s.model)
         return {}
     return {"temperature": s.temperature}
@@ -158,7 +147,7 @@ def get_chat_model(provider: str | None = None, **overrides: Any) -> BaseChatMod
 
             # El agente razona en el ciclo ReAct (varias llamadas cortas), no en una sola:
             # "low" reduce la latencia de cada ronda y evita que el razonamiento agote max_tokens.
-            thinking = {"thinking_level": s.thinking_level} if _es_gemini_3(s) else {}
+            thinking = {"thinking_level": s.thinking_level} if s.thinking_level else {}
             return ChatGoogleGenerativeAI(
                 model=s.model,
                 google_api_key=s.api_key,
@@ -178,7 +167,7 @@ def get_chat_model(provider: str | None = None, **overrides: Any) -> BaseChatMod
             return ChatAnthropic(model=s.model, api_key=s.api_key, max_tokens=s.max_tokens, **comunes)
 
 
-# --- Modelo de respaldo (PE7) ---------------------------------------------------------------
+# --- Modelo de respaldo ----------------------------------------------------------------------
 
 MODELO_RESPALDO_ENV: dict[str, str] = {
     "gemini": "GEMINI_MODEL_RESPALDO",
@@ -197,8 +186,8 @@ def modelo_de_respaldo(provider: str | None = None) -> str | None:
 def get_chat_model_con_respaldo(provider: str | None = None, **overrides: Any) -> Any:
     """El modelo principal y, si falla con un error del proveedor, el de respaldo.
 
-    Con Gemini, la cuota del plan gratuito es por modelo: gemini-3.1-flash-lite tiene su propio cupo
-    y atiende cuando 3.5-flash-lite responde 503 (saturado) o 429 (cupo). Los reintentos propios
+    Con Gemini, la cuota del plan gratuito es por modelo: el de respaldo (GEMINI_MODEL_RESPALDO) tiene
+    su propio cupo y atiende cuando el principal responde 503 (saturado) o 429 (cupo). Los reintentos propios
     (`es_reintentable`) envuelven a los dos: primero se prueba el respaldo, después se reintenta.
     Las métricas de la prueba de carga usan UN modelo; el respaldo queda registrado por modelo en
     el uso del job (`tracing.ContadorLLM.por_modelo`), así se ve si alguna llamada lo necesitó.
@@ -261,7 +250,7 @@ def describir_error_del_proveedor(exc: BaseException) -> str:
     if cuota_diaria_agotada(exc):
         accion = (
             "se agotó el cupo DIARIO de este modelo (se renueva a la medianoche del Pacífico): "
-            "no se reintenta; cambiá GEMINI_MODEL (respaldo: gemini-3.1-flash-lite)"
+            "no se reintenta; cambiá GEMINI_MODEL o configurá GEMINI_MODEL_RESPALDO"
         )
     elif isinstance(exc, ModelRateLimitError):
         accion = "se superó el límite por minuto: bajá LLM_REQUESTS_PER_MINUTE o esperá un minuto"
@@ -278,7 +267,7 @@ def describir_error_del_proveedor(exc: BaseException) -> str:
         accion = (
             "error transitorio del proveedor (servidor saturado, p. ej. 503, o sin conexión) y se agotaron "
             "los reintentos; no es la configuración del .env: esperá unos minutos y reintentá, subí "
-            "LLM_MAX_RETRIES o cambiá de modelo (con Gemini, respaldo: gemini-3.1-flash-lite)"
+            "LLM_MAX_RETRIES o cambiá de modelo (o configurá GEMINI_MODEL_RESPALDO)"
         )
     else:
         accion = "revisá la conexión, la API key y el modelo en el .env"

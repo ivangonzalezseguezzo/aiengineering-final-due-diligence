@@ -1,0 +1,8 @@
+{
+  "_descripcion": "Precio de lista en USD por millón de tokens, plan pago Standard (no Batch). La salida incluye los tokens de razonamiento. Lo usa due_diligence/costos.py; un modelo que no esté acá queda en 'sin_precio'.",
+  "_fuente": "https://ai.google.dev/gemini-api/docs/pricing, verificado el 2026-11-18. El precio de caché de gemini-3.1-flash-lite (0.025) se tomó de un resumen parcial de la misma página, no confirmado palabra por palabra.",
+  "modelos": {
+    "gemini-3.5-flash-lite": {"entrada": 0.30, "salida": 2.50, "entrada_cache": 0.03},
+    "gemini-3.1-flash-lite": {"entrada": 0.25, "salida": 1.50, "entrada_cache": 0.025}
+  }
+}

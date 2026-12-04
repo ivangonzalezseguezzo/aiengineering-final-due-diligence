@@ -9,7 +9,7 @@ Tres frenos complementarios:
   2 (supervisor + especialista); debe superar 2 × max_pasos + 3 para que los blandos actúen antes.
 
 Dentro de cada especialista, `max_iteraciones_especialista` limita las rondas de herramientas
-de su ciclo ReAct (el mismo freno de la PE5).
+de su ciclo ReAct.
 """
 
 import os
@@ -41,7 +41,7 @@ class DDSettings(BaseModel):
     modelo_supervisor: str | None = Field(
         default=None, description="Modelo propio para el supervisor (opcional; por defecto el mismo que los especialistas)"
     )
-    # --- PE7 ---
+    # --- Supervisor híbrido, precarga y revisión humana ---
     supervisor_hibrido: bool = Field(
         default=True,
         description="El orden natural de la rúbrica lo decide el código; el LLM solo decide cuando hay una elección real",

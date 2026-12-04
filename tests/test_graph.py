@@ -15,7 +15,7 @@ from .conftest import (
     CORRECCION_MRR_VOZACTIVA,
     HALLAZGOS_VOZACTIVA,
     METRICAS_VOZACTIVA_PITCH,
-    MODO_PE6,
+    MODO_CLASICO,
     ScriptedChatModel,
     decision,
     llamada,
@@ -206,7 +206,7 @@ async def test_supervisor_infinito_frenado_por_los_topes(corpus, settings):
 
 
 async def test_limite_de_pasos_cierra_sin_llamar_al_llm_y_se_abstiene(corpus):
-    settings = DDSettings(max_pasos=4, **MODO_PE6)
+    settings = DDSettings(max_pasos=4, **MODO_CLASICO)
     grafo, modelos = armar(
         corpus,
         settings,
@@ -256,7 +256,7 @@ async def test_data_room_incompleto_se_abstiene_por_informacion_insuficiente(cor
 async def test_el_estado_se_guarda_en_checkpoints_sin_avisos_de_serializacion(corpus):
     grafo, _ = armar(
         corpus,
-        DDSettings(max_pasos=4, **MODO_PE6),
+        DDSettings(max_pasos=4, **MODO_CLASICO),
         supervisor=[decision("investigador"), decision("finalizar"), decision("finalizar")],
         investigador=[llamada("registrar_metricas", metricas=METRICAS_VOZACTIVA_PITCH[:2]), respuesta("Dos métricas."), respuesta("Nada más.")],
     )

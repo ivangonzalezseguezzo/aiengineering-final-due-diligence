@@ -1,4 +1,4 @@
-"""PE7: costo propio, serializador del checkpointer de Redis y modelo de respaldo."""
+"""Costo propio, serializador del checkpointer de Redis y modelo de respaldo."""
 
 import pytest
 from langchain_core.exceptions import ModelError

@@ -15,11 +15,11 @@ Guardas determinísticas sobre la decisión del LLM (quedan registradas en `apor
 4. insistir en finalizar después de un rechazo del validador, con algo resoluble -> ese pendiente;
 5. salida inválida del LLM -> plan B: el siguiente pendiente de la rúbrica.
 
-PE7, supervisor HÍBRIDO (`DDSettings.supervisor_hibrido`): en el camino feliz el orden es siempre
+Supervisor HÍBRIDO (`DDSettings.supervisor_hibrido`): en el camino feliz el orden es siempre
 el mismo (investigador -> analista -> crítico -> finalizar) y lo resuelve `siguiente_pendiente`
 sin gastar una llamada al LLM. El LLM decide solo cuando hay una elección real (`eleccion_real`):
 correcciones del crítico pendientes, un rechazo del validador o un pedido del comité (la "otra
-vuelta" de la revisión humana). En las corridas de la PE6 el LLM eligió el orden natural en todas
+vuelta" de la revisión humana). Medido con el supervisor clásico (el LLM en cada paso), el LLM eligió el orden natural en todas
 las decisiones del camino feliz: eran 4 a 6 llamadas por análisis que no agregaban información.
 """
 

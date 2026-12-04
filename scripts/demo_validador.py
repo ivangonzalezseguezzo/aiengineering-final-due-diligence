@@ -75,7 +75,7 @@ class SupervisorConGuion(BaseChatModel):
 
 async def correr(startup: str = "vozactiva", decision: str = "aprobar") -> dict[str, Any]:
     load_dotenv(RAIZ / ".env")
-    # PE6: el supervisor consulta al LLM en cada paso (con el híbrido, el código decidiría el orden y
+    # Supervisor clásico: consulta al LLM en cada paso (con el híbrido, el código decidiría el orden y
     # el guion no se usaría). "siempre": también este caso pasa por la aprobación humana.
     settings = dd_settings_from_env().model_copy(update={"supervisor_hibrido": False, "hitl_modo": "siempre"})
     real = get_chat_model_con_respaldo()

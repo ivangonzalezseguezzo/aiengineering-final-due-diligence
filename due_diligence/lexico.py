@@ -1,4 +1,4 @@
-"""Preprocesamiento léxico para BM25 (el mismo módulo de la pre-entrega 4).
+"""Preprocesamiento léxico para BM25 en español.
 
 El preprocesamiento por defecto de BM25 es `texto.split()`: distingue mayúsculas,
 deja la puntuación pegada ("PAY-4091." no coincide con "PAY-4091") y cuenta las palabras

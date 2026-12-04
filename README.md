@@ -133,7 +133,7 @@ flowchart TB
 | 2 | **Redis** como único almacén de estado: jobs, cola y checkpoints | Postgres para los checkpoints y Redis para la cola | Una sola dependencia de infraestructura. A cambio exige Redis 8 o Redis Stack (Search + JSON), y el worker lo verifica al arrancar |
 | 3 | **Cola confiable** con `BLMOVE` hacia `dd:procesando` | `BLPOP` | Con `BLPOP`, si el worker muere después de tomar el mensaje, el job se pierde. Con `BLMOVE` la entrega es *at-least-once*: el próximo worker recupera el mensaje y el grafo retoma desde el checkpoint, así que no repite los nodos terminados |
 | 4 | `thread_id = job_id` | Un hilo por ejecución | Las ejecuciones de un análisis (la inicial, cada reanudación y las retomas tras una caída) comparten el hilo, y LangSmith las agrupa en la vista *Threads* |
-| 5 | **Supervisor híbrido**: el LLM decide lo ambiguo y el código resuelve lo predecible | El LLM en cada paso | En la PE6 el LLM eligió el orden natural en todas las decisiones del camino feliz, y eso costaba de 4 a 6 llamadas por análisis sin cambiar ningún resultado. Ahora esas decisiones las toma una guarda y el LLM interviene cuando hay correcciones, rechazos u otra vuelta del comité ([recorrido real](#grafo-de-agentes)). En la carga final los 5 casos siguieron el camino feliz, así que el supervisor no necesitó consultar al LLM, y el total bajó a 11,8 llamadas por análisis, contra 19 o 20 en la PE6 |
+| 5 | **Supervisor híbrido**: el LLM decide lo ambiguo y el código resuelve lo predecible | El LLM en cada paso | Con el supervisor clásico, que consulta al LLM en cada paso, el LLM eligió el orden natural en todas las decisiones del camino feliz, y eso costaba de 4 a 6 llamadas por análisis sin cambiar ningún resultado. Ahora esas decisiones las toma una guarda y el LLM interviene cuando hay correcciones, rechazos u otra vuelta del comité ([recorrido real](#grafo-de-agentes)). En la carga final los 5 casos siguieron el camino feliz, así que el supervisor no necesitó consultar al LLM: el total fue de 11,8 llamadas por análisis |
 | 6 | **RAG híbrido** BM25 + Pinecone con RRF | Solo vectorial o solo BM25 | El vectorial resuelve las paráfrasis: el recall de BM25 en ese tipo de consulta es 0,615. BM25 aporta coincidencia exacta y es el **respaldo** si Pinecone falla. Los pesos se eligieron con un [barrido medido](#evaluación-y-elección-de-los-pesos) |
 | 7 | **BM25 en memoria**, reconstruido al arrancar | Vectores *sparse* en Pinecone | El corpus tiene 120 fragmentos. Indexarlo en memoria es instantáneo, no agrega un índice que mantener y permite seguir funcionando sin Pinecone |
 | 8 | Embeddings **gemini-embedding-001 a 768 dimensiones**, con `task_type` de consulta y de documento | 3072 dimensiones u OpenAI | Usa la misma clave que el LLM. El modelo está entrenado con Matryoshka (MRL), así que 768 dimensiones conservan casi toda la calidad con un cuarto del espacio. Dimensión y modelo quedan en el tag del índice y se verifican al abrirlo |
@@ -141,12 +141,12 @@ flowchart TB
 | 10 | **HITL selectivo** con reglas de negocio | Pausar todo, o usar un `confidence` pedido al LLM | Pausar todo convierte el sistema en un formulario asistido. La confianza que declara el LLM no está calibrada. Las reglas son auditables y tienen tests |
 | 11 | Una espera humana **vence a `expired` y se puede reabrir** | Esperar para siempre, o rechazar automáticamente al vencer | Un job no queda colgado sin que se note. Tampoco se toma una decisión de capital por falta de respuesta: el checkpoint se conserva y el comité puede decidir tarde |
 | 12 | **Un worker** con un limitador de llamadas en memoria | Varios workers | El plan gratuito de Gemini permite 15 llamadas por minuto. Con un proceso, los análisis concurrentes comparten un solo balde: es *backpressure* deliberado. Para escalar, el limitador tiene que pasar a Redis |
-| 13 | **LangSmith** | Arize Phoenix | Instrumenta LangGraph sin código extra, calcula el costo con la tabla de precios propia y agrupa por hilo. La continuidad con la PE7 permite comparar las corridas |
+| 13 | **LangSmith** | Arize Phoenix | Instrumenta LangGraph sin código extra, calcula el costo con la tabla de precios propia y agrupa por hilo. |
 | 14 | **Contratos Pydantic en cada frontera** | Dicts libres | Un cambio de forma rompe un test en vez de confundir a un agente o a un cliente en producción. Detalle en [Async y contratos Pydantic](#async-y-contratos-pydantic) |
 
 ## RAG híbrido
 
-**Corpus.** 120 fragmentos de Markdown con *front matter*: 5 data rooms, 6 informes de mercado y la tesis del fondo. Cada documento se parte por sus secciones `## `, sin solapamiento. Las secciones son cortas (de 10 a 73 palabras, con una mediana de 30) y cada una trata un solo tema, como el MRR, el equipo o el margen, así que una sección entera entra en un fragmento sin cortar una idea a la mitad. Por eso no hace falta el solapamiento que se usó en la PE4 con documentos largos. Además, partir por sección da ids estables, que el anclaje de citas necesita: si se edita el texto de una sección, la ingesta re-embebe solo ese fragmento. Cada fragmento lleva un `ambito` en la metadata: el id de la startup, `mercado` o `fondo`. Cada herramienta filtra por ámbito, tanto en BM25 como en Pinecone (`{"ambito": {"$in": [...]}}`), así el investigador de VozActiva nunca recupera el data room de otra startup. Los ids de fragmento, como `vozactiva/finanzas#2`, son los que los agentes citan como fuente, y el anclaje verifica que la cita aparezca literal en ese fragmento.
+**Corpus.** 120 fragmentos de Markdown con *front matter*: 5 data rooms, 6 informes de mercado y la tesis del fondo. Cada documento se parte por sus secciones `## `, sin solapamiento. Las secciones son cortas (de 10 a 73 palabras, con una mediana de 30) y cada una trata un solo tema, como el MRR, el equipo o el margen, así que una sección entera entra en un fragmento sin cortar una idea a la mitad. Por eso no hace falta el solapamiento entre fragmentos, que sirve cuando hay que cortar documentos largos en tramos de tamaño fijo. Además, partir por sección da ids estables, que el anclaje de citas necesita: si se edita el texto de una sección, la ingesta re-embebe solo ese fragmento. Cada fragmento lleva un `ambito` en la metadata: el id de la startup, `mercado` o `fondo`. Cada herramienta filtra por ámbito, tanto en BM25 como en Pinecone (`{"ambito": {"$in": [...]}}`), así el investigador de VozActiva nunca recupera el data room de otra startup. Los ids de fragmento, como `vozactiva/finanzas#2`, son los que los agentes citan como fuente, y el anclaje verifica que la cita aparezca literal en ese fragmento.
 
 **Recuperación** ([recuperador.py](due_diligence/rag/recuperador.py)):
 
@@ -256,7 +256,7 @@ El nodo `aprobacion` no hace nada antes de `interrupt()`, porque LangGraph lo vu
 
 - **Una traza por ejecución.** La raíz es `@traceable` en el worker, con metadata `job_id`, `thread_id`, `startup` y `tipo` (`iniciar` o `reanudar`). LangGraph instrumenta solo los nodos, las llamadas al LLM y las herramientas.
 - **Spans de recuperación.** `recuperador_hibrido` se registra como `run_type="retriever"`: LangSmith muestra los documentos con su `score_rrf`, la vía (`bm25`, `vectorial` o `ambas`) y si la búsqueda se degradó.
-- **Costo.** LangSmith calcula el costo con la tabla de precios cargada en *Settings → Model pricing*: 3.5 Flash-Lite a USD 0,30/2,50 por millón y 3.1 Flash-Lite a 0,25/1,50. El worker calcula además el costo propio **por agente y por modelo** en cada ejecución (`ejecuciones_detalle[].costo.por_agente` en `GET /tasks/{id}`). Responde al pedido de la devolución de la PE7 de desglosar el costo por nodo.
+- **Costo.** LangSmith calcula el costo con la tabla de precios cargada en *Settings → Model pricing*: 3.5 Flash-Lite a USD 0,30/2,50 por millón y 3.1 Flash-Lite a 0,25/1,50. El worker calcula además el costo propio **por agente y por modelo** en cada ejecución (`ejecuciones_detalle[].costo.por_agente` en `GET /tasks/{id}`).
 
 ### Capturas de LangSmith (`screenshots/final/`)
 
@@ -308,8 +308,8 @@ python scripts/carga.py     # 5 POST simultáneos, uno por startup; el comité s
 | Total del cliente, con la aprobación | 288,1 s | 306,0 s | 306,5 s |
 
 - **Los 5 terminaron en `done`** con el veredicto esperado para cada perfil. El triage mandó al comité los 3 que recomiendan avanzar y emitió solos el descarte y la abstención.
-- **Costo:** USD 0,1046 en total, 0,0209 por análisis, con 59 llamadas (11,8 por análisis). En la carga de la PE7, con BM25 solo, fueron 0,0265 por análisis y 16,8 llamadas. Es una corrida de 5 contra otra de 5, y en la PE7 el respaldo atendió 10 de las 84 llamadas por errores del principal, así que no alcanza para atribuirle la baja al RAG. Todo corrió en el modelo principal y no hubo degradaciones del RAG.
-- **El POST no bloquea.** Los 400 ms son la ida y vuelta a Redis Cloud, que está en otra región. La API solo escribe en Redis. En la PE7, el mismo POST tardaba 1 073 ms: precalentar el pool de conexiones al arrancar la API lo bajó.
+- **Costo:** USD 0,1046 en total, 0,0209 por análisis, con 59 llamadas (11,8 por análisis). Todo corrió en el modelo principal y no hubo degradaciones del RAG.
+- **El POST no bloquea.** Los 400 ms son la ida y vuelta a Redis Cloud, que está en otra región. La API solo escribe en Redis. La API precalienta el pool de conexiones al arrancar, así el primer POST no paga la conexión.
 
 Salida completa en [evidencia/final/carga-5-salida.txt](evidencia/final/carga-5-salida.txt) y datos por job en [evidencia/final/carga-5-20261203-1602.json](evidencia/final/carga-5-20261203-1602.json).
 
@@ -340,7 +340,7 @@ Anamnesis con `HITL_PLAZO_HORAS=0.0167` (1 minuto): el job pausó, el barrido lo
 16:09:36 | INFO    | app.worker | Job fffda454: PROFUNDIZAR -> done (aprobada por el comité)
 ```
 
-Evidencia: [vencimiento-job-expired.json](evidencia/final/vencimiento-job-expired.json), [vencimiento-job-final.json](evidencia/final/vencimiento-job-final.json) y [vencimiento-worker.log](evidencia/final/vencimiento-worker.log). Responde al pedido de la devolución de la PE7 de manejar el *timeout* del operador.
+Evidencia: [vencimiento-job-expired.json](evidencia/final/vencimiento-job-expired.json), [vencimiento-job-final.json](evidencia/final/vencimiento-job-final.json) y [vencimiento-worker.log](evidencia/final/vencimiento-worker.log).
 
 ### Análisis local, sin API
 
@@ -399,7 +399,7 @@ Una instalación nueva del 2026-12-04 mostró por qué hace falta: había salido
 
 ### Configuración (`.env`)
 
-Nada de lo que cambia entre entornos está en el código. Los nombres de modelo por defecto están centralizados en [due_diligence/llm.py](due_diligence/llm.py) y se pisan con una variable de entorno. El índice de Pinecone no tiene valor por defecto en el código: si falta `PINECONE_INDEX` en modo híbrido, el arranque falla con un mensaje claro.
+Nada de lo que cambia entre entornos está en el código: ningún ID de modelo, de índice ni de proyecto. El modelo del LLM (`GEMINI_MODEL` u otro `*_MODEL`) es obligatorio, y en modo híbrido también el de embeddings (`EMBEDDINGS_MODEL`) y el índice de Pinecone (`PINECONE_INDEX`). Si falta alguno, el worker no arranca y el mensaje dice qué variable definir en el `.env`. Los precios por modelo para el costo propio están en un archivo de datos, [due_diligence/precios_modelos.json](due_diligence/precios_modelos.json), con su fuente y fecha.
 
 | Variable | Para qué |
 |---|---|
@@ -414,18 +414,19 @@ Nada de lo que cambia entre entornos está en el código. Los nombres de modelo 
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | Trazas |
 | `LLM_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MODEL_RESPALDO` | LLM y respaldo (también hay `OPENAI_*` y `ANTHROPIC_*`) |
 | `LLM_REQUESTS_PER_MINUTE`, `LLM_MAX_RETRIES`, `LLM_MAX_TOKENS`, `LLM_TIMEOUT` | Límite por minuto (12, debajo de los 15 del plan gratuito), reintentos, tokens y *timeout* |
-| `LLM_TEMPERATURE`, `LLM_THINKING_LEVEL` | Opcionales. La temperatura se traduce según el proveedor, como muestra la [tabla de abajo](#temperatura-por-proveedor). El nivel de razonamiento es `low`, `medium` o `high` y solo aplica a Gemini 3 |
+| `LLM_TEMPERATURE`, `LLM_SAMPLING_FIJO`, `LLM_THINKING_LEVEL` | Opcionales. La temperatura se traduce según el proveedor, como muestra la [tabla de abajo](#temperatura-por-proveedor); `LLM_SAMPLING_FIJO=true` indica que el modelo no la acepta (Gemini 3). El nivel de razonamiento es `low`, `medium` o `high`, solo para Gemini 3, y si queda vacío no se envía |
+| `PRECIOS_MODELOS_ARCHIVO` | Opcional: otra tabla de precios en lugar de `due_diligence/precios_modelos.json` |
 | `DD_HITL_MODO`, `DD_HITL_MARGEN_AMBIGUEDAD`, `DD_MAX_RONDAS_HUMANAS`, `DD_MAX_*` | Reglas de la pausa humana y límites del orquestador |
 | `TAVILY_API_KEY` | Opcional: búsqueda web del investigador. Sin clave, usa los informes de mercado locales |
 
 #### Temperatura por proveedor
 
-`LLM_TEMPERATURE` es la única perilla de *sampling*. No se expone `top_p`: con los modelos por defecto el *sampling* es fijo, así que una segunda perilla no cambiaría nada. [`parametros_sampling`](due_diligence/llm.py) traduce el valor así:
+`LLM_TEMPERATURE` es la única perilla de *sampling*. No se expone `top_p`: con los modelos configurados en `.env.example` el *sampling* es fijo, así que una segunda perilla no cambiaría nada. [`parametros_sampling`](due_diligence/llm.py) traduce el valor así:
 
 | Proveedor y modelo | Qué se envía | Por qué |
 |---|---|---|
 | OpenAI, Gemini 2.x | `temperature` tal cual, solo si está configurada | La API la acepta |
-| Gemini 3.x (el modelo por defecto) | Nada, con un aviso en el log | Google fijó el *sampling* desde 3.5 Flash-Lite |
+| Gemini 3.x, el configurado en `.env.example` (`LLM_SAMPLING_FIJO=true`) | Nada, con un aviso en el log | Google fijó el *sampling* desde 3.5 Flash-Lite |
 | Anthropic (Claude Opus 4.7 en adelante, incluida la familia 5.5) | Nada, con un aviso en el log | La API responde 400 si se envía |
 
 Cuando no se envía, el aviso deja claro que el valor se ignoró y no se pierde en silencio. En esos casos, la conducta de los agentes queda fijada por el *system prompt* y los contratos de las herramientas.
@@ -507,6 +508,7 @@ due_diligence/            # dominio: el sistema multi-agente
 ├── state.py              #   estado del grafo y parcelas Pydantic
 ├── corpus.py, lexico.py  #   corpus y BM25 en español
 ├── llm.py, tracing.py, costos.py, finanzas.py, validation.py, informe.py, ...
+├── precios_modelos.json  #   precio por modelo para el costo propio (datos, no código)
 └── data/                 #   5 data rooms, 6 informes de mercado y la tesis del fondo (ficticios)
 scripts/                  # ingestar, evaluar_rag, carga, prueba_reinicio, analisis_local, demo_validador
 eval/golden_set.json      # 18 consultas con sus fragmentos relevantes

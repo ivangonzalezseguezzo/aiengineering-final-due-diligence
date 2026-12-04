@@ -12,10 +12,10 @@ Herramientas:
 Es el único dueño de la parcela `investigacion`: si el crítico detecta un dato mal registrado,
 la corrección vuelve acá. No calcula ni opina sobre la inversión.
 
-PE7, PRECARGA (`DDSettings.precargar_data_room`): en la primera invocación el mensaje ya trae el
-data room completo y el informe de mercado del sector (`precarga_inicial`). En la PE6, la primera
-ronda del agente era siempre "leé todos los documentos": esa ronda (y la de buscar el mercado) se
-ahorra, y las citas siguen ancladas a los mismos fragmentos. Las herramientas de lectura quedan
+PRECARGA (`DDSettings.precargar_data_room`): en la primera invocación el mensaje ya trae el
+data room completo y el informe de mercado del sector (`precarga_inicial`). Sin precarga, la primera
+ronda del agente es siempre "leé todos los documentos": con precarga esa ronda (y la de buscar el
+mercado) se ahorra, y las citas siguen ancladas a los mismos fragmentos. Las herramientas de lectura quedan
 disponibles para lo que falte.
 """
 

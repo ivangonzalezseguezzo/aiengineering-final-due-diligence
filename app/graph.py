@@ -1,10 +1,10 @@
-"""El orquestador multi-agente de la PE6 en producción: checkpointer de Redis + pausa human-in-the-loop.
+"""El orquestador multi-agente en producción: checkpointer de Redis + pausa human-in-the-loop.
 
     START ─► supervisor ⇄ investigador / analista / crítico ─► validador ─► informe ─► triage ─┬─────────────► cierre ─► END
                  ▲                                                                     (crítico) └► aprobacion ─┘
                  └──────────────────────────────── otra_vuelta ─────────────────────────────────────┘ (interrupt)
 
-- El grafo de la PE6 se reutiliza (`due_diligence.graph.construir_workflow`) y se le agregan los
+- El grafo de agentes de `due_diligence` se reutiliza (`due_diligence.graph.construir_workflow`) y se le agregan los
   nodos `triage`, `aprobacion` y `cierre` (app/hitl.py), con el mismo aislamiento por parcelas.
 - `AsyncRedisSaver` (langgraph-checkpoint-redis) guarda un checkpoint por super-paso en Redis.
   El `thread_id` es el `job_id`: el mismo hilo sigue después de la aprobación, después de un

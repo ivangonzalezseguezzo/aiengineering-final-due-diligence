@@ -140,8 +140,12 @@ def test_modo_hibrido_exige_indice_y_claves():
         RAGSettings(modo="hibrido", embeddings_api_key="x", pinecone_api_key="y")
     with pytest.raises(ValidationError, match="PINECONE_API_KEY"):
         RAGSettings(modo="hibrido", embeddings_api_key="x", pinecone_index="indice")
-    ok = RAGSettings(modo="hibrido", embeddings_api_key="x", pinecone_api_key="y", pinecone_index="due-diligence")
-    assert ok.embeddings_id == "gemini:gemini-embedding-001:768"
+    with pytest.raises(ValidationError, match="EMBEDDINGS_MODEL"):
+        RAGSettings(modo="hibrido", embeddings_api_key="x", pinecone_api_key="y", pinecone_index="indice")
+    ok = RAGSettings(
+        modo="hibrido", embeddings_api_key="x", pinecone_api_key="y", pinecone_index="indice", embeddings_model="emb-x"
+    )
+    assert ok.embeddings_id == "gemini:emb-x:768"
 
 
 def test_nombre_de_indice_invalido():

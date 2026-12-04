@@ -52,7 +52,7 @@ def _uso_vacio() -> dict[str, int]:
 class ContadorLLM(BaseCallbackHandler):
     """Llamadas al LLM y tokens por agente y por modelo (incluye reintentos: cada intento es una request).
 
-    El desglose por modelo (PE7) muestra cuándo atendió el modelo de respaldo y alimenta el costo
+    El desglose por modelo muestra cuándo atendió el modelo de respaldo y alimenta el costo
     propio de cada ejecución (`costos.costo_usd`).
     """
 

@@ -6,14 +6,14 @@
 
 Cada documento Markdown tiene front matter y se parte por secciones "## ": cada sección es un
 fragmento con un id estable `<ámbito>/<documento>#<n>` (por ejemplo `vozactiva/finanzas#4`).
-Sobre los fragmentos se arma un índice BM25 (rank-bm25) con el tokenizador en español de la PE4.
+Sobre los fragmentos se arma un índice BM25 (rank-bm25) con un tokenizador en español (`lexico.py`).
 
 Las herramientas de los agentes buscan con `abuscar`, que delega en el recuperador híbrido
 (BM25 + Pinecone con RRF, ver due_diligence/rag/) cuando hay uno conectado. `buscar` (solo BM25,
 síncrono y en memoria) queda para lo determinístico: elegir el informe de mercado del sector y
 como rama léxica del propio recuperador híbrido.
 
-Además resuelve el ANCLAJE de citas (la idea de `anclar_al_texto` de la PE2): un dato solo entra
+Además resuelve el ANCLAJE de citas: un dato solo entra
 al estado si su cita literal está en un fragmento real y el valor aparece dentro de la cita.
 """
 

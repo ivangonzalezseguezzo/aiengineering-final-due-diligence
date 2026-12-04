@@ -3,23 +3,29 @@
 Es el respaldo del costo que calcula LangSmith: si la plataforma no conoce el precio de un modelo
 nuevo, este número igual queda en el job (`GET /tasks/{id}`) y en el informe de la prueba de carga.
 
-Precios en USD por millón de tokens, plan pago "Standard" (no Batch), verificados el 2026-11-18 en
-https://ai.google.dev/gemini-api/docs/pricing (redirige a aistudio.google.com/docs/pricing). La
-salida incluye los tokens de razonamiento ("thinking"). En el plan gratuito estos modelos no se
-cobran: el costo informado es lo que costaría la misma corrida en el plan pago.
+Los precios no están en el código: se leen de `precios_modelos.json` (al lado de este módulo, o la
+ruta de PRECIOS_MODELOS_ARCHIVO), con la fuente y la fecha de verificación. En el plan gratuito estos
+modelos no se cobran: el costo informado es lo que costaría la misma corrida en el plan pago.
 """
 
+import json
+import os
+from pathlib import Path
 from typing import Any
 
-PRECIOS_USD_POR_MILLON: dict[str, tuple[float, float, float]] = {
-    # modelo: (entrada, salida, entrada leída de caché)
-    # La caché implícita de Gemini cobra los tokens de entrada repetidos ~10 veces menos: el
-    # investigador y el crítico reenvían prompts largos en cada ronda, así que pesa en el total.
-    # 3.5: $0.03 verificado textual en la página de precios (2026-11-18). 3.1: $0.025 tomado de la
-    # misma página pero de un resumen parcial, no confirmado palabra por palabra.
-    "gemini-3.5-flash-lite": (0.30, 2.50, 0.03),
-    "gemini-3.1-flash-lite": (0.25, 1.50, 0.025),
-}
+ARCHIVO_PRECIOS = Path(__file__).with_name("precios_modelos.json")
+
+
+def _cargar_precios() -> dict[str, tuple[float, float, float]]:
+    """modelo -> (entrada, salida, entrada leída de caché), en USD por millón de tokens."""
+    ruta = Path(os.getenv("PRECIOS_MODELOS_ARCHIVO") or ARCHIVO_PRECIOS)
+    modelos = json.loads(ruta.read_text(encoding="utf-8"))["modelos"]
+    return {nombre: (p["entrada"], p["salida"], p["entrada_cache"]) for nombre, p in modelos.items()}
+
+
+# La caché implícita de Gemini cobra los tokens de entrada repetidos ~10 veces menos: el
+# investigador y el crítico reenvían prompts largos en cada ronda, así que pesa en el total.
+PRECIOS_USD_POR_MILLON: dict[str, tuple[float, float, float]] = _cargar_precios()
 
 
 def precio_de(modelo: str) -> tuple[float, float, float] | None:

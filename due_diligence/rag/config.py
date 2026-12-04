@@ -25,7 +25,7 @@ class RAGSettings(BaseModel):
     modo: Literal["hibrido", "bm25"] = "hibrido"
 
     embeddings_provider: Literal["gemini", "openai"] = "gemini"
-    embeddings_model: str = Field(default="gemini-embedding-001", min_length=1)
+    embeddings_model: str | None = Field(default=None, min_length=1, description="EMBEDDINGS_MODEL (obligatorio en modo híbrido)")
     embeddings_dim: int = Field(
         default=768, ge=64, le=3072, description="Dimensión pedida al modelo (Matryoshka): 768 rinde casi igual que 3072"
     )
@@ -50,6 +50,8 @@ class RAGSettings(BaseModel):
         faltan = []
         if not self.pinecone_index:
             faltan.append("PINECONE_INDEX")
+        if not self.embeddings_model:
+            faltan.append("EMBEDDINGS_MODEL")
         if self.pinecone_api_key is None or not self.pinecone_api_key.get_secret_value():
             faltan.append("PINECONE_API_KEY")
         if self.embeddings_api_key is None or not self.embeddings_api_key.get_secret_value():

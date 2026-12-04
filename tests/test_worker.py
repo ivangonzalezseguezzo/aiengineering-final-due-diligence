@@ -1,4 +1,4 @@
-"""PE7: el worker con el grafo real (LLM guionado) y la cola sobre un Redis falso."""
+"""El worker con el grafo real (LLM guionado) y la cola sobre un Redis falso."""
 
 import asyncio
 import contextlib
