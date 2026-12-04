@@ -30,7 +30,9 @@ if (-not (Test-Path .venv)) {
 }
 $vpy = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 
-$huella = & $vpy -c 'import hashlib; print(hashlib.sha256(open("requirements.txt", "rb").read() + open("constraints.txt", "rb").read()).hexdigest())'
+# Misma huella que run.sh. Sin comillas dobles adentro: PowerShell 5.1 las quita al pasarle el argumento a python.
+$huella = & $vpy -c "import hashlib; print(hashlib.sha256(open('requirements.txt', 'rb').read() + open('constraints.txt', 'rb').read()).hexdigest())"
+if ($LASTEXITCODE -ne 0 -or -not $huella) { Write-Error "No se pudo calcular la huella de las dependencias." }
 $previa = if (Test-Path .venv\.requirements) { (Get-Content .venv\.requirements -Raw).Trim() } else { "" }
 if ($previa -ne $huella) {
     Write-Host "> Instalando dependencias (requirements.txt con las versiones de constraints.txt)"

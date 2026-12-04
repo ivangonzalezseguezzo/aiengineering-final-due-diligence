@@ -40,7 +40,7 @@ docker compose up --build     # alternativa con Docker: Redis 8 + ingesta + API 
 | **Async y Pydantic (25 %)** | [Tabla de I/O async](#todo-el-io-es-async); contratos en [app/schemas.py](app/schemas.py) (salida de la API), [app/hitl.py](app/hitl.py) y [app/main.py](app/main.py) (entrada), [agents/comun.py](due_diligence/agents/comun.py) y los `*Input` de cada agente (herramientas) | [tests/test_api.py](tests/test_api.py) (contratos de salida y OpenAPI), [tests/test_herramientas.py](tests/test_herramientas.py) (salida de cada herramienta), carga concurrente sin degradación |
 | **Checkpointer y trazas (20 %)** | `AsyncRedisSaver` con `thread_id = job_id` ([app/graph.py](app/graph.py)); LangSmith con raíz `@traceable` y spans `retriever` ([app/observability.py](app/observability.py), [recuperador.py](due_diligence/rag/recuperador.py)) | [Prueba de reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis); [8 capturas](#capturas-de-langsmith-screenshotsfinal) de las 5 pruebas y sus trazas |
 | **Documentación y despliegue (15 %)** | Este README, [run.sh](run.sh), [run.ps1](run.ps1), [docker-compose.yml](docker-compose.yml) | [Instalación](#instalación) con un comando; **prueba de clon limpio** del repo público en [evidencia/final/clon-limpio-run-sh.log](evidencia/final/clon-limpio-run-sh.log) |
-| **Entorno y estándares (10 %)** | Python ≥ 3.12 en [pyproject.toml](pyproject.toml) y verificado por `run.sh`; dependencias en [requirements.txt](requirements.txt); toda la configuración en `.env` ([.env.example](.env.example)) | Ningún ID de índice, modelo ni clave en el código: ver [Configuración](#configuración-env) |
+| **Entorno y estándares (10 %)** | Python ≥ 3.12 en [pyproject.toml](pyproject.toml) y verificado por `run.sh` y `run.ps1`; dependencias en [requirements.txt](requirements.txt) con las **versiones exactas probadas** en [constraints.txt](constraints.txt); linter `ruff` sin avisos; toda la configuración en `.env` ([.env.example](.env.example)) | Ningún ID de índice, modelo ni clave en el código: ver [Configuración](#configuración-env). Por qué fijar versiones: ver [Dependencias](#dependencias-reproducibles) |
 
 **184 tests** offline, sin claves ni servicios externos. La salida está en [evidencia/final/tests.txt](evidencia/final/tests.txt).
 
@@ -362,13 +362,19 @@ git clone <este repo> && cd <carpeta>
 `run.sh` hace lo siguiente:
 
 1. Verifica Python ≥ 3.12 y el `.env`.
-2. Crea `.venv` e instala `requirements.txt`, solo si cambió.
+2. Crea `.venv` e instala `requirements.txt` con las versiones de `constraints.txt`, solo si alguno de los dos cambió.
 3. Sincroniza el corpus con Pinecone. Crea el índice si no existe y no re-embebe lo que ya está.
 4. Levanta la API en `http://localhost:8000/docs` y el worker. Ctrl+C detiene los dos.
 
 **Probado desde cero** el 2026-12-03: `git clone` del repo público en una carpeta nueva, el `.env` y `./run.sh`. Creó el entorno, instaló las dependencias, verificó la ingesta (120 fragmentos, 0 re-embebidos) y levantó la API y el worker. Contra ese clon, `GET /health` respondió ok, `pytest` pasó 184 tests y un análisis real de VozActiva terminó en `done` / NO AVANZAR con 14 llamadas ([log](evidencia/final/clon-limpio-run-sh.log)).
 
-En Windows sin Git Bash, lo mismo con `powershell -ExecutionPolicy Bypass -File .\run.ps1`.
+En Windows sin Git Bash, lo mismo con `powershell -ExecutionPolicy Bypass -File .\run.ps1`. También se probó desde un clon limpio el 2026-12-04, con PowerShell 5.1: crea el entorno, instala y levanta la API y el worker. En la segunda corrida reconoce la huella y no reinstala. La huella es la misma que usa `run.sh`, así que se pueden alternar los dos scripts.
+
+### Dependencias reproducibles
+
+`requirements.txt` dice qué se instala, con versiones mínimas. [constraints.txt](constraints.txt) fija la versión exacta de cada paquete, incluidas las dependencias indirectas, tal como se probó el sistema de punta a punta. `run.sh`, `run.ps1` y el `Dockerfile` instalan con `pip install -r requirements.txt -c constraints.txt`.
+
+No es una precaución teórica. El 2026-12-04, una instalación nueva desde el repo devolvía **500 en todos los endpoints**: había salido `opentelemetry-api` 1.46.0, que FastAPI 0.165.1 trae como dependencia y que rompe su telemetría (`get_logger() takes 1 positional argument`). El entorno del día anterior funcionaba porque tenía la 1.45.3. Con `constraints.txt`, un clon instala siempre las versiones probadas.
 
 **Con Docker:** `cp .env.example .env`, completar las claves y correr `docker compose up --build`. Levanta Redis 8 con AOF, corre el servicio `ingesta` y, cuando termina bien, arranca la API y el worker.
 
@@ -422,6 +428,7 @@ En Windows conviene usar `/docs`, donde el botón *Authorize* carga la clave, o 
 
 ```bash
 pytest      # 184 tests, ~20 s, sin claves, sin Redis y sin Pinecone
+ruff check  # linter (configurado en pyproject.toml para Python 3.12): 0 avisos; se instala aparte con pip install ruff
 ```
 
 Usan el grafo, las herramientas, la API y el worker reales. Lo único falso es el LLM, que está guionado, Redis, que corre sobre `fakeredis`, y Pinecone, reemplazado por un índice en memoria con coseno.
@@ -476,7 +483,7 @@ eval/golden_set.json      # 18 consultas con sus fragmentos relevantes
 tests/                    # 184 tests offline
 evidencia/final/          # salidas de las pruebas de esta entrega (evidencia/pe7/: las de la PE7)
 screenshots/final/        # capturas de LangSmith de esta entrega (screenshots/pe7/: las de la PE7)
-run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.txt, .env.example
+run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.txt, constraints.txt, .env.example
 ```
 
 ## Modelos (IDs reales de cada API)
