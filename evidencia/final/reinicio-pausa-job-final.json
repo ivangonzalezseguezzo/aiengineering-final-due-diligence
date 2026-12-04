@@ -1,0 +1,199 @@
+{
+  "job_id": "a952ab2f555d4d58bf6cacd4caf2d9f6",
+  "startup": "contralia",
+  "estado": "done",
+  "creado_en": "2026-12-04T20:31:26-03:00",
+  "actualizado_en": "2026-12-04T20:33:45-03:00",
+  "ejecuciones": 2,
+  "rondas_pedidas": 0,
+  "llamadas_llm": 16,
+  "tokens_entrada": 70137,
+  "tokens_salida": 4221,
+  "costo_usd": 0.028473,
+  "latencia_total_s": 90.66,
+  "recomendacion": "AVANZAR A COMITÉ",
+  "criticidad": {
+    "critica": true,
+    "nivel_riesgo": "alto",
+    "motivos": [
+      "recomendación positiva (AVANZAR A COMITÉ): compromete capital o avanza de etapa"
+    ]
+  },
+  "aprobacion": null,
+  "decision": {
+    "decision": "aprobar",
+    "comentario": "",
+    "aprobador": "prueba de reinicio"
+  },
+  "decision_final": "APROBADA",
+  "error": null,
+  "terminado_en": "2026-12-04T20:33:45-03:00",
+  "vencio_en": null,
+  "ejecuciones_detalle": [
+    {
+      "tipo": "iniciar",
+      "inicio": "2026-12-04T20:31:48-03:00",
+      "fin": "2026-12-04T20:33:15-03:00",
+      "latencia_s": 86.55,
+      "duracion_por_nodo_s": {
+        "supervisor": 0.98,
+        "investigador": 32.4,
+        "analista": 22.15,
+        "critico": 28.83,
+        "validador": 0.38,
+        "informe": 0.19,
+        "triage": 0.19
+      },
+      "uso_llm": {
+        "por_agente": {
+          "analista": {
+            "llamadas": 4,
+            "tokens_entrada": 12284,
+            "tokens_salida": 668,
+            "tokens_cache": 0
+          },
+          "critico": {
+            "llamadas": 6,
+            "tokens_entrada": 22594,
+            "tokens_salida": 1611,
+            "tokens_cache": 4021
+          },
+          "investigador": {
+            "llamadas": 6,
+            "tokens_entrada": 35259,
+            "tokens_salida": 1942,
+            "tokens_cache": 4057
+          }
+        },
+        "por_modelo": {
+          "gemini-3.1-flash-lite": {
+            "llamadas": 2,
+            "tokens_entrada": 10999,
+            "tokens_salida": 390,
+            "tokens_cache": 0
+          },
+          "gemini-3.5-flash-lite": {
+            "llamadas": 14,
+            "tokens_entrada": 59138,
+            "tokens_salida": 3831,
+            "tokens_cache": 8078
+          }
+        },
+        "por_agente_modelo": {
+          "analista": {
+            "gemini-3.5-flash-lite": {
+              "llamadas": 4,
+              "tokens_entrada": 12284,
+              "tokens_salida": 668,
+              "tokens_cache": 0
+            }
+          },
+          "critico": {
+            "gemini-3.1-flash-lite": {
+              "llamadas": 1,
+              "tokens_entrada": 3094,
+              "tokens_salida": 211,
+              "tokens_cache": 0
+            },
+            "gemini-3.5-flash-lite": {
+              "llamadas": 5,
+              "tokens_entrada": 19500,
+              "tokens_salida": 1400,
+              "tokens_cache": 4021
+            }
+          },
+          "investigador": {
+            "gemini-3.1-flash-lite": {
+              "llamadas": 1,
+              "tokens_entrada": 7905,
+              "tokens_salida": 179,
+              "tokens_cache": 0
+            },
+            "gemini-3.5-flash-lite": {
+              "llamadas": 5,
+              "tokens_entrada": 27354,
+              "tokens_salida": 1763,
+              "tokens_cache": 4057
+            }
+          }
+        },
+        "total": {
+          "llamadas": 16,
+          "tokens_entrada": 70137,
+          "tokens_salida": 4221,
+          "tokens_cache": 8078
+        }
+      },
+      "costo": {
+        "total_usd": 0.028473,
+        "por_modelo": {
+          "gemini-3.1-flash-lite": 0.003335,
+          "gemini-3.5-flash-lite": 0.025138
+        },
+        "sin_precio": [],
+        "por_agente": {
+          "investigador": 0.013763,
+          "critico": 0.009354,
+          "analista": 0.005355
+        }
+      },
+      "error": null
+    },
+    {
+      "tipo": "reanudar",
+      "inicio": "2026-12-04T20:33:40-03:00",
+      "fin": "2026-12-04T20:33:44-03:00",
+      "latencia_s": 4.11,
+      "duracion_por_nodo_s": {
+        "aprobacion": 1.1,
+        "cierre": 0.9
+      },
+      "uso_llm": {
+        "por_agente": {},
+        "por_modelo": {},
+        "por_agente_modelo": {},
+        "total": {
+          "llamadas": 0,
+          "tokens_entrada": 0,
+          "tokens_salida": 0,
+          "tokens_cache": 0
+        }
+      },
+      "costo": {
+        "total_usd": 0.0,
+        "por_modelo": {},
+        "sin_precio": [],
+        "por_agente": {}
+      },
+      "error": null
+    }
+  ],
+  "eventos": [
+    "▶ comienza la due diligence de Contralia",
+    "[paso 1] supervisor → investigador: Resolvé este punto de la rúbrica: El investigador todavía no entregó datos.",
+    "motivo: Orden natural de la rúbrica: El investigador todavía no entregó datos. [guarda: decisión determinística, sin LLM]",
+    "investigador: v1: 21 métricas ancladas, 3 hallazgos, 3 registros rechazados",
+    "[paso 2] supervisor → analista: Resolvé este punto de la rúbrica: El analista todavía no calculó.",
+    "motivo: Orden natural de la rúbrica: El analista todavía no calculó. [guarda: decisión determinística, sin LLM]",
+    "analista: v1: costo LLM USD 6.240/mes (7,3 % del MRR) · margen 71,3 % · LTV/CAC 5,79 · payback 9,6 m · runway 24,0 m · score 92,0 (avanzar a comité); 0 llamadas rechazadas por falta de respaldo",
+    "[paso 3] supervisor → critico: Resolvé este punto de la rúbrica: El crítico todavía no auditó el análisis.",
+    "motivo: Orden natural de la rúbrica: El crítico todavía no auditó el análisis. [guarda: decisión determinística, sin LLM]",
+    "critico: v1 (auditó el análisis v1): 0 red flags (0 altas), 0 discrepancias declarado/calculado, 0 correcciones nuevas",
+    "[paso 4] supervisor → finalizar",
+    "motivo: La rúbrica no tiene puntos pendientes: se cierra. [guarda: decisión determinística, sin LLM]",
+    "validador: aprobada (intento 1, 0 advertencias)",
+    "informe: AVANZAR A COMITÉ (score 92,0/100 (banda: avanzar a comité))",
+    "triage: riesgo alto; recomendación positiva (AVANZAR A COMITÉ): compromete capital o avanza de etapa",
+    "⏸ pausa: la recomendación espera la aprobación del comité",
+    "▶ se reanuda con la decisión humana: aprobar",
+    "aprobacion: prueba de reinicio: aprobar",
+    "cierre: recomendación AVANZAR A COMITÉ aprobada por el comité",
+    "■ AVANZAR A COMITÉ — aprobada por el comité"
+  ],
+  "links": {
+    "estado": "/tasks/a952ab2f555d4d58bf6cacd4caf2d9f6",
+    "informe": "/tasks/a952ab2f555d4d58bf6cacd4caf2d9f6/informe",
+    "eventos": "/tasks/a952ab2f555d4d58bf6cacd4caf2d9f6/eventos",
+    "aprobar": "/tasks/a952ab2f555d4d58bf6cacd4caf2d9f6/approve"
+  }
+}

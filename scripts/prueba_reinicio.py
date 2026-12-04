@@ -5,7 +5,7 @@ Requisitos: la API corriendo y NINGÚN worker activo (el script levanta y mata l
     python scripts/prueba_reinicio.py                      # corta el worker con el job en pausa de aprobación
     python scripts/prueba_reinicio.py --modo ejecucion     # lo corta a mitad del análisis
 
-Modo "pausa" (lo que pide la clase): el job queda en awaiting_approval, se mata el worker, se
+Modo "pausa": el job queda en awaiting_approval, se mata el worker, se
 levanta otro y se aprueba igual: el hilo se retoma desde el checkpoint guardado en Redis. La
 startup tiene que ser un caso crítico (por defecto Contralia, que recomienda avanzar a comité).
 

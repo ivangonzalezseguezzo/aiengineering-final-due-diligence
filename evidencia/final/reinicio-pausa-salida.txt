@@ -1,17 +1,17 @@
-[worker 1] iniciado (pid 12508, log evidencia\reinicio-20261118-2315-pausa-worker1.log)
-Job 1e25a2b7869f499cb04a88ec8b84902d creado para contralia
+[worker 1] iniciado (pid 3776, log evidencia\final\reinicio-20261204-2031-pausa-worker1.log)
+Job a952ab2f555d4d58bf6cacd4caf2d9f6 creado para contralia
 Estado antes del corte: awaiting_approval · recomendación AVANZAR A COMITÉ
-[worker 1] MATADO (pid 12508)
+[worker 1] MATADO (pid 3776)
 Con el worker caído, Redis conserva el job en 'awaiting_approval' (1 ejecuciones registradas)
-[worker 2] iniciado (pid 1432, log evidencia\reinicio-20261118-2315-pausa-worker2.log)
+[worker 2] iniciado (pid 5332, log evidencia\final\reinicio-20261204-2031-pausa-worker2.log)
 Aprobado después del reinicio
-[worker 2] MATADO (pid 1432)
+[worker 2] MATADO (pid 5332)
 
 Eventos del job:
   ▶ comienza la due diligence de Contralia
   [paso 1] supervisor → investigador: Resolvé este punto de la rúbrica: El investigador todavía no entregó datos.
   motivo: Orden natural de la rúbrica: El investigador todavía no entregó datos. [guarda: decisión determinística, sin LLM]
-  investigador: v1: 21 métricas ancladas, 4 hallazgos, 2 registros rechazados
+  investigador: v1: 21 métricas ancladas, 3 hallazgos, 3 registros rechazados
   [paso 2] supervisor → analista: Resolvé este punto de la rúbrica: El analista todavía no calculó.
   motivo: Orden natural de la rúbrica: El analista todavía no calculó. [guarda: decisión determinística, sin LLM]
   analista: v1: costo LLM USD 6.240/mes (7,3 % del MRR) · margen 71,3 % · LTV/CAC 5,79 · payback 9,6 m · runway 24,0 m · score 92,0 (avanzar a comité); 0 llamadas rechazadas por falta de respaldo

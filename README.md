@@ -260,7 +260,7 @@ El nodo `aprobacion` no hace nada antes de `interrupt()`, porque LangGraph lo vu
 
 ### Capturas de LangSmith (`screenshots/final/`)
 
-Proyecto `due-diligence-final`: 14 trazas de las 5 pruebas de carga, la de reinicio, la de vencimiento y la de humo. 0 % de errores.
+Proyecto `due-diligence-final`, capturado al cerrar las pruebas del 2026-12-03: 14 trazas de las 5 pruebas de carga, la de reinicio, la de vencimiento y la de humo, con 0 % de errores. Las corridas posteriores, como el clon limpio y el reinicio con el job en pausa, quedaron en el mismo proyecto y no están en estas capturas.
 
 | Captura | Qué muestra |
 |---|---|
@@ -273,7 +273,7 @@ Proyecto `due-diligence-final`: 14 trazas de las 5 pruebas de carga, la de reini
 | [07_costos.png](screenshots/final/07_costos.png) | *Monitoring → Cost & Tokens*: costo total y costo por traza |
 | [08_herramientas.png](screenshots/final/08_herramientas.png) | *Monitoring → Tools*: llamadas, latencia mediana y tasa de error por herramienta |
 
-**El job en pausa, esperando al comité.** Las capturas de arriba son de análisis ya cerrados. El estado intermedio `awaiting_approval` se ve en la captura de la PE7 [06_hitl_awaiting_approval.png](screenshots/pe7/06_hitl_awaiting_approval.png): es la respuesta de `GET /tasks/{id}` para Contralia, con el payload de `interrupt()` (pregunta, recomendación, nivel de riesgo, motivos de la pausa y acciones posibles). En LangSmith, la ejecución hasta la pausa y la reanudación quedan como dos turnos del mismo hilo ([03_hitl_threads.png](screenshots/pe7/03_hitl_threads.png)). En esta entrega, el mismo payload está en [vencimiento-job-expired.json](evidencia/final/vencimiento-job-expired.json), con el job de Anamnesis ya vencido a `expired` y listo para reabrirse.
+**El job en pausa, esperando al comité.** Las capturas de arriba son de análisis ya cerrados. El estado intermedio `awaiting_approval` queda registrado en dos pruebas de esta entrega. En la de [vencimiento](#vencimiento-de-la-espera-humana), [vencimiento-job-expired.json](evidencia/final/vencimiento-job-expired.json) es la respuesta de `GET /tasks/{id}` con el payload de `interrupt()`: pregunta, recomendación, nivel de riesgo, motivos de la pausa y acciones posibles. En la de [reinicio con el job en pausa](#reinicio-el-worker-muere-a-mitad-del-análisis), el job queda en `awaiting_approval` mientras el worker está caído. En LangSmith, la ejecución hasta la pausa y la reanudación quedan como turnos del mismo hilo ([06_threads_hitl.png](screenshots/final/06_threads_hitl.png)).
 
 ### Lectura del dashboard
 
@@ -329,7 +329,20 @@ analista: v1: ... score 92,0 (avanzar a comité)
 ⏸ pausa → ▶ se reanuda con la decisión humana: aprobar → ■ AVANZAR A COMITÉ — aprobada por el comité
 ```
 
-Evidencia: [evidencia/final/reinicio-ejecucion-salida.txt](evidencia/final/reinicio-ejecucion-salida.txt) y los logs de los dos workers. En LangSmith, el hilo de Contralia muestra 3 turnos: la traza del worker 1 queda en `pending` porque el proceso murió antes de cerrarla. La variante con el job en pausa se corrió en la PE7 ([evidencia/pe7/](evidencia/pe7/)).
+Evidencia: [evidencia/final/reinicio-ejecucion-salida.txt](evidencia/final/reinicio-ejecucion-salida.txt) y los logs de los dos workers. En LangSmith, el hilo de Contralia muestra 3 turnos: la traza del worker 1 queda en `pending` porque el proceso murió antes de cerrarla.
+
+**Variante con el job en pausa** (2026-12-04, con Contralia): el job llegó a `awaiting_approval`, el worker 1 se mató con un *kill* y Redis conservó el job en ese estado con el worker caído. El worker 2 arrancó, recibió la aprobación y retomó el hilo desde el checkpoint, sin volver a correr ningún especialista: la reanudación tardó 5 segundos y cerró en **done / AVANZAR A COMITÉ / APROBADA**.
+
+```text
+Estado antes del corte: awaiting_approval · recomendación AVANZAR A COMITÉ
+[worker 1] MATADO
+Con el worker caído, Redis conserva el job en 'awaiting_approval' (1 ejecuciones registradas)
+[worker 2] iniciado → Aprobado después del reinicio
+Job a952ab2f: se reanuda el hilo desde el checkpoint de Redis con la decisión 'aprobar'
+Job a952ab2f: AVANZAR A COMITÉ -> done (aprobada por el comité)
+```
+
+Evidencia: [reinicio-pausa-salida.txt](evidencia/final/reinicio-pausa-salida.txt), los logs de los dos workers ([worker 1](evidencia/final/reinicio-20261204-2031-pausa-worker1.log), [worker 2](evidencia/final/reinicio-20261204-2031-pausa-worker2.log)) y el job final con sus 2 ejecuciones ([reinicio-pausa-job-final.json](evidencia/final/reinicio-pausa-job-final.json)): 16 llamadas, USD 0,028.
 
 ### Vencimiento de la espera humana
 
@@ -513,8 +526,8 @@ due_diligence/            # dominio: el sistema multi-agente
 scripts/                  # ingestar, evaluar_rag, carga, prueba_reinicio, analisis_local, demo_validador
 eval/golden_set.json      # 18 consultas con sus fragmentos relevantes
 tests/                    # 184 tests offline
-evidencia/final/          # salidas de las pruebas de esta entrega (evidencia/pe7/: las de la PE7)
-screenshots/final/        # capturas de LangSmith de esta entrega (screenshots/pe7/: las de la PE7)
+evidencia/final/          # salidas de las pruebas de punta a punta
+screenshots/final/        # capturas de LangSmith
 run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.txt, constraints.txt, .env.example
 ```
 
