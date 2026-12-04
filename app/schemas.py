@@ -4,12 +4,15 @@ FastAPI valida y serializa la respuesta con estos modelos, así que un campo con
 (por ejemplo, un `costo_usd` que llegue como texto desde Redis) falla en el servidor con un 500
 explícito en vez de llegar mal al cliente. También son el esquema que publica /docs (OpenAPI).
 
+Las dos salidas que no son JSON (los eventos SSE y el informe en Markdown) se validan con
+`EventoProgreso`, `EventoEstado`, `EventoFin` e `Informe` antes de escribirse en la respuesta.
+
 Las entradas están en `app.main.CrearTarea` y `app.hitl.PedidoAprobacion`.
 """
 
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.hitl import PedidoAprobacion
 from app.jobs import Estado
@@ -110,3 +113,39 @@ class DecisionRegistrada(BaseModel):
     decision: AccionHumana
     mensaje: str
     links: Links
+
+
+# --- Salidas que no son JSON: se validan igual antes de salir --------------------------------
+# /tasks/{id}/eventos (Server-Sent Events) y /tasks/{id}/informe (Markdown) no pueden declarar un
+# `response_model`, así que el endpoint valida cada evento y el informe con estos modelos antes de
+# escribirlos en la respuesta. Un dato que no cumpla el contrato corta la respuesta con un error
+# del servidor, igual que en los endpoints JSON.
+
+
+class EventoProgreso(BaseModel):
+    """`event: progreso`: un paso del análisis (nodo del grafo, pausa o cierre)."""
+
+    model_config = ConfigDict(extra="forbid")
+    ts: str = Field(min_length=1, description="Fecha y hora ISO 8601")
+    texto: str = Field(min_length=1)
+
+
+class EventoEstado(BaseModel):
+    """`event: estado`: el job cambió de estado."""
+
+    model_config = ConfigDict(extra="forbid")
+    estado: Estado
+
+
+class EventoFin(BaseModel):
+    """`event: fin`: el flujo terminó (job cerrado o esperando una decisión humana)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class Informe(BaseModel):
+    """Informe de due diligence en Markdown: preliminar en la pausa, final al cerrar."""
+
+    model_config = ConfigDict(extra="forbid")
+    job_id: str = Field(min_length=1)
+    markdown: str = Field(min_length=1, description="Informe completo en Markdown")

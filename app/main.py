@@ -36,7 +36,17 @@ from app.config import AppSettings, app_settings_from_env
 from app.hitl import DecisionInvalida, PedidoAprobacion, validar_pedido
 from app.jobs import ESPERAN_DECISION, TERMINALES, Estado, JobStore, TransicionInvalida
 from app.observability import configurar_observabilidad
-from app.schemas import DecisionRegistrada, Health, Job, JobDetalle, TareaCreada
+from app.schemas import (
+    DecisionRegistrada,
+    EventoEstado,
+    EventoFin,
+    EventoProgreso,
+    Health,
+    Informe,
+    Job,
+    JobDetalle,
+    TareaCreada,
+)
 from due_diligence.config import DDSettings, dd_settings_from_env
 from due_diligence.corpus import Corpus
 from due_diligence.logging_setup import configurar_logging
@@ -48,6 +58,11 @@ CLAVE_APROBACION = APIKeyHeader(name="X-API-Key", auto_error=False, description=
 
 class CrearTarea(BaseModel):
     startup: str = Field(description="id de la startup (GET /health lista las disponibles)", examples=["vozactiva"])
+
+
+def _sse(evento: str, datos: BaseModel) -> str:
+    """Un evento Server-Sent Events a partir de un modelo ya validado."""
+    return f"event: {evento}\ndata: {json.dumps(datos.model_dump(mode='json'), ensure_ascii=False)}\n\n"
 
 
 def _links(job_id: str) -> dict[str, str]:
@@ -155,16 +170,31 @@ def crear_app(
             "links": _links(job_id),
         }
 
-    @app.get("/tasks/{job_id}/informe", tags=["tareas"], response_class=PlainTextResponse)
+    @app.get(
+        "/tasks/{job_id}/informe",
+        tags=["tareas"],
+        response_class=PlainTextResponse,
+        responses={200: {"description": "Informe en Markdown, validado con el modelo `Informe`", "content": {"text/markdown": {}}}},
+    )
     async def informe_tarea(job_id: str, request: Request) -> PlainTextResponse:
         store = store_de(request)
         job = await job_o_404(job_id, store)
         texto = await store.informe(job_id)
         if texto is None:
             raise HTTPException(status.HTTP_409_CONFLICT, f"El informe todavía no está listo (estado: {job['estado']}).")
-        return PlainTextResponse(texto, media_type="text/markdown; charset=utf-8")
+        informe = Informe(job_id=job_id, markdown=texto)  # contrato de salida: un informe vacío no sale
+        return PlainTextResponse(informe.markdown, media_type="text/markdown; charset=utf-8")
 
-    @app.get("/tasks/{job_id}/eventos", tags=["tareas"])
+    @app.get(
+        "/tasks/{job_id}/eventos",
+        tags=["tareas"],
+        responses={
+            200: {
+                "description": "Eventos `progreso` (EventoProgreso), `estado` (EventoEstado) y `fin` (EventoFin)",
+                "content": {"text/event-stream": {}},
+            }
+        },
+    )
     async def eventos_tarea(job_id: str, request: Request) -> StreamingResponse:
         """Server-Sent Events: progreso nodo a nodo y cambios de estado. Termina en la pausa o al cerrar."""
         store = store_de(request)
@@ -175,13 +205,13 @@ def crear_app(
             while not await request.is_disconnected():
                 for evento in await store.eventos(job_id, leidos):
                     leidos += 1
-                    yield f"event: progreso\ndata: {json.dumps(evento, ensure_ascii=False)}\n\n"
+                    yield _sse("progreso", EventoProgreso.model_validate(evento))
                 job = await store.obtener(job_id)
                 if job["estado"] != ultimo_estado:
                     ultimo_estado = job["estado"]
-                    yield f"event: estado\ndata: {json.dumps({'estado': ultimo_estado}, ensure_ascii=False)}\n\n"
+                    yield _sse("estado", EventoEstado(estado=ultimo_estado))
                 if ultimo_estado in TERMINALES or ultimo_estado in ESPERAN_DECISION:
-                    yield "event: fin\ndata: {}\n\n"
+                    yield _sse("fin", EventoFin())
                     return
                 await asyncio.sleep(INTERVALO_EVENTOS_S)
 

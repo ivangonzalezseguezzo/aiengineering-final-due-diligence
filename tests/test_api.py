@@ -4,6 +4,7 @@ import json
 
 import httpx
 import pytest
+from pydantic import ValidationError
 
 from app.config import AppSettings
 from app.jobs import Estado
@@ -181,3 +182,32 @@ async def test_openapi_publica_los_modelos_de_respuesta(cliente):
         respuestas = esquema["paths"][ruta][metodo]["responses"]
         exito = respuestas.get("200") or respuestas["202"]
         assert exito["content"]["application/json"]["schema"]["$ref"].endswith(modelo)
+
+
+async def test_un_evento_corrupto_no_sale_por_el_sse(cliente, store):
+    """Los eventos SSE se validan con EventoProgreso antes de escribirse: un dato roto corta el flujo."""
+    job_id = (await cliente.post("/tasks", json={"startup": "vozactiva"})).json()["job_id"]
+    await store.redis.rpush(f"{store.prefijo}:job:{job_id}:eventos", json.dumps({"ts": "2026-12-04T10:00:00", "texto": ""}))
+    with pytest.raises(ValidationError):
+        await cliente.get(f"/tasks/{job_id}/eventos")
+
+
+async def test_un_informe_vacio_no_sale_por_la_api(cliente, store):
+    job_id = (await cliente.post("/tasks", json={"startup": "vozactiva"})).json()["job_id"]
+    await store.guardar_informe(job_id, "")
+    with pytest.raises(ValidationError):
+        await cliente.get(f"/tasks/{job_id}/informe")
+
+
+async def test_informe_valido_sale_en_markdown(cliente, store):
+    job_id = (await cliente.post("/tasks", json={"startup": "vozactiva"})).json()["job_id"]
+    await store.guardar_informe(job_id, "# Informe\n\nNO AVANZAR")
+    r = await cliente.get(f"/tasks/{job_id}/informe")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/markdown")
+    assert r.text == "# Informe\n\nNO AVANZAR"
+
+
+async def test_openapi_documenta_las_salidas_que_no_son_json(cliente):
+    rutas = (await cliente.get("/openapi.json")).json()["paths"]
+    assert "text/event-stream" in rutas["/tasks/{job_id}/eventos"]["get"]["responses"]["200"]["content"]
+    assert "text/markdown" in rutas["/tasks/{job_id}/informe"]["get"]["responses"]["200"]["content"]

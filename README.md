@@ -17,6 +17,7 @@ docker compose up --build     # alternativa con Docker: Redis 8 + ingesta + API 
 
 **Contenido:**
 [Rúbrica y evidencia](#rúbrica-y-evidencia) ·
+[Cumplimiento de la consigna](#cumplimiento-de-la-consigna) ·
 [Arquitectura](#arquitectura) ·
 [Grafo de agentes](#grafo-de-agentes) ·
 [Decisiones de arquitectura](#decisiones-de-arquitectura) ·
@@ -34,15 +35,31 @@ docker compose up --build     # alternativa con Docker: Redis 8 + ingesta + API 
 
 ## Rúbrica y evidencia
 
-| Criterio (peso) | Dónde está implementado | Cómo verificarlo |
+| Criterio de la rúbrica (peso) | Dónde está implementado | Cómo verificarlo |
 |---|---|---|
-| **Arquitectura y coherencia (30 %)**: LLM + RAG + agentes en un flujo | [due_diligence/rag/](due_diligence/rag/): recuperador híbrido BM25 + Pinecone. [due_diligence/agents/](due_diligence/agents/): supervisor y especialistas. [app/graph.py](app/graph.py): el grafo completo con triage y aprobación | [Diagrama del grafo](#grafo-de-agentes); [carga de 5 análisis](#carga-5-análisis-concurrentes) por la API; [spans del retriever](screenshots/final/04_span_retriever_rag.png) dentro de cada traza |
-| **Async y Pydantic (25 %)** | [Tabla de I/O async](#todo-el-io-es-async); contratos en [app/schemas.py](app/schemas.py) (salida de la API), [app/hitl.py](app/hitl.py) y [app/main.py](app/main.py) (entrada), [agents/comun.py](due_diligence/agents/comun.py) y los `*Input` de cada agente (herramientas) | [tests/test_api.py](tests/test_api.py) (contratos de salida y OpenAPI), [tests/test_herramientas.py](tests/test_herramientas.py) (salida de cada herramienta), carga concurrente sin degradación |
-| **Checkpointer y trazas (20 %)** | `AsyncRedisSaver` con `thread_id = job_id` ([app/graph.py](app/graph.py)); LangSmith con raíz `@traceable` y spans `retriever` ([app/observability.py](app/observability.py), [recuperador.py](due_diligence/rag/recuperador.py)) | [Prueba de reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis); [8 capturas](#capturas-de-langsmith-screenshotsfinal) de las 5 pruebas y sus trazas |
-| **Documentación y despliegue (15 %)** | Este README, [run.sh](run.sh), [run.ps1](run.ps1), [docker-compose.yml](docker-compose.yml) | [Instalación](#instalación) con un comando; **prueba de clon limpio** del repo público en [evidencia/final/clon-limpio-run-sh.log](evidencia/final/clon-limpio-run-sh.log) |
-| **Entorno y estándares (10 %)** | Python ≥ 3.12 en [pyproject.toml](pyproject.toml) y verificado por `run.sh` y `run.ps1`; dependencias en [requirements.txt](requirements.txt) con las **versiones exactas probadas** en [constraints.txt](constraints.txt); linter `ruff` sin avisos; toda la configuración en `.env` ([.env.example](.env.example)) | Ningún ID de índice, modelo ni clave en el código: ver [Configuración](#configuración-env). Por qué fijar versiones: ver [Dependencias](#dependencias-reproducibles) |
+| **Arquitectura y Coherencia del Sistema (30 %)**: LLM + RAG + agentes en un flujo | [due_diligence/rag/](due_diligence/rag/): recuperador híbrido BM25 + Pinecone. [due_diligence/agents/](due_diligence/agents/): supervisor y especialistas. [app/graph.py](app/graph.py): el grafo completo con triage y aprobación | [Diagrama del grafo](#grafo-de-agentes); [carga de 5 análisis](#carga-5-análisis-concurrentes) por la API; [spans del retriever](screenshots/final/04_span_retriever_rag.png) dentro de cada traza |
+| **Robustez Técnica: Asincronía y Validación (25 %)** | [Tabla de I/O async](#todo-el-io-es-async); contratos en [app/schemas.py](app/schemas.py) (salida de la API), [app/hitl.py](app/hitl.py) y [app/main.py](app/main.py) (entrada), [agents/comun.py](due_diligence/agents/comun.py) y los `*Input` de cada agente (herramientas) | [tests/test_api.py](tests/test_api.py) (contratos de salida y OpenAPI), [tests/test_herramientas.py](tests/test_herramientas.py) (salida de cada herramienta), carga concurrente sin degradación |
+| **Persistencia y Observabilidad (20 %)** | `AsyncRedisSaver` con `thread_id = job_id` ([app/graph.py](app/graph.py)); LangSmith con raíz `@traceable` y spans `retriever` ([app/observability.py](app/observability.py), [recuperador.py](due_diligence/rag/recuperador.py)) | [Prueba de reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis); [8 capturas](#capturas-de-langsmith-screenshotsfinal) de las 5 pruebas y sus trazas |
+| **Documentación y Despliegue (15 %)** | Este README, [run.sh](run.sh), [run.ps1](run.ps1), [docker-compose.yml](docker-compose.yml) | [Instalación](#instalación) con un comando; **prueba de clon limpio** del repo público en [evidencia/final/clon-limpio-run-sh.log](evidencia/final/clon-limpio-run-sh.log) |
+| **Configuración de Entorno y Estándares de Código (10 %)** | Python ≥ 3.12 en [pyproject.toml](pyproject.toml) y verificado por `run.sh` y `run.ps1`; dependencias en [requirements.txt](requirements.txt) con las **versiones exactas probadas** en [constraints.txt](constraints.txt); linter `ruff` sin avisos; toda la configuración en `.env` ([.env.example](.env.example)) | Ningún ID de índice, modelo ni clave en el código: ver [Configuración](#configuración-env). Por qué fijar versiones: ver [Dependencias](#dependencias-reproducibles) |
 
-**184 tests** offline, sin claves ni servicios externos. La salida está en [evidencia/final/tests.txt](evidencia/final/tests.txt).
+### Cumplimiento de la consigna
+
+| Pide la consigna | Cómo se cumple | Evidencia |
+|---|---|---|
+| **Integración de código**: la lógica de los módulos 6 y 7 en una estructura unificada | Un solo proyecto en capas: `app/` (API, worker, grafo con checkpointer, HITL, observabilidad) y `due_diligence/` (agentes, RAG, estado, dominio), con un solo `requirements.txt` | [Estructura](#estructura) |
+| **Refactorización**: toda la comunicación con LLMs y bases de datos es async | LLM (`ainvoke`), embeddings, Pinecone (`PineconeAsyncio`), Redis (`redis.asyncio`), checkpoints (`AsyncRedisSaver`) y búsqueda web (`ainvoke`). Sin `requests` ni `time.sleep` | [Todo el I/O es async](#todo-el-io-es-async) |
+| **Persistencia**: un checkpointer de LangGraph para no perder nada al reiniciar | `AsyncRedisSaver` con `thread_id = job_id`. El worker se mató a mitad del análisis y con el job en pausa, y en los dos casos el análisis siguió desde el checkpoint | [Reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis) |
+| **Validación**: Pydantic en todas las entradas y salidas de la API y de las herramientas | Entradas y salidas de los 7 endpoints, incluidos los eventos SSE y el informe en Markdown; entrada (`args_schema`) y salida de las 12 herramientas | [Contratos en cada frontera](#contratos-en-cada-frontera), [test_api.py](tests/test_api.py), [test_herramientas.py](tests/test_herramientas.py) |
+| **Observabilidad**: al menos 5 pruebas con trazas visibles en LangSmith o Arize Phoenix | 5 análisis concurrentes por la API, más las pruebas de reinicio, vencimiento y humo, trazados en LangSmith con el árbol de spans, los documentos del RAG, los tokens y el costo | [Pruebas de punta a punta](#pruebas-de-punta-a-punta), [capturas](#capturas-de-langsmith-screenshotsfinal) |
+| **README** con un diagrama de flujo del grafo de agentes | Diagrama del grafo compilado, diagrama de los nodos y sus herramientas, y diagrama de arquitectura | [Grafo de agentes](#grafo-de-agentes), [Arquitectura](#arquitectura) |
+| **Despliegue local** con una sola instrucción | `./run.sh` (o `run.ps1` en Windows) y `docker compose up --build`. `run.sh` se probó desde un clon limpio del repo público | [Instalación](#instalación), [log del clon limpio](evidencia/final/clon-limpio-run-sh.log) |
+| Evitar **hard-coding** de índices y modelos | Ningún ID de modelo, índice ni proyecto en el código: todo sale del `.env`, y si falta una variable el worker no arranca y dice cuál | [Configuración](#configuración-env), [.env.example](.env.example) |
+| Evitar **llamadas síncronas** dentro de `async def` | Revisado en todo el código de `app/` y `due_diligence/`. Lo único síncrono es CPU en memoria (BM25, fórmulas) | [Todo el I/O es async](#todo-el-io-es-async) |
+| Evitar la **falta de trazas** | Una traza por ejecución, con spans de nodos, LLM, herramientas y retriever | [Observabilidad](#observabilidad) |
+| **Python 3.12+**, sin secretos en el repo | `requires-python = ">=3.12"` en [pyproject.toml](pyproject.toml), verificado por `run.sh` y `run.ps1`; imagen Docker con 3.13. El `.env` está en `.gitignore` y el historial no tiene claves | [Configuración](#configuración-env) |
+
+**188 tests** offline, sin claves ni servicios externos. La salida está en [evidencia/final/tests.txt](evidencia/final/tests.txt).
 
 ## Arquitectura
 
@@ -199,8 +216,8 @@ No hay `requests`, `time.sleep` ni clientes síncronos en código async: se revi
 
 | Frontera | Entrada | Salida |
 |---|---|---|
-| **API** | `CrearTarea`, `PedidoAprobacion` (con límites de largo y un `Literal` de acciones) | `response_model` en cada endpoint JSON ([app/schemas.py](app/schemas.py)): `Health`, `TareaCreada`, `Job`, `JobDetalle` (con `Ejecucion`, `UsoLLM` y `Costo`) y `DecisionRegistrada`. Un dato corrupto en Redis devuelve un error del servidor en vez de salir mal formado (hay un test que lo verifica) |
-| **Herramientas** | `args_schema` en las 12 herramientas (`BuscarInput`, `RegistrarMetricasInput`, `CostoLLMInput`, ...) | Modelos con `extra="forbid"` en [agents/comun.py](due_diligence/agents/comun.py): `ResultadoBusqueda`, `ResultadoMetricas`, `ResultadoHallazgos`, `ResultadoCalculo`, `ResultadoContraste`, `ResultadoObservaciones` y `ErrorHerramienta` |
+| **API** | `CrearTarea`, `PedidoAprobacion` (con límites de largo y un `Literal` de acciones) | `response_model` en cada endpoint JSON ([app/schemas.py](app/schemas.py)): `Health`, `TareaCreada`, `Job`, `JobDetalle` (con `Ejecucion`, `UsoLLM` y `Costo`) y `DecisionRegistrada`. Las dos salidas que no son JSON también se validan antes de salir: cada evento del SSE con `EventoProgreso`, `EventoEstado` o `EventoFin`, y el informe en Markdown con `Informe`. Un dato corrupto en Redis devuelve un error del servidor en vez de salir mal formado (hay tests que lo verifican) |
+| **Herramientas** | `args_schema` en las 11 herramientas que reciben argumentos; la número 12, `contrastar_metricas`, no recibe ninguno (`BuscarInput`, `RegistrarMetricasInput`, `CostoLLMInput`, ...) | Modelos con `extra="forbid"` en [agents/comun.py](due_diligence/agents/comun.py): `ResultadoBusqueda`, `ResultadoMetricas`, `ResultadoHallazgos`, `ResultadoCalculo`, `ResultadoContraste`, `ResultadoObservaciones` y `ErrorHerramienta` |
 | **Supervisor (LLM)** | – | `with_structured_output(DecisionSupervisor)` |
 | **Estado del grafo** | Parcelas `Investigacion`, `Analisis`, `Critica`, `Validacion`, `Criticidad` y `RevisionHumana` | Registradas en el serializador de `AsyncRedisSaver` para que vuelvan como modelos, no como dicts, al retomar un hilo |
 | **Configuración** | `AppSettings`, `DDSettings`, `LLMSettings`, `RAGSettings`: validan el `.env` al arrancar (por ejemplo, el modo híbrido exige `PINECONE_INDEX` y sus claves) | – |
@@ -471,7 +488,7 @@ En Windows conviene usar `/docs`, donde el botón *Authorize* carga la clave, o 
 ## Tests
 
 ```bash
-pytest      # 184 tests, ~20 s, sin claves, sin Redis y sin Pinecone
+pytest      # 188 tests, ~30 s, sin claves, sin Redis y sin Pinecone
 ruff check  # linter (configurado en pyproject.toml para Python 3.12): 0 avisos; se instala aparte con pip install ruff
 ```
 
@@ -480,7 +497,7 @@ Usan el grafo, las herramientas, la API y el worker reales. Lo único falso es e
 | Archivo | Qué cubre |
 |---|---|
 | [test_rag.py](tests/test_rag.py) (11) | Fusión RRF y pesos, filtro por ámbito (sin mezclar data rooms), salida trazada con la vía de cada fragmento, degradación a BM25, caché de consultas, reintento ante 429 en la ingesta, validación de la configuración del modo híbrido |
-| [test_api.py](tests/test_api.py) (12) | Encolado atómico, 404, 409, 422 y 401, límite de vueltas, SSE, reapertura de un job vencido, **contratos de salida** y OpenAPI |
+| [test_api.py](tests/test_api.py) (16) | Encolado atómico, 404, 409, 422 y 401, límite de vueltas, SSE, reapertura de un job vencido, **contratos de salida** (también de los eventos SSE y del informe) y OpenAPI |
 | [test_herramientas.py](tests/test_herramientas.py) (26) | Anclaje de citas, proveniencia de los cálculos, contraste del crítico, **salida de cada herramienta contra su modelo** |
 | [test_worker.py](tests/test_worker.py) (10) | Ciclo con pausa, emisión automática, `failed`, duplicados, worker cancelado a mitad del análisis que otro retoma, corte de Redis, **vencimiento a `expired`** |
 | [test_hitl.py](tests/test_hitl.py) (14) | Criterio de criticidad, pausa, aprobación, otra vuelta, rechazo |
@@ -525,7 +542,7 @@ due_diligence/            # dominio: el sistema multi-agente
 └── data/                 #   5 data rooms, 6 informes de mercado y la tesis del fondo (ficticios)
 scripts/                  # ingestar, evaluar_rag, carga, prueba_reinicio, analisis_local, demo_validador
 eval/golden_set.json      # 18 consultas con sus fragmentos relevantes
-tests/                    # 184 tests offline
+tests/                    # 188 tests offline
 evidencia/final/          # salidas de las pruebas de punta a punta
 screenshots/final/        # capturas de LangSmith
 run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.txt, constraints.txt, .env.example
