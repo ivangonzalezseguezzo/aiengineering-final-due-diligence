@@ -146,7 +146,7 @@ flowchart TB
 
 ## RAG híbrido
 
-**Corpus.** 120 fragmentos de Markdown con *front matter*: 5 data rooms, 6 informes de mercado y la tesis del fondo. Cada fragmento lleva un `ambito` en la metadata: el id de la startup, `mercado` o `fondo`. Cada herramienta filtra por ámbito, tanto en BM25 como en Pinecone (`{"ambito": {"$in": [...]}}`), así el investigador de VozActiva nunca recupera el data room de otra startup. Los ids de fragmento, como `vozactiva/finanzas#2`, son los que los agentes citan como fuente, y el anclaje verifica que la cita aparezca literal en ese fragmento.
+**Corpus.** 120 fragmentos de Markdown con *front matter*: 5 data rooms, 6 informes de mercado y la tesis del fondo. Cada documento se parte por sus secciones `## `, sin solapamiento. Las secciones son cortas (de 10 a 73 palabras, con una mediana de 30) y cada una trata un solo tema, como el MRR, el equipo o el margen, así que una sección entera entra en un fragmento sin cortar una idea a la mitad. Por eso no hace falta el solapamiento que se usó en la PE4 con documentos largos. Además, partir por sección da ids estables, que el anclaje de citas necesita: si se edita el texto de una sección, la ingesta re-embebe solo ese fragmento. Cada fragmento lleva un `ambito` en la metadata: el id de la startup, `mercado` o `fondo`. Cada herramienta filtra por ámbito, tanto en BM25 como en Pinecone (`{"ambito": {"$in": [...]}}`), así el investigador de VozActiva nunca recupera el data room de otra startup. Los ids de fragmento, como `vozactiva/finanzas#2`, son los que los agentes citan como fuente, y el anclaje verifica que la cita aparezca literal en ese fragmento.
 
 **Recuperación** ([recuperador.py](due_diligence/rag/recuperador.py)):
 
@@ -273,6 +273,8 @@ Proyecto `due-diligence-final`: 14 trazas de las 5 pruebas de carga, la de reini
 | [07_costos.png](screenshots/final/07_costos.png) | *Monitoring → Cost & Tokens*: costo total y costo por traza |
 | [08_herramientas.png](screenshots/final/08_herramientas.png) | *Monitoring → Tools*: llamadas, latencia mediana y tasa de error por herramienta |
 
+**El job en pausa, esperando al comité.** Las capturas de arriba son de análisis ya cerrados. El estado intermedio `awaiting_approval` se ve en la captura de la PE7 [06_hitl_awaiting_approval.png](screenshots/pe7/06_hitl_awaiting_approval.png): es la respuesta de `GET /tasks/{id}` para Contralia, con el payload de `interrupt()` (pregunta, recomendación, nivel de riesgo, motivos de la pausa y acciones posibles). En LangSmith, la ejecución hasta la pausa y la reanudación quedan como dos turnos del mismo hilo ([03_hitl_threads.png](screenshots/pe7/03_hitl_threads.png)). En esta entrega, el mismo payload está en [vencimiento-job-expired.json](evidencia/final/vencimiento-job-expired.json), con el job de Anamnesis ya vencido a `expired` y listo para reabrirse.
+
 ### Lectura del dashboard
 
 - **Latencia.** El P50 de 74,8 s del panel mezcla dos poblaciones. Las trazas `iniciar` corren el análisis y tardan de 1,2 a 5 minutos según cuántos análisis compartan el límite por minuto. Las `reanudar` de un caso aprobado solo cierran el informe y tardan menos de 2 s. La latencia técnica se lee sobre las `iniciar`: en la carga, p50 = 275,7 s y p95 = 300,0 s. Con N = 5, el p95 coincide prácticamente con el máximo (301,8 s). Para un benchmark formal hacen falta 30 a 50 corridas (`scripts/carga.py --repeticiones`).
@@ -370,6 +372,21 @@ git clone <este repo> && cd <carpeta>
 
 En Windows sin Git Bash, lo mismo con `powershell -ExecutionPolicy Bypass -File .\run.ps1`. También se probó desde un clon limpio el 2026-12-04, con PowerShell 5.1: crea el entorno, instala y levanta la API y el worker. En la segunda corrida reconoce la huella y no reinstala. La huella es la misma que usa `run.sh`, así que se pueden alternar los dos scripts.
 
+### Sin `run.sh`: entorno virtual a mano
+
+Las dependencias se instalan siempre en un entorno virtual, nunca en el Python global:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows (PowerShell): .venv\Scripts\Activate.ps1
+pip install -r requirements.txt -c constraints.txt
+pip install -r requirements-dev.txt   # solo para correr los tests
+cp .env.example .env               # completar las claves
+python scripts/ingestar.py         # una vez, o cuando cambia el corpus
+uvicorn app.main:app --port 8000   # en una terminal
+python -m app.worker               # en otra terminal, con el mismo venv activado
+```
+
 ### Dependencias reproducibles
 
 `requirements.txt` dice qué se instala, con versiones mínimas. [constraints.txt](constraints.txt) fija la versión exacta de cada paquete, incluidas las dependencias indirectas, tal como se probó el sistema de punta a punta. `run.sh`, `run.ps1` y el `Dockerfile` instalan con `pip install -r requirements.txt -c constraints.txt`.
@@ -397,8 +414,21 @@ Nada de lo que cambia entre entornos está en el código. Los nombres de modelo 
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | Trazas |
 | `LLM_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_MODEL_RESPALDO` | LLM y respaldo (también hay `OPENAI_*` y `ANTHROPIC_*`) |
 | `LLM_REQUESTS_PER_MINUTE`, `LLM_MAX_RETRIES`, `LLM_MAX_TOKENS`, `LLM_TIMEOUT` | Límite por minuto (12, debajo de los 15 del plan gratuito), reintentos, tokens y *timeout* |
+| `LLM_TEMPERATURE`, `LLM_THINKING_LEVEL` | Opcionales. La temperatura se traduce según el proveedor, como muestra la [tabla de abajo](#temperatura-por-proveedor). El nivel de razonamiento es `low`, `medium` o `high` y solo aplica a Gemini 3 |
 | `DD_HITL_MODO`, `DD_HITL_MARGEN_AMBIGUEDAD`, `DD_MAX_RONDAS_HUMANAS`, `DD_MAX_*` | Reglas de la pausa humana y límites del orquestador |
 | `TAVILY_API_KEY` | Opcional: búsqueda web del investigador. Sin clave, usa los informes de mercado locales |
+
+#### Temperatura por proveedor
+
+`LLM_TEMPERATURE` es la única perilla de *sampling*. No se expone `top_p`: con los modelos por defecto el *sampling* es fijo, así que una segunda perilla no cambiaría nada. [`parametros_sampling`](due_diligence/llm.py) traduce el valor así:
+
+| Proveedor y modelo | Qué se envía | Por qué |
+|---|---|---|
+| OpenAI, Gemini 2.x | `temperature` tal cual, solo si está configurada | La API la acepta |
+| Gemini 3.x (el modelo por defecto) | Nada, con un aviso en el log | Google fijó el *sampling* desde 3.5 Flash-Lite |
+| Anthropic (Claude Opus 4.7 en adelante, incluida la familia 5.5) | Nada, con un aviso en el log | La API responde 400 si se envía |
+
+Cuando no se envía, el aviso deja claro que el valor se ignoró y no se pierde en silencio. En esos casos, la conducta de los agentes queda fijada por el *system prompt* y los contratos de las herramientas.
 
 **Secretos.** El `.env` está en `.gitignore` y `.dockerignore`. La evidencia, las capturas y el notebook se revisaron para confirmar que no contienen claves. Las claves se leen como `SecretStr` y no aparecen en los logs.
 

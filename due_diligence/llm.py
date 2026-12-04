@@ -107,7 +107,7 @@ def _es_gemini_3(s: LLMSettings) -> bool:
 
 
 def parametros_sampling(s: LLMSettings) -> dict[str, Any]:
-    """Traduce LLM_TEMPERATURE a lo que acepta cada proveedor (ver tabla del README).
+    """Traduce LLM_TEMPERATURE a lo que acepta cada proveedor (README: "Temperatura por proveedor").
 
     - OpenAI y Gemini 2.x: se envía tal cual, solo si se configuró.
     - Gemini 3.x: el sampling es fijo (Google lo deprecó desde 3.5 Flash-Lite / 3.6 Flash).
