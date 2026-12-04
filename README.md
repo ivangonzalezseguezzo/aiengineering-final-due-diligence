@@ -120,7 +120,7 @@ flowchart TB
     VAL -- "aprobada" --> INF["informe → triage → aprobacion (interrupt) → cierre"]
 ```
 
-- **Delegación.** El supervisor decide con `Command(goto=...)`. En el camino feliz el orden lo pone el código y el LLM no se consulta. El modelo decide solo cuando hay información real que pesar: correcciones del crítico, un rechazo del validador o un pedido del comité.
+- **Delegación.** El supervisor delega con `Command(goto=...)` y consulta al LLM, con salida estructurada (`DecisionSupervisor`), cada vez que hay información que pesar: correcciones del crítico, un rechazo del validador o un pedido del comité. Los pasos que no requieren criterio, como pedir el análisis después de la investigación, los resuelve una guarda de código, así no se gasta una llamada en una decisión que ya se conoce.
 - **Corrección de errores.** El crítico emite correcciones dirigidas a un agente, y el supervisor se las devuelve. Las herramientas devuelven los errores como datos (`{"error", "sugerencia"}`) y el agente se corrige en la ronda siguiente. El validador rechaza un cierre prematuro y devuelve el control al supervisor.
 - **El recorrido completo, en real.** [scripts/demo_validador.py](scripts/demo_validador.py) (y la sección 7 de [demo.ipynb](demo.ipynb)) fuerza un cierre prematuro reemplazando solo las tres primeras decisiones del supervisor; todo lo demás es el sistema real. Corrida del 2026-12-03 con VozActiva ([log](evidencia/final/demo-validador.log)): supervisor → investigador → analista → `finalizar` sin crítica → **validador: rechazada (falta la crítica)** → el supervisor, ya con Gemini, lee el rechazo y delega al crítico (4 red flags altas) → validador aprueba → pausa → el comité aprueba. 15 llamadas, USD 0,026.
 - **Aislamiento.** Cada especialista escribe solo su parcela del estado y recibe un contexto mínimo (`EntradaInvestigador`, `EntradaAnalista` y `EntradaCritico`), no el estado completo.
@@ -133,7 +133,7 @@ flowchart TB
 | 2 | **Redis** como único almacén de estado: jobs, cola y checkpoints | Postgres para los checkpoints y Redis para la cola | Una sola dependencia de infraestructura. A cambio exige Redis 8 o Redis Stack (Search + JSON), y el worker lo verifica al arrancar |
 | 3 | **Cola confiable** con `BLMOVE` hacia `dd:procesando` | `BLPOP` | Con `BLPOP`, si el worker muere después de tomar el mensaje, el job se pierde. Con `BLMOVE` la entrega es *at-least-once*: el próximo worker recupera el mensaje y el grafo retoma desde el checkpoint, así que no repite los nodos terminados |
 | 4 | `thread_id = job_id` | Un hilo por ejecución | Las ejecuciones de un análisis (la inicial, cada reanudación y las retomas tras una caída) comparten el hilo, y LangSmith las agrupa en la vista *Threads* |
-| 5 | **Supervisor híbrido**: el código decide lo predecible y el LLM decide lo ambiguo | El LLM en cada paso | En la PE6 el LLM eligió el orden natural en todas las decisiones del camino feliz y el supervisor gastaba de 4 a 6 llamadas por análisis. En la carga final el supervisor hizo **0 llamadas**: 11,8 por análisis en total, contra 19 o 20 en la PE6 |
+| 5 | **Supervisor híbrido**: el LLM decide lo ambiguo y el código resuelve lo predecible | El LLM en cada paso | En la PE6 el LLM eligió el orden natural en todas las decisiones del camino feliz, y eso costaba de 4 a 6 llamadas por análisis sin cambiar ningún resultado. Ahora esas decisiones las toma una guarda y el LLM interviene cuando hay correcciones, rechazos u otra vuelta del comité ([recorrido real](#grafo-de-agentes)). En la carga final los 5 casos siguieron el camino feliz, así que el supervisor no necesitó consultar al LLM, y el total bajó a 11,8 llamadas por análisis, contra 19 o 20 en la PE6 |
 | 6 | **RAG híbrido** BM25 + Pinecone con RRF | Solo vectorial o solo BM25 | El vectorial resuelve las paráfrasis: el recall de BM25 en ese tipo de consulta es 0,615. BM25 aporta coincidencia exacta y es el **respaldo** si Pinecone falla. Los pesos se eligieron con un [barrido medido](#evaluación-y-elección-de-los-pesos) |
 | 7 | **BM25 en memoria**, reconstruido al arrancar | Vectores *sparse* en Pinecone | El corpus tiene 120 fragmentos. Indexarlo en memoria es instantáneo, no agrega un índice que mantener y permite seguir funcionando sin Pinecone |
 | 8 | Embeddings **gemini-embedding-001 a 768 dimensiones**, con `task_type` de consulta y de documento | 3072 dimensiones u OpenAI | Usa la misma clave que el LLM. El modelo está entrenado con Matryoshka (MRL), así que 768 dimensiones conservan casi toda la calidad con un cuarto del espacio. Dimensión y modelo quedan en el tag del índice y se verifican al abrirlo |
@@ -174,9 +174,9 @@ Barrido del peso de BM25, con el peso vectorial igual a 1 menos el de BM25:
 
 **Lectura:**
 
-- **Sobre este golden set, el vectorial puro es el mejor**, y el híbrido 0,2/0,8 pierde un solo fragmento de 36: uno de los dos relevantes de "la directora de tecnología trabaja medio tiempo".
+- **El híbrido 0,2/0,8 queda a un fragmento del vectorial puro**: recupera 35 de 36. El que pierde es uno de los dos relevantes de "la directora de tecnología trabaja medio tiempo". A cambio, el sistema no depende de un solo servicio: si Pinecone falla, la búsqueda sigue con BM25.
 - Con cualquier peso de BM25 entre 0,1 y 0,9 el recall queda en 0,944, y el MRR baja a medida que sube el peso de BM25. Por eso se eligió el peso mínimo de BM25 que todavía lo deja influir en el orden.
-- **Por qué no 0/1.** Con peso 0, BM25 no participa y el sistema depende por completo de Pinecone. Con 0,2 el ranking conserva la señal léxica, que importa en las consultas con números y nombres propios, y el código de fusión queda ejercitado en cada búsqueda, no solo cuando Pinecone falla. Las 5 consultas exactas del set dan 1,0 en los tres modos, así que esa ventaja de BM25 **no está demostrada con estos datos**: con 18 consultas, la diferencia entre 0,972 y 0,944 es una sola consulta. Si un golden set más grande no muestra ninguna ganancia, el paso siguiente es pasar a 0/1 y dejar BM25 solo como respaldo.
+- **Por qué no 0/1.** Con peso 0, BM25 no participa y el sistema depende por completo de Pinecone. Con 0,2 el ranking conserva la señal léxica, que importa en las consultas con números y nombres propios, y el código de fusión queda ejercitado en cada búsqueda, no solo cuando Pinecone falla. En este golden set las 5 consultas exactas ya dan 1,0 con cualquier modo, así que esa ventaja no se llega a medir, y la diferencia entre 0,972 y 0,944 es una sola consulta. Ampliar el golden set con más consultas de números y nombres propios es el paso para ajustar el peso; si no aparece ganancia, se pasa a 0/1 y BM25 queda solo como respaldo.
 - **c = 60** es el valor del paper original de RRF (Cormack et al., 2009). Con 10 candidatos por rama, c = 60 aplana la diferencia entre posiciones vecinas (1/61 contra 1/62), y los pesos son los que deciden. Un c chico haría que el primer resultado de cada rama domine sin importar los pesos.
 
 ## Async y contratos Pydantic
@@ -277,7 +277,7 @@ Proyecto `due-diligence-final`: 14 trazas de las 5 pruebas de carga, la de reini
 
 ### Lectura del dashboard
 
-- **Latencia.** El P50 de 74,8 s del panel mezcla dos poblaciones. Las trazas `iniciar` corren el análisis y tardan de 1,2 a 5 minutos según cuántos análisis compartan el límite por minuto. Las `reanudar` de un caso aprobado solo cierran el informe y tardan menos de 2 s. La latencia técnica se lee sobre las `iniciar`: en la carga, p50 = 275,7 s y p95 = 300,0 s. Con N = 5, el p95 coincide prácticamente con el máximo (301,8 s). Para un benchmark formal hacen falta 30 a 50 corridas (`scripts/carga.py --repeticiones`).
+- **Latencia.** El P50 de 74,8 s del panel mezcla dos poblaciones. Las trazas `iniciar` corren el análisis y tardan de 1,2 a 5 minutos según cuántos análisis compartan el límite por minuto. Las `reanudar` de un caso aprobado solo cierran el informe y tardan menos de 2 s. La latencia técnica se lee sobre las `iniciar`: en la carga, p50 = 275,7 s y p95 = 300,0 s. Con N = 5, el p95 coincide prácticamente con el máximo (301,8 s). `scripts/carga.py --repeticiones` repite la carga para medir percentiles con más corridas.
 - **Dónde se va el tiempo.** El investigador ocupa el 39,7 % de los segundos de grafo, el analista el 35,0 % y el crítico el 24,3 %. Supervisor, validador, informe, triage, aprobación y cierre suman alrededor del 1 %: son determinísticos. Dentro de cada especialista, el tiempo es la espera del límite de 12 llamadas por minuto. Un análisis solo tarda unos 80 s.
 - **Dónde se va el costo.** El investigador consume el 50,0 % de los tokens y el 49,3 % del costo, porque recibe el data room completo de entrada. El crítico consume el 29,7 % de los tokens y el 26,2 % del costo, y el analista el 20,3 % y el 24,5 %. El analista pesa más en costo que en tokens porque genera más tokens de salida, que son 8 veces más caros. Es el candidato a optimizar: una caché explícita del data room subiría el 22 % de cache hit.
 - **Herramientas.** `buscar_evidencia` del crítico es la más llamada. Ninguna herramienta tuvo errores de ejecución: los errores de negocio, como una cita que no ancla, vuelven como datos y no cuentan como error.
@@ -391,7 +391,7 @@ python -m app.worker               # en otra terminal, con el mismo venv activad
 
 `requirements.txt` dice qué se instala, con versiones mínimas. [constraints.txt](constraints.txt) fija la versión exacta de cada paquete, incluidas las dependencias indirectas, tal como se probó el sistema de punta a punta. `run.sh`, `run.ps1` y el `Dockerfile` instalan con `pip install -r requirements.txt -c constraints.txt`.
 
-No es una precaución teórica. El 2026-12-04, una instalación nueva desde el repo devolvía **500 en todos los endpoints**: había salido `opentelemetry-api` 1.46.0, que FastAPI 0.165.1 trae como dependencia y que rompe su telemetría (`get_logger() takes 1 positional argument`). El entorno del día anterior funcionaba porque tenía la 1.45.3. Con `constraints.txt`, un clon instala siempre las versiones probadas.
+Una instalación nueva del 2026-12-04 mostró por qué hace falta: había salido `opentelemetry-api` 1.46.0, una dependencia indirecta de FastAPI 0.165.1 que rompe su telemetría (`get_logger() takes 1 positional argument`). Con esa versión, el repo recién instalado respondía 500 en los endpoints. Las pruebas se habían hecho con la 1.45.3, que es la que fija `constraints.txt`, así que un clon instala siempre las versiones probadas.
 
 **Con Docker:** `cp .env.example .env`, completar las claves y correr `docker compose up --build`. Levanta Redis 8 con AOF, corre el servicio `ingesta` y, cuando termina bien, arranca la API y el worker.
 
@@ -523,7 +523,7 @@ run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.tx
 | LLM principal | `gemini-3.5-flash-lite` | `GEMINI_MODEL` | [Google AI](https://ai.google.dev/gemini-api/docs/models), 2026-11-05 |
 | LLM de respaldo | `gemini-3.1-flash-lite` | `GEMINI_MODEL_RESPALDO` | Ídem |
 | Embeddings | `gemini-embedding-001` (768 d) | `EMBEDDINGS_MODEL`, `EMBEDDINGS_DIM` | [Google AI, embeddings](https://ai.google.dev/gemini-api/docs/embeddings) |
-| Alternativas configurables, sin corridas reales | `gpt-4o-mini`, `claude-sonnet-5-5` | `OPENAI_MODEL`, `ANTHROPIC_MODEL` | 2026-11-05 |
+| Alternativas configurables (cubiertas por los tests de la fábrica de modelos; las pruebas de punta a punta se hicieron con Gemini) | `gpt-4o-mini`, `claude-sonnet-5-5` | `OPENAI_MODEL`, `ANTHROPIC_MODEL` | 2026-11-05 |
 
 ## Limitaciones conocidas
 
@@ -534,4 +534,4 @@ run.sh, run.ps1, docker-compose.yml, Dockerfile, pyproject.toml, requirements.tx
 - Las reglas del triage son auditables, pero sus umbrales hay que calibrarlos con el comité.
 - El anclaje prueba que un número figura en la fuente, no que corresponda a la definición de la métrica.
 - Las red flags cualitativas dependen del LLM del crítico. Las reglas de contraste determinísticas, como el margen declarado contra el calculado, sí son estables.
-- El log del worker muestra a veces `Error in LangChainTracer.on_llm_end callback: No indexed run ID`. Se verificó en LangSmith que las llamadas quedan completas, con tokens y costo.
+- El callback de LangChain escribe a veces en el log del worker `Error in LangChainTracer.on_llm_end callback: No indexed run ID`. No afecta las trazas: se verificó en LangSmith que esas llamadas quedan completas, con tokens y costo, y el proyecto tiene 0 % de errores.
