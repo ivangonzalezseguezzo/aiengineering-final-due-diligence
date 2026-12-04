@@ -235,10 +235,7 @@ def es_reintentable(exc: BaseException) -> bool:
     timeout, conexión, 5xx). No se reintentan la cuota diaria ni los permanentes
     (autenticación, modelo inexistente, request inválido).
     """
-    if cuota_diaria_agotada(exc):
-        reintentar = False
-    else:
-        reintentar = isinstance(exc, ModelError) and exc.is_retryable
+    reintentar = not cuota_diaria_agotada(exc) and isinstance(exc, ModelError) and exc.is_retryable
     logger.warning(
         "Llamada al LLM fallida (%s: %s) -> %s",
         type(exc).__name__,

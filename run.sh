@@ -4,7 +4,8 @@
 #     ./run.sh
 #
 # 1. Verifica Python 3.12+ y el .env (si no existe, lo crea desde .env.example y se detiene).
-# 2. Crea el entorno virtual .venv e instala requirements.txt (solo si cambió).
+# 2. Crea el entorno virtual .venv e instala requirements.txt con las versiones exactas de
+#    constraints.txt (solo si alguno de los dos cambió).
 # 3. Sincroniza el corpus con Pinecone (idempotente: si no cambió nada, no embebe nada).
 # 4. Levanta la API (http://localhost:8000/docs) en segundo plano y el worker en primer plano.
 #    Ctrl+C detiene los dos; los análisis en curso se retoman desde su checkpoint al volver a correrlo.
@@ -40,11 +41,11 @@ fi
 VPY=.venv/bin/python
 [ -x "$VPY" ] || VPY=.venv/Scripts/python.exe
 
-HUELLA=$("$VPY" -c 'import hashlib; print(hashlib.sha256(open("requirements.txt", "rb").read()).hexdigest())')
+HUELLA=$("$VPY" -c 'import hashlib; print(hashlib.sha256(open("requirements.txt", "rb").read() + open("constraints.txt", "rb").read()).hexdigest())')
 if [ "$(cat .venv/.requirements 2>/dev/null || true)" != "$HUELLA" ]; then
-  echo "▶ Instalando dependencias (requirements.txt)"
+  echo "▶ Instalando dependencias (requirements.txt con las versiones de constraints.txt)"
   "$VPY" -m pip install --quiet --upgrade pip
-  "$VPY" -m pip install --quiet -r requirements.txt
+  "$VPY" -m pip install --quiet -r requirements.txt -c constraints.txt
   echo "$HUELLA" > .venv/.requirements
 fi
 

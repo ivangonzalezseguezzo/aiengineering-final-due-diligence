@@ -34,7 +34,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import ClienteAPI, percentil  # noqa: E402
+from comun import ClienteAPI, percentil
 
 STARTUPS = ["vozactiva", "contralia", "aulaviva", "anamnesis", "lupacode"]
 RAIZ = Path(__file__).resolve().parents[1]
@@ -86,7 +86,7 @@ def tabla(resultados: list[dict]) -> str:
         f"{'grafo s':>8} {'total s':>8} {'LLM':>4} {'costo USD':>10}"
     )
     filas = [
-        f"{r['startup']:<10} {r['estado']:<9} {str(r['recomendacion']):<18} {'sí' if r['critico'] else 'no':<7} {r['post_ms']:>8.1f} "
+        f"{r['startup']:<10} {r['estado']:<9} {r['recomendacion']!s:<18} {'sí' if r['critico'] else 'no':<7} {r['post_ms']:>8.1f} "
         f"{r['espera_cola_s'] or 0:>7.1f} {r['ejecucion_s'] or 0:>8.1f} {r['total_s']:>8.1f} {r['llamadas_llm'] or 0:>4} {r['costo_usd'] or 0:>10.5f}"
         for r in resultados
     ]
@@ -170,10 +170,10 @@ async def main() -> int:
         print(f"Lanzando {len(startups)} peticiones concurrentes: {', '.join(startups)}")
         t0 = time.perf_counter()
         creados = await asyncio.gather(*(api.crear(s) for s in startups))
-        for startup, (job_id, ms) in zip(startups, creados):
+        for startup, (job_id, ms) in zip(startups, creados, strict=True):
             print(f"  POST {startup:<10} -> {job_id} en {ms:.1f} ms")
         resultados = await asyncio.gather(
-            *(un_analisis(api, s, job_id, ms, t0, args.timeout, args.decision) for s, (job_id, ms) in zip(startups, creados))
+            *(un_analisis(api, s, job_id, ms, t0, args.timeout, args.decision) for s, (job_id, ms) in zip(startups, creados, strict=True))
         )
 
     estadisticas = resumen(resultados)

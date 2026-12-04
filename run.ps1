@@ -1,4 +1,4 @@
-# Levanta el sistema completo con un solo comando (Windows PowerShell):
+﻿# Levanta el sistema completo con un solo comando (Windows PowerShell):
 #
 #     powershell -ExecutionPolicy Bypass -File .\run.ps1
 #
@@ -25,32 +25,32 @@ if (-not (Test-Path .env)) {
 }
 
 if (-not (Test-Path .venv)) {
-    Write-Host "▶ Creando el entorno virtual"
+    Write-Host "> Creando el entorno virtual"
     & $python[0] $python[1..9] -m venv .venv
 }
 $vpy = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
 
-$huella = (Get-FileHash requirements.txt -Algorithm SHA256).Hash.ToLower()
+$huella = & $vpy -c 'import hashlib; print(hashlib.sha256(open("requirements.txt", "rb").read() + open("constraints.txt", "rb").read()).hexdigest())'
 $previa = if (Test-Path .venv\.requirements) { (Get-Content .venv\.requirements -Raw).Trim() } else { "" }
 if ($previa -ne $huella) {
-    Write-Host "▶ Instalando dependencias (requirements.txt)"
+    Write-Host "> Instalando dependencias (requirements.txt con las versiones de constraints.txt)"
     & $vpy -m pip install --quiet --upgrade pip
-    & $vpy -m pip install --quiet -r requirements.txt
+    & $vpy -m pip install --quiet -r requirements.txt -c constraints.txt
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     Set-Content .venv\.requirements $huella -Encoding ascii
 }
 
-Write-Host "▶ Sincronizando el corpus con Pinecone"
+Write-Host "> Sincronizando el corpus con Pinecone"
 & $vpy scripts\ingestar.py
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 $puerto = if ($env:PORT) { $env:PORT } else { "8000" }
-Write-Host "▶ API en http://localhost:$puerto/docs"
+Write-Host "> API en http://localhost:$puerto/docs"
 $api = Start-Process -FilePath $vpy -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", $puerto -PassThru -NoNewWindow
 try {
-    Write-Host "▶ Worker (Ctrl+C para detener todo)"
+    Write-Host "> Worker (Ctrl+C para detener todo)"
     & $vpy -m app.worker
 } finally {
-    Write-Host "▶ Deteniendo la API"
+    Write-Host "> Deteniendo la API"
     Stop-Process -Id $api.Id -Force -ErrorAction SilentlyContinue
 }

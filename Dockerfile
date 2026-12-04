@@ -5,8 +5,9 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY requirements.txt constraints.txt ./
+# constraints.txt fija las versiones exactas probadas (ver el comentario de ese archivo).
+RUN pip install -r requirements.txt -c constraints.txt
 
 COPY app ./app
 COPY due_diligence ./due_diligence

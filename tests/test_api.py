@@ -16,9 +16,8 @@ CLAVE = "clave-de-prueba"
 @pytest.fixture
 async def cliente(store):
     app = crear_app(store=store, ajustes=AppSettings(api_key_aprobacion=CLAVE), dd=DDSettings())
-    async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
-            yield c
+    async with app.router.lifespan_context(app), httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        yield c
 
 
 async def en_pausa(store, job_id: str, rondas: int = 0) -> None:
@@ -67,9 +66,8 @@ async def test_aprobar_exige_la_clave(cliente, store):
 
 async def test_sin_clave_configurada_no_se_puede_aprobar(store):
     app = crear_app(store=store, ajustes=AppSettings(), dd=DDSettings())
-    async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
-            r = await c.post("/tasks/x/approve", json={"decision": "aprobar"}, headers={"X-API-Key": "algo"})
+    async with app.router.lifespan_context(app), httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        r = await c.post("/tasks/x/approve", json={"decision": "aprobar"}, headers={"X-API-Key": "algo"})
     assert r.status_code == 503 and "API_KEY_APROBACION" in r.json()["detail"]
 
 

@@ -12,10 +12,10 @@ from due_diligence.state import estado_inicial, serializador
 from due_diligence.tracing import analizar
 
 from .conftest import (
-    MODO_PE6,
     CORRECCION_MRR_VOZACTIVA,
     HALLAZGOS_VOZACTIVA,
     METRICAS_VOZACTIVA_PITCH,
+    MODO_PE6,
     ScriptedChatModel,
     decision,
     llamada,
@@ -153,7 +153,7 @@ async def test_due_diligence_completa_con_correccion_del_critico(corpus, setting
 
 
 async def test_cierre_prematuro_el_validador_rechaza_y_la_guarda_lo_repara(corpus, settings):
-    grafo, modelos = armar(
+    grafo, _ = armar(
         corpus,
         settings,
         supervisor=[
@@ -186,7 +186,7 @@ async def test_cierre_prematuro_el_validador_rechaza_y_la_guarda_lo_repara(corpu
 
 async def test_supervisor_infinito_frenado_por_los_topes(corpus, settings):
     """El LLM del supervisor pide al crítico una y otra vez: las guardas y los topes cortan el bucle."""
-    grafo, modelos = armar(
+    grafo, _ = armar(
         corpus,
         settings,
         supervisor=[decision("critico", "Auditá de nuevo.") for _ in range(20)],

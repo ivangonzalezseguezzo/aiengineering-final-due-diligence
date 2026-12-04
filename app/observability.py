@@ -16,14 +16,13 @@ Sin clave, el sistema funciona igual y solo avisa en el log que no hay trazas.
 import logging
 import os
 from collections.abc import Awaitable, Callable
-from typing import Any, TypeVar
+from typing import Any
 
 from langsmith import traceable
 
 logger = logging.getLogger(__name__)
 
-PROYECTO_POR_DEFECTO = "due-diligence-pe7-produccion"
-T = TypeVar("T")
+PROYECTO_POR_DEFECTO = "due-diligence-final"
 
 
 def _activado(valor: str | None) -> bool:
@@ -50,7 +49,7 @@ def metadata_de_traza(job_id: str, startup: str, tipo: str) -> dict[str, Any]:
     return {"job_id": job_id, "thread_id": job_id, "startup": startup, "tipo": tipo}
 
 
-def ejecucion_trazada(funcion: Callable[..., Awaitable[T]]) -> Callable[..., Awaitable[T]]:
+def ejecucion_trazada[T](funcion: Callable[..., Awaitable[T]]) -> Callable[..., Awaitable[T]]:
     """Decorador de la ejecución de un job: raíz de la traza en LangSmith (no hace nada sin tracing)."""
     # Solo el job_id como entrada de la raíz: el estado inicial y la config (con callbacks) no aportan
     # al leer la traza; el detalle de cada nodo y de cada llamada al LLM está en las trazas hijas.

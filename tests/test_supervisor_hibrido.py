@@ -6,7 +6,7 @@ from due_diligence.agents.research_agent import informe_de_mercado_afin
 from due_diligence.agents.supervisor import crear_nodo_supervisor, eleccion_real
 from due_diligence.config import DDSettings
 from due_diligence.graph import build_graph
-from due_diligence.state import Check, Critica, Correccion, DecisionHumana, RevisionHumana, Validacion, serializador
+from due_diligence.state import Check, Correccion, Critica, DecisionHumana, RevisionHumana, Validacion, serializador
 from due_diligence.tracing import analizar
 
 from .conftest import (

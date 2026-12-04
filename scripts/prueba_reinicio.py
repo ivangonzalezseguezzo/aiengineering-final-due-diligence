@@ -28,7 +28,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import ClienteAPI  # noqa: E402
+from comun import ClienteAPI
 
 RAIZ = Path(__file__).resolve().parents[1]
 

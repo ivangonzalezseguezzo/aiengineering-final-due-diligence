@@ -103,7 +103,7 @@ def evaluar(state: EstadoDD, settings: DDSettings) -> list[Check]:
                 Check(
                     nombre="metricas_clave", ok=True, advertencia=True, responsable="investigador",
                     detalle=f"No disponibles en las fuentes tras {busquedas} búsquedas: {', '.join(faltan)}.",
-                )  # fmt: skip
+                )
             )
         else:
             checks.append(check("metricas_clave", False, f"Faltan métricas clave: {', '.join(faltan)}.", "investigador"))

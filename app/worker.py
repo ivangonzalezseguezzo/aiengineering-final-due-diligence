@@ -18,6 +18,7 @@ Ciclo de un job:  pending ─► running ─┬─(caso crítico)─► awaiting
 """
 
 import asyncio
+import contextlib
 import logging
 import sys
 import time
@@ -110,10 +111,8 @@ class Worker:
                     logger.warning("Job %s: venció el plazo de aprobación (%g h) -> expired", job_id[:8], self.app_settings.hitl_plazo_horas)
             except Exception as exc:  # un fallo del barrido nunca tumba al worker
                 logger.warning("Barrido de esperas vencidas fallido: %s", exc)
-            try:
+            with contextlib.suppress(TimeoutError):  # el timeout es el intervalo del barrido, no un error
                 await asyncio.wait_for(detener.wait(), timeout=self.app_settings.hitl_barrido_s)
-            except TimeoutError:
-                pass
 
     async def _procesar_y_confirmar(self, crudo: str, mensaje: dict[str, Any]) -> None:
         await self.procesar(mensaje)

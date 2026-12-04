@@ -215,7 +215,7 @@ def guion_feliz(supervisor: list | None = None, critico_extra: list | None = Non
             respuesta("Registré las métricas recurrentes; el pitch suma pilotos."),
         ],
         "analista": guion_analista(),
-        "critico": [respuesta("Sin observaciones nuevas.")] + list(critico_extra or []),
+        "critico": [respuesta("Sin observaciones nuevas."), *(critico_extra or [])],
     }
 
 

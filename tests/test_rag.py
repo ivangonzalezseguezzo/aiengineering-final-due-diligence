@@ -12,8 +12,7 @@ from pydantic import ValidationError
 
 from due_diligence.corpus import AMBITO_FONDO, AMBITO_MERCADO
 from due_diligence.lexico import tokenizar
-from due_diligence.rag import Embedder, IndiceMemoria, RAGSettings, RecuperadorHibrido, fusionar_rrf
-from due_diligence.rag import vectorial
+from due_diligence.rag import Embedder, IndiceMemoria, RAGSettings, RecuperadorHibrido, fusionar_rrf, vectorial
 
 DIM = 64
 

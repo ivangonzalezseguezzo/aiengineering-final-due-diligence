@@ -98,7 +98,7 @@ def redactar(state: EstadoDD, nombre: str, recomendacion: Recomendacion, motivo:
                         usd(ue.get("arpa_usd")), pct(ue.get("margen_bruto_pct")), usd(ue.get("cac_usd")), usd(ue.get("ltv_usd")),
                         num(ue.get("ltv_cac"), 2), f"{num(ue.get('payback_meses'), 1)} meses", f"{num(ue.get('runway_meses'), 1)} meses",
                     ]],
-                )  # fmt: skip
+                )
             )
             for advertencia in ue.get("advertencias", []):
                 partes.append(f"- Advertencia: {advertencia}")

@@ -4,7 +4,7 @@ import pytest
 from langchain_core.exceptions import ModelRateLimitError, OutputParserException
 
 from due_diligence.agents.supervisor import crear_nodo_supervisor, tablero
-from due_diligence.state import Critica, Correccion, Validacion
+from due_diligence.state import Correccion, Critica, Validacion
 
 from .conftest import CALCULOS_COMPLETOS, METRICAS_VOZACTIVA_PITCH, ScriptedChatModel, analisis_con, decision, estado, investigacion_desde
 

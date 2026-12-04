@@ -157,7 +157,7 @@ class IndiceMemoria:
     async def desde_fragmentos(cls, fragmentos: Sequence[Fragmento], embedder: Embedder) -> "IndiceMemoria":
         indice = cls(embedder)
         vectores = await embedder.documentos([texto_a_embeber(f) for f in fragmentos])
-        indice._vectores = {f.id: (f.ambito, v) for f, v in zip(fragmentos, vectores)}
+        indice._vectores = {f.id: (f.ambito, v) for f, v in zip(fragmentos, vectores, strict=True)}
         return indice
 
     async def consultar(self, consulta: str, ambitos: Sequence[str], k: int) -> list[tuple[str, float]]:
@@ -171,7 +171,7 @@ class IndiceMemoria:
 
 def _coseno(a: list[float], b: list[float]) -> float:
     norma = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
-    return sum(x * y for x, y in zip(a, b)) / norma if norma else 0.0
+    return sum(x * y for x, y in zip(a, b, strict=True)) / norma if norma else 0.0
 
 
 class IndicePinecone:
@@ -274,7 +274,7 @@ class IndicePinecone:
                         "huella": huellas[f.id],
                     },
                 }
-                for f, v in zip(pendientes, vectores)
+                for f, v in zip(pendientes, vectores, strict=True)
             ]
             await self._index.upsert(vectors=payload, namespace=ns, batch_size=100, show_progress=False)
         obsoletos = sorted(set(existentes) - set(huellas))

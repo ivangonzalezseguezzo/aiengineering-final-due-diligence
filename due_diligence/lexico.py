@@ -12,14 +12,7 @@ import re
 import unicodedata
 
 STOPWORDS_ES = frozenset(
-    """
-    a al algo algun alguna algunas alguno algunos ante antes asi aun aunque cada como con contra cual
-    cuales cuando de del desde donde dos e el ella ellas ellos en entre era es esa esas ese eso esos
-    esta estan estas este esto estos fue fueron ha han hasta hay la las le les lo los mas me mi muy
-    nada ni no nos o otra otras otro otros para pero poco por porque que quien se sea segun ser si
-    sido sin sobre son su sus tambien tan tanto te tiene tienen todo todos tu un una unas uno unos y
-    ya yo cual cuanto cuantos cuanta cuantas tengo tenes hace hacer hago debe deben puede pueden
-    """.split()
+    ["a", "al", "algo", "algun", "alguna", "algunas", "alguno", "algunos", "ante", "antes", "asi", "aun", "aunque", "cada", "como", "con", "contra", "cual", "cuales", "cuando", "de", "del", "desde", "donde", "dos", "e", "el", "ella", "ellas", "ellos", "en", "entre", "era", "es", "esa", "esas", "ese", "eso", "esos", "esta", "estan", "estas", "este", "esto", "estos", "fue", "fueron", "ha", "han", "hasta", "hay", "la", "las", "le", "les", "lo", "los", "mas", "me", "mi", "muy", "nada", "ni", "no", "nos", "o", "otra", "otras", "otro", "otros", "para", "pero", "poco", "por", "porque", "que", "quien", "se", "sea", "segun", "ser", "si", "sido", "sin", "sobre", "son", "su", "sus", "tambien", "tan", "tanto", "te", "tiene", "tienen", "todo", "todos", "tu", "un", "una", "unas", "uno", "unos", "y", "ya", "yo", "cual", "cuanto", "cuantos", "cuanta", "cuantas", "tengo", "tenes", "hace", "hacer", "hago", "debe", "deben", "puede", "pueden"]
 )
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[-_][a-z0-9]+)*")

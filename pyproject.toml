@@ -17,3 +17,16 @@ dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.packages.find]
 include = ["app*", "due_diligence*"]
+
+# Linter: python -m ruff check .   (no está en requirements.txt; se instala aparte si se quiere correr)
+[tool.ruff]
+target-version = "py312"
+line-length = 140
+extend-exclude = ["demo.ipynb"]
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, imports, bugbear, pyupgrade, simplify y reglas propias de ruff
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# E501: hay prompts y tablas en una línea a propósito. RUF001-003: el texto en español usa caracteres
+# como "–" o "×" que ruff confunde con letras ambiguas.
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
