@@ -1,7 +1,7 @@
 """Rúbrica de suficiencia y nodo VALIDADOR (determinístico, sin LLM).
 
 La misma rúbrica se usa en tres lugares, así nunca se contradicen:
-- el supervisor la ve en su tablero (es la "rúbrica en el prompt" que pide la consigna);
+- el supervisor la ve en su tablero (la rúbrica va en el prompt);
 - el supervisor la usa como guarda (`siguiente_pendiente`) cuando el LLM falla o insiste en cerrar;
 - el nodo `validador` la aplica antes del END: si no se cumple y quedan pasos, vuelve al
   supervisor con los errores puntuales (bucle de reparación); si no quedan pasos, el informe

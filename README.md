@@ -50,7 +50,7 @@ docker compose up --build     # alternativa con Docker: Redis 8 + ingesta + API 
 | **Integración de código**: la lógica de los módulos 6 y 7 en una estructura unificada | Un solo proyecto en capas: `app/` (API, worker, grafo con checkpointer, HITL, observabilidad) y `due_diligence/` (agentes, RAG, estado, dominio), con un solo `requirements.txt` | [Estructura](#estructura) |
 | **Refactorización**: toda la comunicación con LLMs y bases de datos es async | LLM (`ainvoke`), embeddings, Pinecone (`PineconeAsyncio`), Redis (`redis.asyncio`), checkpoints (`AsyncRedisSaver`) y búsqueda web (`ainvoke`). Sin `requests` ni `time.sleep` | [Todo el I/O es async](#todo-el-io-es-async) |
 | **Persistencia**: un checkpointer de LangGraph para no perder nada al reiniciar | `AsyncRedisSaver` con `thread_id = job_id`. El worker se mató a mitad del análisis y con el job en pausa, y en los dos casos el análisis siguió desde el checkpoint | [Reinicio](#reinicio-el-worker-muere-a-mitad-del-análisis) |
-| **Validación**: Pydantic en todas las entradas y salidas de la API y de las herramientas | Entradas y salidas de los 7 endpoints, incluidos los eventos SSE y el informe en Markdown; entrada (`args_schema`) y salida de las 12 herramientas | [Contratos en cada frontera](#contratos-en-cada-frontera), [test_api.py](tests/test_api.py), [test_herramientas.py](tests/test_herramientas.py) |
+| **Validación**: Pydantic en todas las entradas y salidas de la API y de las herramientas | Entradas y salidas de los 7 endpoints, incluidos los eventos SSE y el informe en Markdown; salida de las 12 herramientas, y `args_schema` en las 11 que reciben argumentos | [Contratos en cada frontera](#contratos-en-cada-frontera), [test_api.py](tests/test_api.py), [test_herramientas.py](tests/test_herramientas.py) |
 | **Observabilidad**: al menos 5 pruebas con trazas visibles en LangSmith o Arize Phoenix | 5 análisis concurrentes por la API, más las pruebas de reinicio, vencimiento y humo, trazados en LangSmith con el árbol de spans, los documentos del RAG, los tokens y el costo | [Pruebas de punta a punta](#pruebas-de-punta-a-punta), [capturas](#capturas-de-langsmith-screenshotsfinal) |
 | **README** con un diagrama de flujo del grafo de agentes | Diagrama del grafo compilado, diagrama de los nodos y sus herramientas, y diagrama de arquitectura | [Grafo de agentes](#grafo-de-agentes), [Arquitectura](#arquitectura) |
 | **Despliegue local** con una sola instrucción | `./run.sh` (o `run.ps1` en Windows) y `docker compose up --build`. `run.sh` se probó desde un clon limpio del repo público | [Instalación](#instalación), [log del clon limpio](evidencia/final/clon-limpio-run-sh.log) |
@@ -85,7 +85,7 @@ Hay tres procesos y ninguno comparte memoria con otro: la **API**, el **worker**
 
 ## Grafo de agentes
 
-El grafo compilado, generado con `grafo.get_graph().draw_mermaid()` ([docs/grafo.mmd](docs/grafo.mmd)). Las flechas punteadas son aristas condicionales:
+El grafo compilado. La salida de `grafo.get_graph().draw_mermaid()` está en [docs/grafo.mmd](docs/grafo.mmd); acá tiene las mismas aristas, con etiquetas para leerlo mejor. Las flechas punteadas son aristas condicionales:
 
 ```mermaid
 graph TD;
@@ -108,7 +108,7 @@ Qué hay dentro de cada nodo: las herramientas de cada agente y dónde entra el 
 
 ```mermaid
 flowchart TB
-    SUP{"supervisor<br/>código: orden natural<br/>LLM: solo decisiones reales"}
+    SUP{"supervisor<br/>código: el orden natural<br/>LLM: correcciones, rechazos y otra vuelta"}
     subgraph INV["investigador (ReAct)"]
         i1["leer_documento"]
         i2["buscar_en_data_room"]
@@ -217,7 +217,7 @@ No hay `requests`, `time.sleep` ni clientes síncronos en código async: se revi
 | Frontera | Entrada | Salida |
 |---|---|---|
 | **API** | `CrearTarea`, `PedidoAprobacion` (con límites de largo y un `Literal` de acciones) | `response_model` en cada endpoint JSON ([app/schemas.py](app/schemas.py)): `Health`, `TareaCreada`, `Job`, `JobDetalle` (con `Ejecucion`, `UsoLLM` y `Costo`) y `DecisionRegistrada`. Las dos salidas que no son JSON también se validan antes de salir: cada evento del SSE con `EventoProgreso`, `EventoEstado` o `EventoFin`, y el informe en Markdown con `Informe`. Un dato corrupto en Redis devuelve un error del servidor en vez de salir mal formado (hay tests que lo verifican) |
-| **Herramientas** | `args_schema` en las 11 herramientas que reciben argumentos; la número 12, `contrastar_metricas`, no recibe ninguno (`BuscarInput`, `RegistrarMetricasInput`, `CostoLLMInput`, ...) | Modelos con `extra="forbid"` en [agents/comun.py](due_diligence/agents/comun.py): `ResultadoBusqueda`, `ResultadoMetricas`, `ResultadoHallazgos`, `ResultadoCalculo`, `ResultadoContraste`, `ResultadoObservaciones` y `ErrorHerramienta` |
+| **Herramientas** | `args_schema` (`BuscarInput`, `RegistrarMetricasInput`, `CostoLLMInput`, ...) en las 11 herramientas que reciben argumentos; la número 12, `contrastar_metricas`, no recibe ninguno | Modelos con `extra="forbid"` en [agents/comun.py](due_diligence/agents/comun.py): `ResultadoBusqueda`, `ResultadoMetricas`, `ResultadoHallazgos`, `ResultadoCalculo`, `ResultadoContraste`, `ResultadoObservaciones` y `ErrorHerramienta` |
 | **Supervisor (LLM)** | – | `with_structured_output(DecisionSupervisor)` |
 | **Estado del grafo** | Parcelas `Investigacion`, `Analisis`, `Critica`, `Validacion`, `Criticidad` y `RevisionHumana` | Registradas en el serializador de `AsyncRedisSaver` para que vuelvan como modelos, no como dicts, al retomar un hilo |
 | **Configuración** | `AppSettings`, `DDSettings`, `LLMSettings`, `RAGSettings`: validan el `.env` al arrancar (por ejemplo, el modo híbrido exige `PINECONE_INDEX` y sus claves) | – |
@@ -295,13 +295,13 @@ Proyecto `due-diligence-final`, capturado al cerrar las pruebas del 2026-12-03: 
 ### Lectura del dashboard
 
 - **Latencia.** El P50 de 74,8 s del panel mezcla dos poblaciones. Las trazas `iniciar` corren el análisis y tardan de 1,2 a 5 minutos según cuántos análisis compartan el límite por minuto. Las `reanudar` de un caso aprobado solo cierran el informe y tardan menos de 2 s. La latencia técnica se lee sobre las `iniciar`: en la carga, p50 = 275,7 s y p95 = 300,0 s. Con N = 5, el p95 coincide prácticamente con el máximo (301,8 s). `scripts/carga.py --repeticiones` repite la carga para medir percentiles con más corridas.
-- **Dónde se va el tiempo.** El investigador ocupa el 39,7 % de los segundos de grafo, el analista el 35,0 % y el crítico el 24,3 %. Supervisor, validador, informe, triage, aprobación y cierre suman alrededor del 1 %: son determinísticos. Dentro de cada especialista, el tiempo es la espera del límite de 12 llamadas por minuto. Un análisis solo tarda unos 80 s.
+- **Dónde se va el tiempo.** El investigador ocupa el 39,7 % de los segundos de grafo, el analista el 35,0 % y el crítico el 24,3 %. Supervisor, validador, informe, triage, aprobación y cierre suman alrededor del 1 %: son determinísticos. Dentro de cada especialista, el tiempo es la espera del límite de 12 llamadas por minuto: un análisis que corre sin otros en paralelo tarda unos 80 s.
 - **Dónde se va el costo.** El investigador consume el 50,0 % de los tokens y el 49,3 % del costo, porque recibe el data room completo de entrada. El crítico consume el 29,7 % de los tokens y el 26,2 % del costo, y el analista el 20,3 % y el 24,5 %. El analista pesa más en costo que en tokens porque genera más tokens de salida, que son 8 veces más caros. Es el candidato a optimizar: una caché explícita del data room subiría el 22 % de cache hit.
 - **Herramientas.** `buscar_evidencia` del crítico es la más llamada. Ninguna herramienta tuvo errores de ejecución: los errores de negocio, como una cita que no ancla, vuelven como datos y no cuentan como error.
 
 ## Pruebas de punta a punta
 
-Las pruebas corrieron el 2026-12-03 contra Redis Cloud 8, Pinecone serverless y LangSmith, con `gemini-3.5-flash-lite`.
+Las pruebas corrieron el 2026-12-03 contra Redis Cloud 8, Pinecone serverless y LangSmith, con `gemini-3.5-flash-lite`. La variante de reinicio con el job en pausa corrió el 2026-12-04, con el código actual.
 
 ### Carga: 5 análisis concurrentes
 
@@ -326,7 +326,7 @@ python scripts/carga.py     # 5 POST simultáneos, uno por startup; el comité s
 
 - **Los 5 terminaron en `done`** con el veredicto esperado para cada perfil. El triage mandó al comité los 3 que recomiendan avanzar y emitió solos el descarte y la abstención.
 - **Costo:** USD 0,1046 en total, 0,0209 por análisis, con 59 llamadas (11,8 por análisis). Todo corrió en el modelo principal y no hubo degradaciones del RAG.
-- **El POST no bloquea.** Los 400 ms son la ida y vuelta a Redis Cloud, que está en otra región. La API solo escribe en Redis. La API precalienta el pool de conexiones al arrancar, así el primer POST no paga la conexión.
+- **El POST no bloquea.** La API solo escribe en Redis, y los 400 ms son la ida y vuelta a Redis Cloud, que está en otra región. El pool de conexiones se precalienta al arrancar, así el primer POST no paga la conexión.
 
 Salida completa en [evidencia/final/carga-5-salida.txt](evidencia/final/carga-5-salida.txt) y datos por job en [evidencia/final/carga-5-20261203-1602.json](evidencia/final/carga-5-20261203-1602.json).
 

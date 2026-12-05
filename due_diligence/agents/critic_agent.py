@@ -10,7 +10,7 @@ Herramientas:
     · correcciones = errores del EQUIPO (un dato mal registrado o un cálculo con un insumo
       equivocado), dirigidas al agente dueño de ese dato. Vuelven a ese agente por el supervisor.
 
-Es el "agente árbitro" de la clase: resuelve los conflictos entre fuentes con evidencia (no por
+Es el árbitro del sistema: resuelve los conflictos entre fuentes con evidencia (no por
 votación) y no puede tocar las parcelas de los demás. No recalcula ni decide la inversión.
 """
 

@@ -2,7 +2,7 @@
 
 Requisitos: la API y el worker corriendo (ver README) y API_KEY_APROBACION en el .env.
 
-    python scripts/carga.py                     # 5 peticiones concurrentes, una por startup (lo que pide la consigna)
+    python scripts/carga.py                     # 5 peticiones concurrentes, una por startup
     python scripts/carga.py --repeticiones 5    # 25 peticiones (5 por startup): p95 con más muestra
 
 Qué hace:
